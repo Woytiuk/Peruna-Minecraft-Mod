@@ -1,13 +1,4 @@
 {
-  "itemGroup.peruna": "Example Mod Tab",
-  "block.peruna.example_block": "Example Block",
-  "item.peruna.example_item": "Example Item",
-
-  "peruna.configuration.title": "Peruna Configs",
-  "peruna.configuration.section.peruna.common.toml": "Peruna Configs",
-  "peruna.configuration.section.peruna.common.toml.title": "Peruna Configs",
-  "peruna.configuration.items": "Item List",
-  "peruna.configuration.logDirtBlock": "Log Dirt Block",
-  "peruna.configuration.magicNumberIntroduction": "Magic Number Text",
-  "peruna.configuration.magicNumber": "Magic Number"
+  "item.peruna.bronze": "Bronze",
+  "item.peruna.bronzen": "Bronze Nugget"
 }
