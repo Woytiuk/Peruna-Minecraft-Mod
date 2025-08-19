@@ -1,4 +1,6 @@
 {
   "item.peruna.bronze": "Bronze",
-  "item.peruna.bronzen": "Bronze Nugget"
+  "item.peruna.bronzen": "Bronze Nugget",
+  "block.peruna.bronze_block": "Bronze Block",
+  "item.peruna.bronze_block":  "Bronze Block"
 }

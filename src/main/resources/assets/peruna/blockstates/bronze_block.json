@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+     "model": "peruna:block/bronze_block"
+    }
+  }
+}
