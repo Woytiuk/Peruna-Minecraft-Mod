@@ -33,8 +33,6 @@ public class ModItems {
                             .setId(ResourceKey.create(Registries.ITEM, rl)))
             );
 
-
-
     public static void register(IEventBus eventBus){
         ITEMS.register(eventBus);
     }
