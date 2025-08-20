@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [ "peruna:bronze_block" ],
+  "result": { "id": "peruna:bronze", "count": 9 }
+}
