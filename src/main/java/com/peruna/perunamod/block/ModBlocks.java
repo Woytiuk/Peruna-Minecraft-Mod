@@ -24,7 +24,7 @@ public class ModBlocks {
             registerBlock("bronze_block", rl ->
                     new Block(BlockBehaviour.Properties.of()
                             .setId(ResourceKey.create(Registries.BLOCK, rl))
-                            .strength(4f)
+                            .strength(3.0F, 6.0F)
                             .requiresCorrectToolForDrops()
                             .sound(SoundType.IRON)
                     )
