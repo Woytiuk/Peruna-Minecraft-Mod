@@ -17,6 +17,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.EnumMap;
 
+import static com.peruna.perunamod.item.ModFoodProperties.AMBROSIA;
+
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Peruna.MODID);
 
@@ -32,6 +34,12 @@ public class ModItems {
                     rl -> new Item(new Item.Properties()
                             .setId(ResourceKey.create(Registries.ITEM, rl)))
             );
+
+    public static final DeferredItem<Item> AMBROSIA =
+            ITEMS.register("ambrosia" ,
+                    //important to remember to add the .food(ModFoodProperties.WHATEVER)
+                    rl -> new Item(new Item.Properties().food(ModFoodProperties.AMBROSIA)
+                            .setId(ResourceKey.create(Registries.ITEM, rl))));
 
     public static void register(IEventBus eventBus){
         ITEMS.register(eventBus);
