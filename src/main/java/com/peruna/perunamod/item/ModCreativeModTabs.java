@@ -21,6 +21,7 @@ public class ModCreativeModTabs {
                         output.accept(ModItems.BRONZE);
                         output.accept(ModItems.BRONZEN);
                         output.accept(ModBlocks.BRONZE_BLOCK);
+                        output.accept(ModItems.AMBROSIA);
                     })).build());
 
     public static void register(IEventBus eventBus){
