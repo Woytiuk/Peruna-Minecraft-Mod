@@ -41,6 +41,8 @@ public class ModItems {
                     rl -> new Item(new Item.Properties().food(ModFoodProperties.AMBROSIA)
                             .setId(ResourceKey.create(Registries.ITEM, rl))));
 
+    public static final DeferredItem<Item> CONSUMABLE = Consumables.CONSUMABLE;
+
     public static void register(IEventBus eventBus){
         ITEMS.register(eventBus);
     }
