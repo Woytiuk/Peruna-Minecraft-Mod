@@ -4,5 +4,10 @@
   "block.peruna.bronze_block": "Bronze Block",
   "item.peruna.bronze_block":  "Bronze Block",
   "item.peruna.ambrosia": "Ambrosia",
-  "item.peruna.consumable": "Divine Ambrosia"
+  "item.peruna.consumable": "Divine Ambrosia",
+  "item.peruna.bronze_sword": "Bronze Sword",
+  "item.peruna.bronze_hoe": "Bronze Hoe",
+  "item.peruna.bronze_shovel": "Bronze Shovel",
+  "item.peruna.bronze_axe": "Bronze Axe",
+  "item.peruna.bronze_pickaxe": "Bronze Pickaxe"
 }

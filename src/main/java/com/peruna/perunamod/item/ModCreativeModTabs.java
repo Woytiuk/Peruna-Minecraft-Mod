@@ -22,6 +22,12 @@ public class ModCreativeModTabs {
                         output.accept(ModItems.BRONZEN);
                         output.accept(ModBlocks.BRONZE_BLOCK);
                         output.accept(ModItems.AMBROSIA);
+                        output.accept(ModItems.BRONZE_SWORD);
+                        output.accept(ModItems.BRONZE_SHOVEL);
+                        output.accept(ModItems.BRONZE_PICKAXE);
+                        output.accept(ModItems.BRONZE_AXE);
+                        output.accept(ModItems.BRONZE_HOE);
+                        output.accept(ModItems.CONSUMABLE);
                     })).build());
 
     public static void register(IEventBus eventBus){
