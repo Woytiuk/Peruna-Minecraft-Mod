@@ -1,0 +1,12 @@
+{
+  "layers": {
+    "humanoid": [
+      { "texture": "peruna:bronze/outer" },
+      { "texture": "peruna:bronze/outer_overlay" }
+    ],
+    "humanoid_leggings": [
+      { "texture": "peruna:bronze/inner" },
+      { "texture": "peruna:bronze/inner_overlay" }
+    ]
+  }
+}

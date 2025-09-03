@@ -38,6 +38,11 @@ public class ModItems {
     public static final DeferredItem<Item> BRONZE_PICKAXE = ModTools.BRONZE_PICKAXE;
     public static final DeferredItem<Item> BRONZE_AXE = ModTools.BRONZE_AXE;
 
+    public static final DeferredItem<Item> BRONZE_HELMET = ModArmour.BRONZE_HELMET;
+    public static final DeferredItem<Item> BRONZE_CHESTPLATE = ModArmour.BRONZE_CHESTPLATE;
+    public static final DeferredItem<Item> BRONZE_LEGGINGS = ModArmour.BRONZE_LEGGINGS;
+    public static final DeferredItem<Item> BRONZE_BOOTS = ModArmour.BRONZE_BOOTS;
+
     public static void register(IEventBus eventBus){
         ITEMS.register(eventBus);
     }

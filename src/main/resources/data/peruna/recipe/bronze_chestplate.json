@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "B B",
+    "BBB",
+    "BBB"
+  ],
+  "key": { "B": { "tag": "c:ingots/bronze" } },
+  "result": { "id": "peruna:bronze_chestplate", "count": 1 }
+}
