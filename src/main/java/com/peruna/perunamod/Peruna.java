@@ -1,6 +1,7 @@
 package com.peruna.perunamod;
 
 import com.peruna.perunamod.block.ModBlocks;
+import com.peruna.perunamod.item.ModArmour;
 import com.peruna.perunamod.item.ModCreativeModTabs;
 import com.peruna.perunamod.item.ModItems;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -42,6 +43,7 @@ public class Peruna {
 
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
+        ModArmour.ITEMS.register(modEventBus);
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);

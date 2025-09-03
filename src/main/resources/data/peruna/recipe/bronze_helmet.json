@@ -1,10 +1,13 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
+  "key": { "B":  "peruna:bronze" },
   "pattern": [
     "BBB",
     "B B"
   ],
-  "key": { "B": { "tag": "c:ingots/bronze" } },
-  "result": { "id": "peruna:bronze_helmet", "count": 1 }
+  "result": {
+    "count": 1,
+    "id": "peruna:bronze_helmet"
+  }
 }
