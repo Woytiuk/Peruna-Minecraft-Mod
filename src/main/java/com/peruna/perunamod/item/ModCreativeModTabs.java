@@ -18,20 +18,33 @@ public class ModCreativeModTabs {
     public static final Supplier<CreativeModeTab> PERUNA_CREATIVE_MOD_TAB = CREATIVE_MODE_TAB.register("peruna_creative_mode_tab",
             () -> CreativeModeTab.builder().icon(() -> new ItemStack(ModItems.BRONZE.get())).title(Component.translatable("creativetab.perunamod.peruna_items"))
                     .displayItems(((itemDisplayParameters, output) -> {
+                        //Food
+                        output.accept(ModItems.AMBROSIA);
+                        // Bronze
                         output.accept(ModItems.BRONZE);
                         output.accept(ModItems.BRONZEN);
                         output.accept(ModBlocks.BRONZE_BLOCK);
-                        output.accept(ModItems.AMBROSIA);
-                        output.accept(ModItems.BRONZE_SWORD);
-                        output.accept(ModItems.BRONZE_SHOVEL);
-                        output.accept(ModItems.BRONZE_PICKAXE);
-                        output.accept(ModItems.BRONZE_AXE);
-                        output.accept(ModItems.BRONZE_HOE);
-                        output.accept(ModItems.CONSUMABLE);
-                        output.accept(ModItems.BRONZE_HELMET);
-                        output.accept(ModItems.BRONZE_CHESTPLATE);
-                        output.accept(ModItems.BRONZE_LEGGINGS);
-                        output.accept(ModItems.BRONZE_BOOTS);
+                        output.accept(ModTools.BRONZE_SWORD);
+                        output.accept(ModTools.BRONZE_SHOVEL);
+                        output.accept(ModTools.BRONZE_PICKAXE);
+                        output.accept(ModTools.BRONZE_AXE);
+                        output.accept(ModTools.BRONZE_HOE);
+                        output.accept(ModItems.DIVINE_AMBROSIA);
+                        output.accept(ModArmour.BRONZE_HELMET);
+                        output.accept(ModArmour.BRONZE_CHESTPLATE);
+                        output.accept(ModArmour.BRONZE_LEGGINGS);
+                        output.accept(ModArmour.BRONZE_BOOTS);
+                        //Celestial Bronze
+                        output.accept(ModItems.CELESTIAL_BRONZE);
+                        output.accept(ModArmour.CELESTIAL_BRONZE_HELMET);
+                        output.accept(ModArmour.CELESTIAL_BRONZE_CHESTPLATE);
+                        output.accept(ModArmour.CELESTIAL_BRONZE_LEGGINGS);
+                        output.accept(ModArmour.CELESTIAL_BRONZE_BOOTS);
+                        output.accept(ModTools.CELESTIAL_BRONZE_SWORD);
+                        output.accept(ModTools.CELESTIAL_BRONZE_SHOVEL);
+                        output.accept(ModTools.CELESTIAL_BRONZE_PICKAXE);
+                        output.accept(ModTools.CELESTIAL_BRONZE_AXE);
+                        output.accept(ModTools.CELESTIAL_BRONZE_HOE);
                     })).build());
 
     public static void register(IEventBus eventBus){

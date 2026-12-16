@@ -10,8 +10,8 @@ import net.minecraft.world.level.block.Block;
 
 public class ModTags {
     public static class Blocks{
-        public static final TagKey<Block> NEEDS_BRONZE_TOOL = createTag("needs_bronze_tool");
         public static final TagKey<Block> INCORRECT_FOR_BRONZE_TOOL = createTag("incorrect_for_bronze_tool");
+        public static final TagKey<Block> INCORRECT_FOR_CELESTIAL_BRONZE_TOOL = createTag("incorrect_for_celestial_bronze_tool");
 
         private static TagKey<Block> createTag(String name){
             return BlockTags.create(ResourceLocation.fromNamespaceAndPath(Peruna.MODID, name));
@@ -19,8 +19,12 @@ public class ModTags {
     }
 
     public static class Items{
-        private static TagKey<Item> createTag(String name){
-            return ItemTags.create(ResourceLocation.fromNamespaceAndPath(Peruna.MODID, name));
+        public static final TagKey<Item> BRONZE_INGOTS = commonTag("ingots/bronze");
+        public static final TagKey<Item> CELESTIAL_BRONZE_INGOTS = commonTag("ingots/celestial_bronze");
+
+        // "c" is the shared namespace other mods use for common tags
+        private static TagKey<Item> commonTag(String name){
+            return ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", name));
         }
     }
 }

@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "peruna:celestial_bronze"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "peruna:celestial_bronze"
+      }
+    ]
+  }
+}
