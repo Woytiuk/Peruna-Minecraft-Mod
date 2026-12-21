@@ -58,6 +58,10 @@ public class ModCreativeModTabs {
                         output.accept(GodArmour.POSEIDON_CHESTPLATE);
                         output.accept(GodArmour.POSEIDON_LEGGINGS);
                         output.accept(GodArmour.POSEIDON_BOOTS);
+                        output.accept(GodArmour.SVAROG_HELMET);
+                        output.accept(GodArmour.SVAROG_CHESTPLATE);
+                        output.accept(GodArmour.SVAROG_LEGGINGS);
+                        output.accept(GodArmour.SVAROG_BOOTS);
                     })).build());
 
     public static void register(IEventBus eventBus){

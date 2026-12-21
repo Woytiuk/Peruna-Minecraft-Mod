@@ -1,6 +1,7 @@
 package com.peruna.perunamod.godarmour;
 
 import com.peruna.perunamod.Peruna;
+import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -9,9 +10,12 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestData;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -25,6 +29,9 @@ final class GodArmourTests {
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> GUARDIAN_IMMUNITY =
             FUNCTIONS.register("poseidon_guardian_immunity", () -> GodArmourTests::guardianImmunity);
 
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> SVAROG_SET =
+            FUNCTIONS.register("svarog_set", () -> GodArmourTests::svarogSet);
+
     static void register(IEventBus modEventBus) {
         FUNCTIONS.register(modEventBus);
         modEventBus.addListener(GodArmourTests::registerTests);
@@ -32,8 +39,10 @@ final class GodArmourTests {
 
     private static void registerTests(RegisterGameTestsEvent event) {
         var environment = event.registerEnvironment(ResourceLocation.fromNamespaceAndPath(Peruna.MODID, "god_armour"));
-        event.registerTest(GUARDIAN_IMMUNITY.getId(), new FunctionGameTestInstance(GUARDIAN_IMMUNITY.getKey(),
-                new TestData<>(environment, ResourceLocation.withDefaultNamespace("empty"), 100, 0, true)));
+        for (var test : List.of(GUARDIAN_IMMUNITY, SVAROG_SET)) {
+            event.registerTest(test.getId(), new FunctionGameTestInstance(test.getKey(),
+                    new TestData<>(environment, ResourceLocation.withDefaultNamespace("empty"), 100, 0, true)));
+        }
     }
 
     // Guardians can't hurt a full set's wearer; take one piece off and they can.
@@ -41,15 +50,35 @@ final class GodArmourTests {
         var wearer = helper.spawn(EntityType.PIG, BlockPos.ZERO);
         var guardian = helper.spawn(EntityType.GUARDIAN, BlockPos.ZERO);
         var attack = helper.getLevel().damageSources().mobAttack(guardian);
-        wearer.setItemSlot(EquipmentSlot.HEAD, new ItemStack(GodArmour.POSEIDON_HELMET.get()));
-        wearer.setItemSlot(EquipmentSlot.CHEST, new ItemStack(GodArmour.POSEIDON_CHESTPLATE.get()));
-        wearer.setItemSlot(EquipmentSlot.LEGS, new ItemStack(GodArmour.POSEIDON_LEGGINGS.get()));
-        wearer.setItemSlot(EquipmentSlot.FEET, new ItemStack(GodArmour.POSEIDON_BOOTS.get()));
+        wear(wearer, GodArmour.POSEIDON_HELMET, GodArmour.POSEIDON_CHESTPLATE, GodArmour.POSEIDON_LEGGINGS, GodArmour.POSEIDON_BOOTS);
         helper.assertTrue(!wearer.hurtServer(helper.getLevel(), attack, 4), Component.literal("full set blocks guardian damage"));
 
         wearer.setItemSlot(EquipmentSlot.FEET, ItemStack.EMPTY);
         helper.assertTrue(wearer.hurtServer(helper.getLevel(), attack, 4), Component.literal("three pieces do not"));
         helper.succeed();
+    }
+
+    // The set is recognised, shortens burning without stopping it, and its effects stay on without being cut short.
+    private static void svarogSet(GameTestHelper helper) {
+        var wearer = helper.spawn(EntityType.PIG, BlockPos.ZERO);
+        wear(wearer, GodArmour.SVAROG_HELMET, GodArmour.SVAROG_CHESTPLATE, GodArmour.SVAROG_LEGGINGS, GodArmour.SVAROG_BOOTS);
+        helper.assertTrue(GodArmour.SVAROG.isWornBy(wearer), Component.literal("full set is recognised"));
+        var effects = List.of(MobEffects.FIRE_RESISTANCE);
+        helper.onEachTick(() -> GodArmour.giveEffects(wearer, effects));
+        // 70 ticks: past the first renewal, and equipment attributes have been applied
+        helper.runAfterDelay(70, () -> {
+            helper.assertTrue(wearer.hasEffect(MobEffects.FIRE_RESISTANCE), Component.literal("effect is still on"));
+            wearer.igniteForTicks(100);
+            helper.assertTrue(wearer.isOnFire() && wearer.getRemainingFireTicks() <= 21, Component.literal("burns for a fifth of the time"));
+            helper.succeed();
+        });
+    }
+
+    private static void wear(LivingEntity wearer, ItemLike helmet, ItemLike chestplate, ItemLike leggings, ItemLike boots) {
+        wearer.setItemSlot(EquipmentSlot.HEAD, new ItemStack(helmet));
+        wearer.setItemSlot(EquipmentSlot.CHEST, new ItemStack(chestplate));
+        wearer.setItemSlot(EquipmentSlot.LEGS, new ItemStack(leggings));
+        wearer.setItemSlot(EquipmentSlot.FEET, new ItemStack(boots));
     }
 
     private GodArmourTests() {}

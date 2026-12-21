@@ -14,6 +14,8 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Guardian;
@@ -35,55 +37,77 @@ public final class GodArmour {
 
     // Same stats as celestial bronze: the upgrade is the abilities.
     private static final ArmorMaterial BASE = ModArmour.CELESTIAL_BRONZE_ARMOR_MATERIAL;
-    private static final ArmorMaterial POSEIDON_MATERIAL = new ArmorMaterial(
-            BASE.durability(), BASE.defense(), BASE.enchantmentValue(), BASE.equipSound(),
-            BASE.toughness(), BASE.knockbackResistance(), BASE.repairIngredient(),
-            ResourceKey.create(EquipmentAssets.ROOT_ID, ResourceLocation.fromNamespaceAndPath(Peruna.MODID, "poseidon")));
 
-    // No armour texture on the helmet, so the game draws its 3D item model on the head, like a carved pumpkin:
-    // models/item/poseidon_helmet_worn.json, editable in Blockbench.
-    public static final DeferredItem<Item> POSEIDON_HELMET = ITEMS.registerItem("poseidon_helmet",
-            props -> new Item(poseidonProperties(props, "poseidon_helmet", ArmorType.HELMET)
-                    .component(DataComponents.EQUIPPABLE,
-                            Equippable.builder(EquipmentSlot.HEAD).setEquipSound(BASE.equipSound()).build())));
-    public static final DeferredItem<Item> POSEIDON_CHESTPLATE = poseidonPiece("poseidon_chestplate", ArmorType.CHESTPLATE);
-    public static final DeferredItem<Item> POSEIDON_LEGGINGS = poseidonPiece("poseidon_leggings", ArmorType.LEGGINGS);
-    public static final DeferredItem<Item> POSEIDON_BOOTS = poseidonPiece("poseidon_boots", ArmorType.BOOTS);
+    /** An attribute bonus every piece of a set carries. The pieces stack, so a full set gives four times the amount. */
+    private record Bonus(Holder<Attribute> attribute, double amount, AttributeModifier.Operation operation) {}
 
-    // the six beacon effects, plus dolphin-speed swimming and endless air
-    private static final List<Holder<MobEffect>> WATER_EFFECTS = List.of(MobEffects.SPEED, MobEffects.HASTE,
-            MobEffects.RESISTANCE, MobEffects.JUMP_BOOST, MobEffects.STRENGTH, MobEffects.REGENERATION,
-            MobEffects.DOLPHINS_GRACE, MobEffects.WATER_BREATHING);
+    private static final Bonus[] POSEIDON_BONUSES = {
+            new Bonus(Attributes.OXYGEN_BONUS, 1, AttributeModifier.Operation.ADD_VALUE),
+            new Bonus(Attributes.ATTACK_KNOCKBACK, 1, AttributeModifier.Operation.ADD_VALUE),
+            // a full set reaches the game's cap of 1, the same as Depth Strider III
+            new Bonus(Attributes.WATER_MOVEMENT_EFFICIENCY, 0.25, AttributeModifier.Operation.ADD_VALUE)};
+    // Burns 20% shorter per piece. Not 25%: a full set must still catch fire, or its bonus would never start.
+    private static final Bonus[] SVAROG_BONUSES = {
+            new Bonus(Attributes.BURNING_TIME, -0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)};
+
+    public static final DeferredItem<Item> POSEIDON_HELMET = piece("poseidon", ArmorType.HELMET, POSEIDON_BONUSES);
+    public static final DeferredItem<Item> POSEIDON_CHESTPLATE = piece("poseidon", ArmorType.CHESTPLATE, POSEIDON_BONUSES);
+    public static final DeferredItem<Item> POSEIDON_LEGGINGS = piece("poseidon", ArmorType.LEGGINGS, POSEIDON_BONUSES);
+    public static final DeferredItem<Item> POSEIDON_BOOTS = piece("poseidon", ArmorType.BOOTS, POSEIDON_BONUSES);
+
+    public static final DeferredItem<Item> SVAROG_HELMET = piece("svarog", ArmorType.HELMET, SVAROG_BONUSES);
+    public static final DeferredItem<Item> SVAROG_CHESTPLATE = piece("svarog", ArmorType.CHESTPLATE, SVAROG_BONUSES);
+    public static final DeferredItem<Item> SVAROG_LEGGINGS = piece("svarog", ArmorType.LEGGINGS, SVAROG_BONUSES);
+    public static final DeferredItem<Item> SVAROG_BOOTS = piece("svarog", ArmorType.BOOTS, SVAROG_BONUSES);
+
+    private static final List<Holder<MobEffect>> BEACON_EFFECTS = List.of(MobEffects.SPEED, MobEffects.HASTE,
+            MobEffects.RESISTANCE, MobEffects.JUMP_BOOST, MobEffects.STRENGTH, MobEffects.REGENERATION);
 
     static final GodSet POSEIDON = new GodSet(ModTags.Items.POSEIDON_ARMOUR, player -> {
-        if (player.isInWater()) giveWaterEffects(player);
+        if (!player.isInWater()) return;
+        giveEffects(player, BEACON_EFFECTS);
+        giveEffects(player, List.of(MobEffects.DOLPHINS_GRACE, MobEffects.WATER_BREATHING));
     });
-    private static final List<GodSet> SETS = List.of(POSEIDON);
+    static final GodSet SVAROG = new GodSet(ModTags.Items.SVAROG_ARMOUR, player -> {
+        if (!player.isOnFire() && !player.isInLava()) return;
+        giveEffects(player, BEACON_EFFECTS);
+        giveEffects(player, List.of(MobEffects.FIRE_RESISTANCE));
+    });
+    private static final List<GodSet> SETS = List.of(POSEIDON, SVAROG);
 
-    private static DeferredItem<Item> poseidonPiece(String name, ArmorType type) {
-        return ITEMS.registerItem(name, props -> new Item(poseidonProperties(props, name, type)));
-    }
-
-    // Each piece gives +1 breathing and +1 attack knockback, so a full set gives 4 of each.
-    // Water movement is a quarter each: a full set reaches the game's cap of 1, the same as Depth Strider III.
-    private static Item.Properties poseidonProperties(Item.Properties props, String name, ArmorType type) {
+    private static DeferredItem<Item> piece(String god, ArmorType type, Bonus... bonuses) {
+        String name = god + "_" + type.getName();
         // the id must differ per piece, or the pieces would replace each other's bonus instead of stacking
         var id = ResourceLocation.fromNamespaceAndPath(Peruna.MODID, name);
-        var bonus = new AttributeModifier(id, 1, AttributeModifier.Operation.ADD_VALUE);
-        var swim = new AttributeModifier(id, 0.25, AttributeModifier.Operation.ADD_VALUE);
-        var slot = EquipmentSlotGroup.bySlot(type.getSlot());
-        return props
-                .humanoidArmor(POSEIDON_MATERIAL, type)
-                .attributes(POSEIDON_MATERIAL.createAttributes(type)
-                        .withModifierAdded(Attributes.OXYGEN_BONUS, bonus, slot)
-                        .withModifierAdded(Attributes.ATTACK_KNOCKBACK, bonus, slot)
-                        .withModifierAdded(Attributes.WATER_MOVEMENT_EFFICIENCY, swim, slot));
+        var material = new ArmorMaterial(BASE.durability(), BASE.defense(), BASE.enchantmentValue(), BASE.equipSound(),
+                BASE.toughness(), BASE.knockbackResistance(), BASE.repairIngredient(),
+                ResourceKey.create(EquipmentAssets.ROOT_ID, ResourceLocation.fromNamespaceAndPath(Peruna.MODID, god)));
+        return ITEMS.registerItem(name, props -> {
+            var attributes = material.createAttributes(type);
+            for (Bonus bonus : bonuses) {
+                attributes = attributes.withModifierAdded(bonus.attribute(),
+                        new AttributeModifier(id, bonus.amount(), bonus.operation()), EquipmentSlotGroup.bySlot(type.getSlot()));
+            }
+            props.humanoidArmor(material, type).attributes(attributes);
+            // No armour texture on helmets, so the game draws their 3D item model on the head, like a carved pumpkin:
+            // models/item/<god>_helmet_worn.json, editable in Blockbench.
+            if (type == ArmorType.HELMET) {
+                props.component(DataComponents.EQUIPPABLE,
+                        Equippable.builder(EquipmentSlot.HEAD).setEquipSound(BASE.equipSound()).build());
+            }
+            return new Item(props);
+        });
     }
 
-    private static void giveWaterEffects(ServerPlayer player) {
-        // Regeneration heals once per 50 ticks of its own timer; refreshing more often would stop it healing.
-        if (player.tickCount % 50 != 0) return;
-        for (var effect : WATER_EFFECTS) player.addEffect(new MobEffectInstance(effect, 100, 0, true, false, true));
+    /** Called every tick: starts each effect at once, then renews it when 50 ticks are left. */
+    static void giveEffects(LivingEntity wearer, List<Holder<MobEffect>> effects) {
+        for (var effect : effects) {
+            var current = wearer.getEffect(effect);
+            // Regeneration heals once per 50 ticks of its own timer; renewing sooner would stop it healing.
+            if (current == null || current.endsWithin(50)) {
+                wearer.addEffect(new MobEffectInstance(effect, 100, 0, true, false, true));
+            }
+        }
     }
 
     private static void onPlayerTick(PlayerTickEvent.Post event) {
