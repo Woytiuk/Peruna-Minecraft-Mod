@@ -42,30 +42,36 @@ public final class GodArmour {
     public static final DeferredItem<Item> POSEIDON_LEGGINGS = poseidonPiece("poseidon_leggings", ArmorType.LEGGINGS);
     public static final DeferredItem<Item> POSEIDON_BOOTS = poseidonPiece("poseidon_boots", ArmorType.BOOTS);
 
-    private static final List<Holder<MobEffect>> BEACON_EFFECTS = List.of(MobEffects.SPEED, MobEffects.HASTE,
-            MobEffects.RESISTANCE, MobEffects.JUMP_BOOST, MobEffects.STRENGTH, MobEffects.REGENERATION);
+    // the six beacon effects, plus dolphin-speed swimming
+    private static final List<Holder<MobEffect>> WATER_EFFECTS = List.of(MobEffects.SPEED, MobEffects.HASTE,
+            MobEffects.RESISTANCE, MobEffects.JUMP_BOOST, MobEffects.STRENGTH, MobEffects.REGENERATION,
+            MobEffects.DOLPHINS_GRACE);
 
     static final GodSet POSEIDON = new GodSet(ModTags.Items.POSEIDON_ARMOUR, player -> {
-        if (player.isInWater()) giveBeaconEffects(player);
+        if (player.isInWater()) giveWaterEffects(player);
     });
     private static final List<GodSet> SETS = List.of(POSEIDON);
 
     // Each piece gives +1 breathing and +1 attack knockback, so a full set gives 4 of each.
+    // Water movement is a quarter each: a full set reaches the game's cap of 1, the same as Depth Strider III.
     private static DeferredItem<Item> poseidonPiece(String name, ArmorType type) {
         // the id must differ per piece, or the pieces would replace each other's bonus instead of stacking
-        var bonus = new AttributeModifier(ResourceLocation.fromNamespaceAndPath(Peruna.MODID, name), 1, AttributeModifier.Operation.ADD_VALUE);
+        var id = ResourceLocation.fromNamespaceAndPath(Peruna.MODID, name);
+        var bonus = new AttributeModifier(id, 1, AttributeModifier.Operation.ADD_VALUE);
+        var swim = new AttributeModifier(id, 0.25, AttributeModifier.Operation.ADD_VALUE);
         var slot = EquipmentSlotGroup.bySlot(type.getSlot());
         return ITEMS.registerItem(name, props -> new Item(props
                 .humanoidArmor(POSEIDON_MATERIAL, type)
                 .attributes(POSEIDON_MATERIAL.createAttributes(type)
                         .withModifierAdded(Attributes.OXYGEN_BONUS, bonus, slot)
-                        .withModifierAdded(Attributes.ATTACK_KNOCKBACK, bonus, slot))));
+                        .withModifierAdded(Attributes.ATTACK_KNOCKBACK, bonus, slot)
+                        .withModifierAdded(Attributes.WATER_MOVEMENT_EFFICIENCY, swim, slot))));
     }
 
-    private static void giveBeaconEffects(ServerPlayer player) {
+    private static void giveWaterEffects(ServerPlayer player) {
         // Regeneration heals once per 50 ticks of its own timer; refreshing more often would stop it healing.
         if (player.tickCount % 50 != 0) return;
-        for (var effect : BEACON_EFFECTS) player.addEffect(new MobEffectInstance(effect, 100, 0, true, false, true));
+        for (var effect : WATER_EFFECTS) player.addEffect(new MobEffectInstance(effect, 100, 0, true, false, true));
     }
 
     private static void onPlayerTick(PlayerTickEvent.Post event) {
