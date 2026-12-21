@@ -6,6 +6,7 @@ import com.peruna.perunamod.item.ModArmour;
 import com.peruna.perunamod.item.ModCreativeModTabs;
 import com.peruna.perunamod.item.ModItems;
 import com.peruna.perunamod.item.ModTools;
+import com.peruna.perunamod.sacredsite.SacredSite;
 import com.mojang.logging.LogUtils;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
@@ -27,6 +28,7 @@ public class Peruna {
         ModTools.ITEMS.register(modEventBus);
         ModArmour.ITEMS.register(modEventBus);
         CastingPot.register(modEventBus);
+        SacredSite.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
     }

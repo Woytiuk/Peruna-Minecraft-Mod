@@ -3,6 +3,7 @@ package com.peruna.perunamod.item;
 import com.peruna.perunamod.Peruna;
 import com.peruna.perunamod.block.ModBlocks;
 import com.peruna.perunamod.castingpot.CastingPot;
+import com.peruna.perunamod.sacredsite.SacredSite;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -38,6 +39,8 @@ public class ModCreativeModTabs {
                         output.accept(ModArmour.BRONZE_BOOTS);
                         //Celestial Bronze
                         output.accept(ModItems.CELESTIAL_BRONZE);
+                        output.accept(SacredSite.LOGOS);
+                        output.accept(SacredSite.CELESTIAL_BRONZE_COMPASS);
                         output.accept(ModArmour.CELESTIAL_BRONZE_HELMET);
                         output.accept(ModArmour.CELESTIAL_BRONZE_CHESTPLATE);
                         output.accept(ModArmour.CELESTIAL_BRONZE_LEGGINGS);
