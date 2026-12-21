@@ -1,6 +1,7 @@
 package com.peruna.perunamod;
 
 import com.peruna.perunamod.block.ModBlocks;
+import com.peruna.perunamod.castingpot.CastingPot;
 import com.peruna.perunamod.item.ModArmour;
 import com.peruna.perunamod.item.ModCreativeModTabs;
 import com.peruna.perunamod.item.ModItems;
@@ -25,6 +26,7 @@ public class Peruna {
         ModBlocks.register(modEventBus);
         ModTools.ITEMS.register(modEventBus);
         ModArmour.ITEMS.register(modEventBus);
+        CastingPot.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
     }

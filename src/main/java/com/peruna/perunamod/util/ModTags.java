@@ -21,10 +21,17 @@ public class ModTags {
     public static class Items{
         public static final TagKey<Item> BRONZE_INGOTS = commonTag("ingots/bronze");
         public static final TagKey<Item> CELESTIAL_BRONZE_INGOTS = commonTag("ingots/celestial_bronze");
+        // what a Casting Pot accepts as iron and copper
+        public static final TagKey<Item> CASTING_POT_IRON = modTag("casting_pot/iron");
+        public static final TagKey<Item> CASTING_POT_COPPER = modTag("casting_pot/copper");
 
         // "c" is the shared namespace other mods use for common tags
         private static TagKey<Item> commonTag(String name){
             return ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", name));
+        }
+
+        private static TagKey<Item> modTag(String name){
+            return ItemTags.create(ResourceLocation.fromNamespaceAndPath(Peruna.MODID, name));
         }
     }
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "minecraft:clay_ball",
+    "W": "minecraft:honeycomb"
+  },
+  "pattern": [
+    "WCW",
+    "CCC",
+    "WCW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "peruna:casting_pot"
+  }
+}

@@ -24,5 +24,8 @@
   "item.peruna.celestial_bronze_leggings": "Celestial Bronze Leggings",
   "item.peruna.celestial_bronze_boots": "Celestial Bronze Boots",
   "item.peruna.celestial_bronze": "Celestial Bronze Ingot",
-  "creativetab.perunamod.peruna_items": "Peruna"
+  "creativetab.perunamod.peruna_items": "Peruna",
+  "item.peruna.casting_pot": "Casting Pot",
+  "item.peruna.casting_pot.iron": "Iron: %s/%s",
+  "item.peruna.casting_pot.copper": "Copper: %s/%s"
 }

@@ -2,6 +2,7 @@ package com.peruna.perunamod.item;
 
 import com.peruna.perunamod.Peruna;
 import com.peruna.perunamod.block.ModBlocks;
+import com.peruna.perunamod.castingpot.CastingPot;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -21,6 +22,7 @@ public class ModCreativeModTabs {
                         //Food
                         output.accept(ModItems.AMBROSIA);
                         // Bronze
+                        output.accept(CastingPot.CASTING_POT);
                         output.accept(ModItems.BRONZE);
                         output.accept(ModItems.BRONZEN);
                         output.accept(ModBlocks.BRONZE_BLOCK);
