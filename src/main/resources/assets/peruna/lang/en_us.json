@@ -27,5 +27,9 @@
   "creativetab.perunamod.peruna_items": "Peruna",
   "item.peruna.casting_pot": "Casting Pot",
   "item.peruna.casting_pot.iron": "Iron: %s/%s",
-  "item.peruna.casting_pot.copper": "Copper: %s/%s"
+  "item.peruna.casting_pot.copper": "Copper: %s/%s",
+  "item.peruna.logos": "Logos",
+  "item.peruna.forge_template": "Mythic Forge Template",
+  "item.peruna.celestial_bronze_compass": "Celestial Bronze Compass",
+  "item.peruna.celestial_bronze_compass.none": "No Sacred site nearby"
 }
