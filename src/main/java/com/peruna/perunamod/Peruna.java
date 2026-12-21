@@ -2,6 +2,7 @@ package com.peruna.perunamod;
 
 import com.peruna.perunamod.block.ModBlocks;
 import com.peruna.perunamod.castingpot.CastingPot;
+import com.peruna.perunamod.forge.MythicForge;
 import com.peruna.perunamod.item.ModArmour;
 import com.peruna.perunamod.item.ModCreativeModTabs;
 import com.peruna.perunamod.item.ModItems;
@@ -29,6 +30,7 @@ public class Peruna {
         ModArmour.ITEMS.register(modEventBus);
         CastingPot.register(modEventBus);
         SacredSite.register(modEventBus);
+        MythicForge.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
     }
