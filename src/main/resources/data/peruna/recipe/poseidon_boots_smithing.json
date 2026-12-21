@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "peruna:forge_template",
+  "base": "peruna:celestial_bronze_boots",
+  "addition": "minecraft:heart_of_the_sea",
+  "result": {
+    "id": "peruna:poseidon_boots"
+  }
+}

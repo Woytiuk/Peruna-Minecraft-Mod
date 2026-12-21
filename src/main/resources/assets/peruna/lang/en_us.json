@@ -30,6 +30,10 @@
   "item.peruna.casting_pot.copper": "Copper: %s/%s",
   "item.peruna.logos": "Logos",
   "item.peruna.forge_template": "Mythic Forge Template",
+  "item.peruna.poseidon_helmet": "Poseidon's Helmet",
+  "item.peruna.poseidon_chestplate": "Poseidon's Chestplate",
+  "item.peruna.poseidon_leggings": "Poseidon's Leggings",
+  "item.peruna.poseidon_boots": "Poseidon's Boots",
   "item.peruna.celestial_bronze_compass": "Celestial Bronze Compass",
   "item.peruna.celestial_bronze_compass.none": "No Sacred site nearby"
 }
