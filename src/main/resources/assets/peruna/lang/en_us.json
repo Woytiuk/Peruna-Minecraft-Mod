@@ -38,6 +38,11 @@
   "item.peruna.svarog_chestplate": "Svarog's Chestplate",
   "item.peruna.svarog_leggings": "Svarog's Leggings",
   "item.peruna.svarog_boots": "Svarog's Boots",
+  "item.peruna.shard_of_peruna": "Shard of Peruna",
+  "item.peruna.perun_helmet": "Perun's Helmet",
+  "item.peruna.perun_chestplate": "Perun's Chestplate",
+  "item.peruna.perun_leggings": "Perun's Leggings",
+  "item.peruna.perun_boots": "Perun's Boots",
   "container.peruna.svarog_forge": "Svarog's Forge: %s gold each",
   "item.peruna.celestial_bronze_compass": "Celestial Bronze Compass",
   "item.peruna.celestial_bronze_compass.none": "No Sacred site nearby"

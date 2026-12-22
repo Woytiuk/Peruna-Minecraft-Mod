@@ -62,6 +62,11 @@ public class ModCreativeModTabs {
                         output.accept(GodArmour.SVAROG_CHESTPLATE);
                         output.accept(GodArmour.SVAROG_LEGGINGS);
                         output.accept(GodArmour.SVAROG_BOOTS);
+                        output.accept(GodArmour.SHARD_OF_PERUNA);
+                        output.accept(GodArmour.PERUN_HELMET);
+                        output.accept(GodArmour.PERUN_CHESTPLATE);
+                        output.accept(GodArmour.PERUN_LEGGINGS);
+                        output.accept(GodArmour.PERUN_BOOTS);
                     })).build());
 
     public static void register(IEventBus eventBus){

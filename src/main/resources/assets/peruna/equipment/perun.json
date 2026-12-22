@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "peruna:perun"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "peruna:perun"
+      }
+    ],
+    "wings": [
+      {
+        "texture": "peruna:perun"
+      }
+    ]
+  }
+}

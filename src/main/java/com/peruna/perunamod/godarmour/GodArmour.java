@@ -9,6 +9,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Unit;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -60,6 +61,16 @@ public final class GodArmour {
     public static final DeferredItem<Item> SVAROG_LEGGINGS = piece("svarog", ArmorType.LEGGINGS, SVAROG_BONUSES);
     public static final DeferredItem<Item> SVAROG_BOOTS = piece("svarog", ArmorType.BOOTS, SVAROG_BONUSES);
 
+    public static final DeferredItem<Item> SHARD_OF_PERUNA = ITEMS.registerSimpleItem("shard_of_peruna");
+    public static final DeferredItem<Item> PERUN_HELMET = piece("perun", ArmorType.HELMET);
+    // glides like an elytra
+    public static final DeferredItem<Item> PERUN_CHESTPLATE = piece("perun", ArmorType.CHESTPLATE,
+            new Item.Properties().component(DataComponents.GLIDER, Unit.INSTANCE));
+    public static final DeferredItem<Item> PERUN_LEGGINGS = piece("perun", ArmorType.LEGGINGS);
+    // 24% less fall damage, the same as Feather Falling II, and it adds to the enchantment
+    public static final DeferredItem<Item> PERUN_BOOTS = piece("perun", ArmorType.BOOTS,
+            new Bonus(Attributes.FALL_DAMAGE_MULTIPLIER, -0.24, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+
     private static final List<Holder<MobEffect>> BEACON_EFFECTS = List.of(MobEffects.SPEED, MobEffects.HASTE,
             MobEffects.RESISTANCE, MobEffects.JUMP_BOOST, MobEffects.STRENGTH, MobEffects.REGENERATION);
 
@@ -74,9 +85,15 @@ public final class GodArmour {
         giveEffects(player, BEACON_EFFECTS);
         giveEffects(player, List.of(MobEffects.FIRE_RESISTANCE));
     });
+    // Perun's bonuses answer hits, strikes and gliding instead of ticking: see PerunStorm.
+    static final GodSet PERUN = new GodSet(ModTags.Items.PERUN_ARMOUR, player -> {});
     private static final List<GodSet> SETS = List.of(POSEIDON, SVAROG);
 
     private static DeferredItem<Item> piece(String god, ArmorType type, Bonus... bonuses) {
+        return piece(god, type, new Item.Properties(), bonuses);
+    }
+
+    private static DeferredItem<Item> piece(String god, ArmorType type, Item.Properties properties, Bonus... bonuses) {
         String name = god + "_" + type.getName();
         // the id must differ per piece, or the pieces would replace each other's bonus instead of stacking
         var id = ResourceLocation.fromNamespaceAndPath(Peruna.MODID, name);
@@ -97,7 +114,7 @@ public final class GodArmour {
                         Equippable.builder(EquipmentSlot.HEAD).setEquipSound(BASE.equipSound()).build());
             }
             return new Item(props);
-        });
+        }, properties);
     }
 
     /** Called every tick: starts each effect at once, then renews it when 50 ticks are left. */
@@ -123,6 +140,7 @@ public final class GodArmour {
     public static void register(IEventBus modEventBus) {
         ITEMS.register(modEventBus);
         SvarogForge.register(modEventBus);
+        PerunStorm.register();
         GodArmourTests.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(GodArmour::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(GodArmour::onIncomingDamage);
