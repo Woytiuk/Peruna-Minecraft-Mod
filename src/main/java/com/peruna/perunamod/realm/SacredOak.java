@@ -3,11 +3,13 @@ package com.peruna.perunamod.realm;
 import com.mojang.serialization.MapCodec;
 import com.peruna.perunamod.Peruna;
 import java.util.Optional;
+import java.util.Set;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -24,7 +26,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * The sacred oak: a pale tree with a carved face that leads to the Divine Realm.
+ * The sacred oak: a pale tree that leads to the Divine Realm wherever a face is carved into it.
  * Its shape, the cut-down ones in the Overworld, the realm and its forest are JSON in data/peruna.
  */
 public final class SacredOak {
@@ -32,6 +34,8 @@ public final class SacredOak {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Peruna.MODID);
     private static final DeferredRegister<TreeDecoratorType<?>> DECORATORS =
             DeferredRegister.create(Registries.TREE_DECORATOR_TYPE, Peruna.MODID);
+    private static final DeferredRegister<PoiType> POIS =
+            DeferredRegister.create(Registries.POINT_OF_INTEREST_TYPE, Peruna.MODID);
 
     public static final ResourceKey<Level> DIVINE_REALM = ResourceKey.create(Registries.DIMENSION, id("divine_realm"));
     public static final ResourceKey<ConfiguredFeature<?, ?>> TREE = ResourceKey.create(Registries.CONFIGURED_FEATURE, id("sacred_oak"));
@@ -56,6 +60,10 @@ public final class SacredOak {
     static final DeferredHolder<TreeDecoratorType<?>, TreeDecoratorType<CarvedFaceDecorator>> CARVED_FACE =
             DECORATORS.register("carved_face", () -> new TreeDecoratorType<>(MapCodec.unit(CarvedFaceDecorator.INSTANCE)));
 
+    /** Lets the game look up where faces are, the way it does for Nether portals. */
+    static final DeferredHolder<PoiType, PoiType> FACE_POI = POIS.register("carved_face",
+            () -> new PoiType(Set.copyOf(CARVED.get().getStateDefinition().getPossibleStates()), 0, 1));
+
     private static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath(Peruna.MODID, path);
     }
@@ -65,6 +73,7 @@ public final class SacredOak {
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         DECORATORS.register(modEventBus);
+        POIS.register(modEventBus);
         SacredOakTests.register(modEventBus);
     }
 
