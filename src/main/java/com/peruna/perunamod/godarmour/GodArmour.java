@@ -69,6 +69,7 @@ public final class GodArmour {
         giveEffects(player, List.of(MobEffects.DOLPHINS_GRACE, MobEffects.WATER_BREATHING));
     });
     static final GodSet SVAROG = new GodSet(ModTags.Items.SVAROG_ARMOUR, player -> {
+        SvarogForge.mend(player.getInventory());
         if (!player.isOnFire() && !player.isInLava()) return;
         giveEffects(player, BEACON_EFFECTS);
         giveEffects(player, List.of(MobEffects.FIRE_RESISTANCE));
@@ -121,6 +122,7 @@ public final class GodArmour {
 
     public static void register(IEventBus modEventBus) {
         ITEMS.register(modEventBus);
+        SvarogForge.COMPONENTS.register(modEventBus);
         GodArmourTests.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(GodArmour::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(GodArmour::onIncomingDamage);
