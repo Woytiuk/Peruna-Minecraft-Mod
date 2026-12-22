@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "minecraft:phantom_membrane",
+    "L": "peruna:logos",
+    "O": "#peruna:shard_oak"
+  },
+  "pattern": [
+    "PLP",
+    "OOO"
+  ],
+  "result": {
+    "count": 1,
+    "id": "peruna:shard_of_peruna"
+  }
+}

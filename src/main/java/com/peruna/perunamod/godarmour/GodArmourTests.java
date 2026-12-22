@@ -4,6 +4,7 @@ import com.peruna.perunamod.Peruna;
 import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.FunctionGameTestInstance;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -14,6 +15,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
@@ -22,6 +24,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -40,6 +43,12 @@ final class GodArmourTests {
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> SVAROG_FORGED_GEAR =
             FUNCTIONS.register("svarog_forged_gear", () -> GodArmourTests::svarogForgedGear);
 
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> PERUN_LIGHTNING =
+            FUNCTIONS.register("perun_lightning", () -> GodArmourTests::perunLightning);
+
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> PERUN_ELYTRA_SLOT =
+            FUNCTIONS.register("perun_elytra_slot", () -> GodArmourTests::perunElytraSlot);
+
     static void register(IEventBus modEventBus) {
         FUNCTIONS.register(modEventBus);
         modEventBus.addListener(GodArmourTests::registerTests);
@@ -47,7 +56,7 @@ final class GodArmourTests {
 
     private static void registerTests(RegisterGameTestsEvent event) {
         var environment = event.registerEnvironment(ResourceLocation.fromNamespaceAndPath(Peruna.MODID, "god_armour"));
-        for (var test : List.of(GUARDIAN_IMMUNITY, SVAROG_SET, SVAROG_FORGED_GEAR)) {
+        for (var test : List.of(GUARDIAN_IMMUNITY, SVAROG_SET, SVAROG_FORGED_GEAR, PERUN_LIGHTNING, PERUN_ELYTRA_SLOT)) {
             event.registerTest(test.getId(), new FunctionGameTestInstance(test.getKey(),
                     new TestData<>(environment, ResourceLocation.withDefaultNamespace("empty"), 100, 0, true)));
         }
@@ -105,6 +114,38 @@ final class GodArmourTests {
         SvarogForge.mend(new SimpleContainer(forged, ordinary));
         helper.assertTrue(forged.getDamageValue() == 0, Component.literal("forged gear is mended"));
         helper.assertTrue(ordinary.getDamageValue() == 31, Component.literal("ordinary gear is not"));
+        helper.succeed();
+    }
+
+    // A full set adds a bolt's damage to each new hit but not to spam-clicks, and real bolts skip the wearer.
+    private static void perunLightning(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var wearer = helper.makeMockPlayer(GameType.SURVIVAL);
+        var target = helper.spawn(EntityType.PIG, BlockPos.ZERO);
+        wear(wearer, GodArmour.PERUN_HELMET, GodArmour.PERUN_CHESTPLATE, GodArmour.PERUN_LEGGINGS, GodArmour.PERUN_BOOTS);
+        float health = target.getHealth();
+        target.hurtServer(level, level.damageSources().playerAttack(wearer), 1);
+        helper.assertTrue(target.getHealth() == health - 6, Component.literal("hit for 1 plus 5 lightning"));
+        target.hurtServer(level, level.damageSources().playerAttack(wearer), 1);
+        helper.assertTrue(target.getHealth() == health - 6, Component.literal("a second click adds nothing"));
+
+        var bolt = new LightningBolt(EntityType.LIGHTNING_BOLT, level);
+        helper.assertTrue(EventHooks.onEntityStruckByLightning(wearer, bolt), Component.literal("lightning skips the wearer"));
+        helper.assertTrue(!EventHooks.onEntityStruckByLightning(target, bolt), Component.literal("but not anything else"));
+        helper.succeed();
+    }
+
+    // The chestplate glides only with an elytra in it, gives the same elytra back, and can still be worn afterwards.
+    private static void perunElytraSlot(GameTestHelper helper) {
+        var chestplate = new ItemStack(GodArmour.PERUN_CHESTPLATE.get());
+        var untouched = chestplate.copy();
+        var elytra = new ItemStack(Items.ELYTRA);
+        elytra.setDamageValue(100);
+        helper.assertTrue(!chestplate.has(DataComponents.GLIDER), Component.literal("no elytra, no gliding"));
+        PerunChestplateItem.insert(chestplate, elytra.copy());
+        helper.assertTrue(chestplate.has(DataComponents.GLIDER), Component.literal("glides with an elytra"));
+        helper.assertTrue(ItemStack.matches(PerunChestplateItem.takeOut(chestplate), elytra), Component.literal("the same elytra comes back"));
+        helper.assertTrue(ItemStack.matches(chestplate, untouched), Component.literal("the chestplate is as it was"));
         helper.succeed();
     }
 

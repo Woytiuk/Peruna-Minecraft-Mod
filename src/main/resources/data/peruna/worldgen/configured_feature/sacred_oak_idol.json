@@ -1,0 +1,50 @@
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "peruna:sacred_oak_idol",
+            "Properties": {
+              "facing": "north",
+              "half": "lower"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "peruna:sacred_oak_idol",
+            "Properties": {
+              "facing": "east",
+              "half": "lower"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "peruna:sacred_oak_idol",
+            "Properties": {
+              "facing": "south",
+              "half": "lower"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "peruna:sacred_oak_idol",
+            "Properties": {
+              "facing": "west",
+              "half": "lower"
+            }
+          },
+          "weight": 1
+        }
+      ]
+    }
+  }
+}

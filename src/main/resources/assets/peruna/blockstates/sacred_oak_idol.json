@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "facing=north,half=lower": {
+      "model": "peruna:block/sacred_oak_idol"
+    },
+    "facing=north,half=upper": {
+      "model": "peruna:block/sacred_oak_idol_top"
+    },
+    "facing=east,half=lower": {
+      "model": "peruna:block/sacred_oak_idol",
+      "y": 90
+    },
+    "facing=east,half=upper": {
+      "model": "peruna:block/sacred_oak_idol_top"
+    },
+    "facing=south,half=lower": {
+      "model": "peruna:block/sacred_oak_idol",
+      "y": 180
+    },
+    "facing=south,half=upper": {
+      "model": "peruna:block/sacred_oak_idol_top"
+    },
+    "facing=west,half=lower": {
+      "model": "peruna:block/sacred_oak_idol",
+      "y": 270
+    },
+    "facing=west,half=upper": {
+      "model": "peruna:block/sacred_oak_idol_top"
+    }
+  }
+}
