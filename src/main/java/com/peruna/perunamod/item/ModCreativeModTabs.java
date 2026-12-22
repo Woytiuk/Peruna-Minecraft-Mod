@@ -4,6 +4,7 @@ import com.peruna.perunamod.Peruna;
 import com.peruna.perunamod.block.ModBlocks;
 import com.peruna.perunamod.castingpot.CastingPot;
 import com.peruna.perunamod.forge.MythicForge;
+import com.peruna.perunamod.godarmour.GodArmour;
 import com.peruna.perunamod.sacredsite.SacredSite;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -52,6 +53,15 @@ public class ModCreativeModTabs {
                         output.accept(ModTools.CELESTIAL_BRONZE_PICKAXE);
                         output.accept(ModTools.CELESTIAL_BRONZE_AXE);
                         output.accept(ModTools.CELESTIAL_BRONZE_HOE);
+                        //God armour
+                        output.accept(GodArmour.POSEIDON_HELMET);
+                        output.accept(GodArmour.POSEIDON_CHESTPLATE);
+                        output.accept(GodArmour.POSEIDON_LEGGINGS);
+                        output.accept(GodArmour.POSEIDON_BOOTS);
+                        output.accept(GodArmour.SVAROG_HELMET);
+                        output.accept(GodArmour.SVAROG_CHESTPLATE);
+                        output.accept(GodArmour.SVAROG_LEGGINGS);
+                        output.accept(GodArmour.SVAROG_BOOTS);
                     })).build());
 
     public static void register(IEventBus eventBus){

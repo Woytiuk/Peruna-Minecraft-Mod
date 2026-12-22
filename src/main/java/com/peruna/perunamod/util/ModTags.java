@@ -24,6 +24,8 @@ public class ModTags {
         // what a Casting Pot accepts as iron and copper
         public static final TagKey<Item> CASTING_POT_IRON = modTag("casting_pot/iron");
         public static final TagKey<Item> CASTING_POT_COPPER = modTag("casting_pot/copper");
+        public static final TagKey<Item> POSEIDON_ARMOUR = modTag("god_armour/poseidon");
+        public static final TagKey<Item> SVAROG_ARMOUR = modTag("god_armour/svarog");
 
         // "c" is the shared namespace other mods use for common tags
         private static TagKey<Item> commonTag(String name){

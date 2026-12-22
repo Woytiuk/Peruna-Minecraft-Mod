@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "peruna:poseidon"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "peruna:poseidon"
+      }
+    ]
+  }
+}

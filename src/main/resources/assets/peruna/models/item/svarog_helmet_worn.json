@@ -1,0 +1,1273 @@
+{
+  "texture_size": [
+    32,
+    32
+  ],
+  "textures": {
+    "helmet": "peruna:item/svarog_helmet_worn",
+    "particle": "peruna:item/svarog_helmet_worn"
+  },
+  "elements": [
+    {
+      "name": "rim",
+      "from": [
+        2.7,
+        8.2,
+        2.7
+      ],
+      "to": [
+        13.3,
+        9.2,
+        13.3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            3.0,
+            5.3,
+            3.5
+          ],
+          "texture": "#helmet"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            3.0,
+            5.3,
+            3.5
+          ],
+          "texture": "#helmet"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            3.0,
+            5.3,
+            3.5
+          ],
+          "texture": "#helmet"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            3.0,
+            5.3,
+            3.5
+          ],
+          "texture": "#helmet"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            3.0,
+            5.3,
+            3.5
+          ],
+          "texture": "#helmet"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            3.0,
+            5.3,
+            3.5
+          ],
+          "texture": "#helmet"
+        }
+      }
+    },
+    {
+      "name": "bowl",
+      "from": [
+        3,
+        9.2,
+        3
+      ],
+      "to": [
+        13,
+        12,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            1.4
+          ],
+          "texture": "#helmet"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            1.4
+          ],
+          "texture": "#helmet"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            1.4
+          ],
+          "texture": "#helmet"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.0,
+            5.0,
+            1.4
+          ],
+          "texture": "#helmet"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            4.0,
+            5.0,
+            5.0
+          ],
+          "texture": "#helmet"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            4.0,
+            5.0,
+            5.0
+          ],
+          "texture": "#helmet"
+        }
+      }
+    },
+    {
+      "name": "bowl_upper",
+      "from": [
+        3.4,
+        12,
+        3.4
+      ],
+      "to": [
+        12.6,
+        13.4,
+        12.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            1.5,
+            4.6,
+            2.2
+          ],
+          "texture": "#helmet"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            1.5,
+            4.6,
+            2.2
+          ],
+          "texture": "#helmet"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            1.5,
+            4.6,
+            2.2
+          ],
+          "texture": "#helmet"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            1.5,
+            4.6,
+            2.2
+          ],
+          "texture": "#helmet"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            4.0,
+            4.6,
+            5.0
+          ],
+          "texture": "#helmet"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            4.0,
+            4.6,
+            5.0
+          ],
+          "texture": "#helmet"
+        }
+      }
+    },
+    {
+      "name": "band",
+      "from": [
+        4,
+        13.4,
+        4
+      ],
+      "to": [
+        12,
+        14.2,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            3.0,
+            4.0,
+            3.4
+          ],
+          "texture": "#helmet"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            3.0,
+            4.0,
+            3.4
+          ],
+          "texture": "#helmet"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            3.0,
+            4.0,
+            3.4
+          ],
+          "texture": "#helmet"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            3.0,
+            4.0,
+            3.4
+          ],
+          "texture": "#helmet"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            5.0
+          ],
+          "texture": "#helmet"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            5.0
+          ],
+          "texture": "#helmet"
+        }
+      }
+    },
+    {
+      "name": "cone_1",
+      "from": [
+        4.6,
+        14.2,
+        4.6
+      ],
+      "to": [
+        11.4,
+        16,
+        11.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            3.4,
+            0.9
+          ],
+          "texture": "#helmet"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            3.4,
+            0.9
+          ],
+          "texture": "#helmet"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            3.4,
+            0.9
+          ],
+          "texture": "#helmet"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.0,
+            3.4,
+            0.9
+          ],
+          "texture": "#helmet"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            4.0,
+            3.4,
+            5.0
+          ],
+          "texture": "#helmet"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            4.0,
+            3.4,
+            5.0
+          ],
+          "texture": "#helmet"
+        }
+      }
+    },
+    {
+      "name": "cone_2",
+      "from": [
+        5.8,
+        16,
+        5.8
+      ],
+      "to": [
+        10.2,
+        17.8,
+        10.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            1.5,
+            2.2,
+            2.4
+          ],
+          "texture": "#helmet"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            1.5,
+            2.2,
+            2.4
+          ],
+          "texture": "#helmet"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            1.5,
+            2.2,
+            2.4
+          ],
+          "texture": "#helmet"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            1.5,
+            2.2,
+            2.4
+          ],
+          "texture": "#helmet"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            4.0,
+            2.2,
+            5.0
+          ],
+          "texture": "#helmet"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            4.0,
+            2.2,
+            5.0
+          ],
+          "texture": "#helmet"
+        }
+      }
+    },
+    {
+      "name": "cone_3",
+      "from": [
+        6.8,
+        17.8,
+        6.8
+      ],
+      "to": [
+        9.2,
+        19.4,
+        9.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.0,
+            0.0,
+            7.2,
+            0.8
+          ],
+          "texture": "#helmet"
+        },
+        "south": {
+          "uv": [
+            6.0,
+            0.0,
+            7.2,
+            0.8
+          ],
+          "texture": "#helmet"
+        },
+        "east": {
+          "uv": [
+            6.0,
+            0.0,
+            7.2,
+            0.8
+          ],
+          "texture": "#helmet"
+        },
+        "west": {
+          "uv": [
+            6.0,
+            0.0,
+            7.2,
+            0.8
+          ],
+          "texture": "#helmet"
+        },
+        "up": {
+          "uv": [
+            6.0,
+            0.0,
+            7.2,
+            1.2
+          ],
+          "texture": "#helmet"
+        },
+        "down": {
+          "uv": [
+            6.0,
+            0.0,
+            7.2,
+            1.2
+          ],
+          "texture": "#helmet"
+        }
+      }
+    },
+    {
+      "name": "finial",
+      "from": [
+        6.5,
+        19.4,
+        6.5
+      ],
+      "to": [
+        9.5,
+        20.2,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.0,
+            0.0,
+            9.5,
+            0.4
+          ],
+          "texture": "#helmet"
+        },
+        "south": {
+          "uv": [
+            8.0,
+            0.0,
+            9.5,
+            0.4
+          ],
+          "texture": "#helmet"
+        },
+        "east": {
+          "uv": [
+            8.0,
+            0.0,
+            9.5,
+            0.4
+          ],
+          "texture": "#helmet"
+        },
+        "west": {
+          "uv": [
+            8.0,
+            0.0,
+            9.5,
+            0.4
+          ],
+          "texture": "#helmet"
+        },
+        "up": {
+          "uv": [
+            8.0,
+            0.0,
+            9.5,
+            1.5
+          ],
+          "texture": "#helmet"
+        },
+        "down": {
+          "uv": [
+            8.0,
+            0.0,
+            9.5,
+            1.5
+          ],
+          "texture": "#helmet"
+        }
+      }
+    },
+    {
+      "name": "flame",
+      "from": [
+        7.1,
+        20.2,
+        7.1
+      ],
+      "to": [
+        8.9,
+        22,
+        8.9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.0,
+            0.0,
+            10.9,
+            0.9
+          ],
+          "texture": "#helmet"
+        },
+        "south": {
+          "uv": [
+            10.0,
+            0.0,
+            10.9,
+            0.9
+          ],
+          "texture": "#helmet"
+        },
+        "east": {
+          "uv": [
+            10.0,
+            0.0,
+            10.9,
+            0.9
+          ],
+          "texture": "#helmet"
+        },
+        "west": {
+          "uv": [
+            10.0,
+            0.0,
+            10.9,
+            0.9
+          ],
+          "texture": "#helmet"
+        },
+        "up": {
+          "uv": [
+            10.0,
+            0.0,
+            10.9,
+            0.9
+          ],
+          "texture": "#helmet"
+        },
+        "down": {
+          "uv": [
+            10.0,
+            0.0,
+            10.9,
+            0.9
+          ],
+          "texture": "#helmet"
+        }
+      }
+    },
+    {
+      "name": "flame_tip",
+      "from": [
+        7.5,
+        22,
+        7.5
+      ],
+      "to": [
+        8.5,
+        23.6,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.0,
+            0.0,
+            10.5,
+            0.8
+          ],
+          "texture": "#helmet"
+        },
+        "south": {
+          "uv": [
+            10.0,
+            0.0,
+            10.5,
+            0.8
+          ],
+          "texture": "#helmet"
+        },
+        "east": {
+          "uv": [
+            10.0,
+            0.0,
+            10.5,
+            0.8
+          ],
+          "texture": "#helmet"
+        },
+        "west": {
+          "uv": [
+            10.0,
+            0.0,
+            10.5,
+            0.8
+          ],
+          "texture": "#helmet"
+        },
+        "up": {
+          "uv": [
+            10.0,
+            0.0,
+            10.5,
+            0.5
+          ],
+          "texture": "#helmet"
+        },
+        "down": {
+          "uv": [
+            10.0,
+            0.0,
+            10.5,
+            0.5
+          ],
+          "texture": "#helmet"
+        }
+      }
+    },
+    {
+      "name": "brow_plate",
+      "from": [
+        5,
+        9.2,
+        2.4
+      ],
+      "to": [
+        11,
+        11,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.0,
+            0.0,
+            10.0,
+            0.9
+          ],
+          "texture": "#helmet"
+        },
+        "south": {
+          "uv": [
+            8.0,
+            0.0,
+            10.0,
+            0.9
+          ],
+          "texture": "#helmet"
+        },
+        "east": {
+          "uv": [
+            8.0,
+            0.0,
+            8.3,
+            0.9
+          ],
+          "texture": "#helmet"
+        },
+        "west": {
+          "uv": [
+            8.0,
+            0.0,
+            8.3,
+            0.9
+          ],
+          "texture": "#helmet"
+        },
+        "up": {
+          "uv": [
+            8.0,
+            0.0,
+            10.0,
+            0.3
+          ],
+          "texture": "#helmet"
+        },
+        "down": {
+          "uv": [
+            8.0,
+            0.0,
+            10.0,
+            0.3
+          ],
+          "texture": "#helmet"
+        }
+      }
+    },
+    {
+      "name": "brow_peak",
+      "from": [
+        6.6,
+        11,
+        2.5
+      ],
+      "to": [
+        9.4,
+        12.6,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.0,
+            0.0,
+            9.4,
+            0.8
+          ],
+          "texture": "#helmet"
+        },
+        "south": {
+          "uv": [
+            8.0,
+            0.0,
+            9.4,
+            0.8
+          ],
+          "texture": "#helmet"
+        },
+        "east": {
+          "uv": [
+            8.0,
+            0.0,
+            8.25,
+            0.8
+          ],
+          "texture": "#helmet"
+        },
+        "west": {
+          "uv": [
+            8.0,
+            0.0,
+            8.25,
+            0.8
+          ],
+          "texture": "#helmet"
+        },
+        "up": {
+          "uv": [
+            8.0,
+            0.0,
+            9.4,
+            0.25
+          ],
+          "texture": "#helmet"
+        },
+        "down": {
+          "uv": [
+            8.0,
+            0.0,
+            9.4,
+            0.25
+          ],
+          "texture": "#helmet"
+        }
+      }
+    },
+    {
+      "name": "nose_guard",
+      "from": [
+        7.4,
+        5,
+        2.6
+      ],
+      "to": [
+        8.6,
+        8.2,
+        3.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.0,
+            0.0,
+            8.6,
+            1.6
+          ],
+          "texture": "#helmet"
+        },
+        "south": {
+          "uv": [
+            8.0,
+            0.0,
+            8.6,
+            1.6
+          ],
+          "texture": "#helmet"
+        },
+        "east": {
+          "uv": [
+            8.0,
+            0.0,
+            8.5,
+            1.6
+          ],
+          "texture": "#helmet"
+        },
+        "west": {
+          "uv": [
+            8.0,
+            0.0,
+            8.5,
+            1.6
+          ],
+          "texture": "#helmet"
+        },
+        "up": {
+          "uv": [
+            8.0,
+            0.0,
+            8.6,
+            0.5
+          ],
+          "texture": "#helmet"
+        },
+        "down": {
+          "uv": [
+            8.0,
+            0.0,
+            8.6,
+            0.5
+          ],
+          "texture": "#helmet"
+        }
+      }
+    },
+    {
+      "name": "mail_left",
+      "from": [
+        3,
+        2.6,
+        5.4
+      ],
+      "to": [
+        3.8,
+        8.2,
+        12.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            6.0,
+            0.4,
+            8.8
+          ],
+          "texture": "#helmet"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            6.0,
+            0.4,
+            8.8
+          ],
+          "texture": "#helmet"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            6.0,
+            3.4,
+            8.8
+          ],
+          "texture": "#helmet"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            6.0,
+            3.4,
+            8.8
+          ],
+          "texture": "#helmet"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            6.0,
+            0.4,
+            9.4
+          ],
+          "texture": "#helmet"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            6.0,
+            0.4,
+            9.4
+          ],
+          "texture": "#helmet"
+        }
+      }
+    },
+    {
+      "name": "mail_right",
+      "from": [
+        12.2,
+        2.6,
+        5.4
+      ],
+      "to": [
+        13.0,
+        8.2,
+        12.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            6.0,
+            0.4,
+            8.8
+          ],
+          "texture": "#helmet"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            6.0,
+            0.4,
+            8.8
+          ],
+          "texture": "#helmet"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            6.0,
+            3.4,
+            8.8
+          ],
+          "texture": "#helmet"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            6.0,
+            3.4,
+            8.8
+          ],
+          "texture": "#helmet"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            6.0,
+            0.4,
+            9.4
+          ],
+          "texture": "#helmet"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            6.0,
+            0.4,
+            9.4
+          ],
+          "texture": "#helmet"
+        }
+      }
+    },
+    {
+      "name": "mail_back",
+      "from": [
+        3,
+        2.6,
+        12.2
+      ],
+      "to": [
+        13,
+        8.2,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            6.0,
+            5.0,
+            8.8
+          ],
+          "texture": "#helmet"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            6.0,
+            5.0,
+            8.8
+          ],
+          "texture": "#helmet"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            6.0,
+            0.4,
+            8.8
+          ],
+          "texture": "#helmet"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            6.0,
+            0.4,
+            8.8
+          ],
+          "texture": "#helmet"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            6.0,
+            5.0,
+            6.4
+          ],
+          "texture": "#helmet"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            6.0,
+            5.0,
+            6.4
+          ],
+          "texture": "#helmet"
+        }
+      }
+    },
+    {
+      "name": "disc_left",
+      "from": [
+        2.5,
+        6.4,
+        6.6
+      ],
+      "to": [
+        3.0,
+        8.2,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.0,
+            0.0,
+            8.25,
+            0.9
+          ],
+          "texture": "#helmet"
+        },
+        "south": {
+          "uv": [
+            8.0,
+            0.0,
+            8.25,
+            0.9
+          ],
+          "texture": "#helmet"
+        },
+        "east": {
+          "uv": [
+            8.0,
+            0.0,
+            9.4,
+            0.9
+          ],
+          "texture": "#helmet"
+        },
+        "west": {
+          "uv": [
+            8.0,
+            0.0,
+            9.4,
+            0.9
+          ],
+          "texture": "#helmet"
+        },
+        "up": {
+          "uv": [
+            8.0,
+            0.0,
+            8.25,
+            1.4
+          ],
+          "texture": "#helmet"
+        },
+        "down": {
+          "uv": [
+            8.0,
+            0.0,
+            8.25,
+            1.4
+          ],
+          "texture": "#helmet"
+        }
+      }
+    },
+    {
+      "name": "disc_right",
+      "from": [
+        13,
+        6.4,
+        6.6
+      ],
+      "to": [
+        13.5,
+        8.2,
+        9.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.0,
+            0.0,
+            8.25,
+            0.9
+          ],
+          "texture": "#helmet"
+        },
+        "south": {
+          "uv": [
+            8.0,
+            0.0,
+            8.25,
+            0.9
+          ],
+          "texture": "#helmet"
+        },
+        "east": {
+          "uv": [
+            8.0,
+            0.0,
+            9.4,
+            0.9
+          ],
+          "texture": "#helmet"
+        },
+        "west": {
+          "uv": [
+            8.0,
+            0.0,
+            9.4,
+            0.9
+          ],
+          "texture": "#helmet"
+        },
+        "up": {
+          "uv": [
+            8.0,
+            0.0,
+            8.25,
+            1.4
+          ],
+          "texture": "#helmet"
+        },
+        "down": {
+          "uv": [
+            8.0,
+            0.0,
+            8.25,
+            1.4
+          ],
+          "texture": "#helmet"
+        }
+      }
+    }
+  ],
+  "display": {
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.6,
+        1.6,
+        1.6
+      ]
+    }
+  }
+}
