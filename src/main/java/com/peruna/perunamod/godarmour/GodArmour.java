@@ -122,7 +122,7 @@ public final class GodArmour {
 
     public static void register(IEventBus modEventBus) {
         ITEMS.register(modEventBus);
-        SvarogForge.COMPONENTS.register(modEventBus);
+        SvarogForge.register(modEventBus);
         GodArmourTests.register(modEventBus);
         NeoForge.EVENT_BUS.addListener(GodArmour::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(GodArmour::onIncomingDamage);

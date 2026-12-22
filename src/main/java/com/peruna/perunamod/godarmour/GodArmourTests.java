@@ -15,9 +15,12 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -79,11 +82,24 @@ final class GodArmourTests {
         });
     }
 
-    // Forged gear is brittle on its own and is mended by the armour; ordinary gear is left alone.
+    // The forge charges gold and gives a tool the armour mends; no click takes one for free.
     private static void svarogForgedGear(GameTestHelper helper) {
-        var forged = SvarogForge.forge(new ItemStack(Items.DIAMOND_PICKAXE));
-        var ordinary = new ItemStack(Items.DIAMOND_PICKAXE);
-        helper.assertTrue(forged.getMaxDamage() == 32, Component.literal("forged gear has gold durability"));
+        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        var inventory = player.getInventory();
+        var menu = new SvarogForgeMenu(0, inventory);
+        int fortunePickaxe = 1;
+        for (ClickType type : ClickType.values()) menu.clicked(fortunePickaxe, 0, type, player);
+        helper.assertTrue(inventory.isEmpty() && menu.getCarried().isEmpty(), Component.literal("nothing is free"));
+
+        inventory.add(new ItemStack(Items.GOLD_INGOT, SvarogForge.GOLD_COST + 1));
+        menu.clicked(fortunePickaxe, 0, ClickType.PICKUP, player);
+        menu.clicked(fortunePickaxe, 0, ClickType.PICKUP, player);
+        helper.assertTrue(inventory.countItem(Items.GOLD_INGOT) == 1, Component.literal("charged once, then too poor"));
+        helper.assertTrue(inventory.countItem(Items.GOLDEN_PICKAXE) == 1, Component.literal("one pickaxe forged"));
+
+        var forged = inventory.getItem(inventory.findSlotMatchingItem(menu.getSlot(fortunePickaxe).getItem()));
+        helper.assertTrue(forged.isCorrectToolForDrops(Blocks.DIAMOND_ORE.defaultBlockState()), Component.literal("mines diamonds"));
+        var ordinary = new ItemStack(Items.GOLDEN_PICKAXE);
         forged.setDamageValue(31);
         ordinary.setDamageValue(31);
         SvarogForge.mend(new SimpleContainer(forged, ordinary));
