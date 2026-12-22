@@ -4,7 +4,7 @@
   "key": {
     "P": "minecraft:phantom_membrane",
     "L": "peruna:logos",
-    "O": "#minecraft:oak_logs"
+    "O": "#peruna:shard_oak"
   },
   "pattern": [
     "PLP",

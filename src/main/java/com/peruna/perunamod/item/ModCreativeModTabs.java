@@ -5,6 +5,7 @@ import com.peruna.perunamod.block.ModBlocks;
 import com.peruna.perunamod.castingpot.CastingPot;
 import com.peruna.perunamod.forge.MythicForge;
 import com.peruna.perunamod.godarmour.GodArmour;
+import com.peruna.perunamod.realm.SacredOak;
 import com.peruna.perunamod.sacredsite.SacredSite;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -67,6 +68,11 @@ public class ModCreativeModTabs {
                         output.accept(GodArmour.PERUN_CHESTPLATE);
                         output.accept(GodArmour.PERUN_LEGGINGS);
                         output.accept(GodArmour.PERUN_BOOTS);
+                        output.accept(SacredOak.LOG);
+                        output.accept(SacredOak.CARVED);
+                        output.accept(SacredOak.PLANKS);
+                        output.accept(SacredOak.LEAVES);
+                        output.accept(SacredOak.SAPLING);
                     })).build());
 
     public static void register(IEventBus eventBus){

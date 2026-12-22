@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    "peruna:sacred_oak_log"
+  ],
+  "result": {
+    "count": 4,
+    "id": "peruna:sacred_oak_planks"
+  }
+}

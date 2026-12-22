@@ -86,7 +86,11 @@ public final class GodArmour {
     });
     // Perun's bonuses answer hits, strikes and gliding instead of ticking: see PerunStorm.
     static final GodSet PERUN = new GodSet(ModTags.Items.PERUN_ARMOUR, player -> {});
-    private static final List<GodSet> SETS = List.of(POSEIDON, SVAROG);
+    private static final List<GodSet> SETS = List.of(POSEIDON, SVAROG, PERUN);
+
+    public static boolean wearsFullSet(LivingEntity entity) {
+        return SETS.stream().anyMatch(set -> set.isWornBy(entity));
+    }
 
     /** Perun's chestplate with an elytra in it: the same armour, plus wings. */
     static final Equippable PERUN_WINGED = Equippable.builder(EquipmentSlot.CHEST)

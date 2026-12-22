@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "peruna:cut_sacred_oak",
+  "step": "vegetal_decoration"
+}
