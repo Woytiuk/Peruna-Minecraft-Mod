@@ -41,6 +41,7 @@
   "item.peruna.shard_of_peruna": "Shard of Peruna",
   "item.peruna.perun_helmet": "Perun's Helmet",
   "item.peruna.perun_chestplate": "Perun's Chestplate",
+  "item.peruna.perun_chestplate.empty": "Click an elytra onto this to fly",
   "item.peruna.perun_leggings": "Perun's Leggings",
   "item.peruna.perun_boots": "Perun's Boots",
   "container.peruna.svarog_forge": "Svarog's Forge: %s gold each",

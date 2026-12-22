@@ -4,6 +4,7 @@ import com.peruna.perunamod.Peruna;
 import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.FunctionGameTestInstance;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -45,6 +46,9 @@ final class GodArmourTests {
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> PERUN_LIGHTNING =
             FUNCTIONS.register("perun_lightning", () -> GodArmourTests::perunLightning);
 
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> PERUN_ELYTRA_SLOT =
+            FUNCTIONS.register("perun_elytra_slot", () -> GodArmourTests::perunElytraSlot);
+
     static void register(IEventBus modEventBus) {
         FUNCTIONS.register(modEventBus);
         modEventBus.addListener(GodArmourTests::registerTests);
@@ -52,7 +56,7 @@ final class GodArmourTests {
 
     private static void registerTests(RegisterGameTestsEvent event) {
         var environment = event.registerEnvironment(ResourceLocation.fromNamespaceAndPath(Peruna.MODID, "god_armour"));
-        for (var test : List.of(GUARDIAN_IMMUNITY, SVAROG_SET, SVAROG_FORGED_GEAR, PERUN_LIGHTNING)) {
+        for (var test : List.of(GUARDIAN_IMMUNITY, SVAROG_SET, SVAROG_FORGED_GEAR, PERUN_LIGHTNING, PERUN_ELYTRA_SLOT)) {
             event.registerTest(test.getId(), new FunctionGameTestInstance(test.getKey(),
                     new TestData<>(environment, ResourceLocation.withDefaultNamespace("empty"), 100, 0, true)));
         }
@@ -128,6 +132,20 @@ final class GodArmourTests {
         var bolt = new LightningBolt(EntityType.LIGHTNING_BOLT, level);
         helper.assertTrue(EventHooks.onEntityStruckByLightning(wearer, bolt), Component.literal("lightning skips the wearer"));
         helper.assertTrue(!EventHooks.onEntityStruckByLightning(target, bolt), Component.literal("but not anything else"));
+        helper.succeed();
+    }
+
+    // The chestplate glides only with an elytra in it, gives the same elytra back, and can still be worn afterwards.
+    private static void perunElytraSlot(GameTestHelper helper) {
+        var chestplate = new ItemStack(GodArmour.PERUN_CHESTPLATE.get());
+        var untouched = chestplate.copy();
+        var elytra = new ItemStack(Items.ELYTRA);
+        elytra.setDamageValue(100);
+        helper.assertTrue(!chestplate.has(DataComponents.GLIDER), Component.literal("no elytra, no gliding"));
+        PerunChestplateItem.insert(chestplate, elytra.copy());
+        helper.assertTrue(chestplate.has(DataComponents.GLIDER), Component.literal("glides with an elytra"));
+        helper.assertTrue(ItemStack.matches(PerunChestplateItem.takeOut(chestplate), elytra), Component.literal("the same elytra comes back"));
+        helper.assertTrue(ItemStack.matches(chestplate, untouched), Component.literal("the chestplate is as it was"));
         helper.succeed();
     }
 
