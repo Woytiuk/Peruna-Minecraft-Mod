@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "peruna:bronze",
+    "D": "minecraft:diamond"
+  },
+  "pattern": [
+    " B ",
+    "BDB",
+    " B "
+  ],
+  "result": {
+    "count": 1,
+    "id": "peruna:forge_template"
+  }
+}

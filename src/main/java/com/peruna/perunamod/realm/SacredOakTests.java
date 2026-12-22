@@ -1,6 +1,7 @@
 package com.peruna.perunamod.realm;
 
 import com.peruna.perunamod.Peruna;
+import com.peruna.perunamod.sacredsite.SacredSite;
 import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
@@ -11,8 +12,9 @@ import net.minecraft.gametest.framework.TestData;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -23,8 +25,8 @@ final class SacredOakTests {
     private static final DeferredRegister<Consumer<GameTestHelper>> FUNCTIONS =
             DeferredRegister.create(Registries.TEST_FUNCTION, Peruna.MODID);
 
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> CUT_OAK_HAS_FACE =
-            FUNCTIONS.register("cut_sacred_oak_has_face", () -> SacredOakTests::cutOakHasFace);
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> IDOL_DROPS_ONE_LOGOS =
+            FUNCTIONS.register("idol_drops_one_logos", () -> SacredOakTests::idolDropsOneLogos);
 
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> ARRIVALS_SHARE_ONE_FACE =
             FUNCTIONS.register("arrivals_share_one_face", () -> SacredOakTests::arrivalsShareOneFace);
@@ -36,22 +38,29 @@ final class SacredOakTests {
 
     private static void registerTests(RegisterGameTestsEvent event) {
         // one environment each, so they run one after the other: a face from one would be found by the other
-        for (var test : List.of(CUT_OAK_HAS_FACE, ARRIVALS_SHARE_ONE_FACE)) {
+        for (var test : List.of(IDOL_DROPS_ONE_LOGOS, ARRIVALS_SHARE_ONE_FACE)) {
             var environment = event.registerEnvironment(test.getId());
             event.registerTest(test.getId(), new FunctionGameTestInstance(test.getKey(),
                     new TestData<>(environment, ResourceLocation.withDefaultNamespace("empty"), 100, 0, true)));
         }
     }
 
-    // Without its face, a cut-down oak would be no way into the realm.
-    private static void cutOakHasFace(GameTestHelper helper) {
+    // World generation places both halves, and chopping either one takes the whole idol and gives exactly one Logos.
+    private static void idolDropsOneLogos(GameTestHelper helper) {
         var level = helper.getLevel();
-        var roots = helper.absolutePos(BlockPos.ZERO).above();
-        level.setBlockAndUpdate(roots.below(), Blocks.DIRT.defaultBlockState());
-        var tree = level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).getOrThrow(
-                ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(Peruna.MODID, "cut_sacred_oak"))).value();
-        helper.assertTrue(tree.place(level, level.getChunkSource().getGenerator(), level.getRandom(), roots), Component.literal("the cut oak grows"));
-        helper.assertTrue(isFace(level, roots.above(2)) || isFace(level, roots.above(3)), Component.literal("face on the third or fourth block"));
+        var base = helper.absolutePos(BlockPos.ZERO).above();
+        level.setBlockAndUpdate(base.below(), Blocks.DIRT.defaultBlockState());
+        var idol = level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).getOrThrow(
+                ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(Peruna.MODID, "sacred_oak_idol"))).value();
+        helper.assertTrue(idol.place(level, level.getChunkSource().getGenerator(), level.getRandom(), base), Component.literal("the idol is placed"));
+        helper.assertTrue(level.getBlockState(base).is(SacredOak.IDOL.get()) && level.getBlockState(base.above()).is(SacredOak.IDOL.get()),
+                Component.literal("two blocks high"));
+
+        level.destroyBlock(base.above(), true);
+        helper.assertTrue(level.isEmptyBlock(base), Component.literal("the bottom half goes too"));
+        int logos = level.getEntitiesOfClass(ItemEntity.class, new AABB(base).inflate(3)).stream()
+                .filter(drop -> drop.getItem().is(SacredSite.LOGOS.get())).mapToInt(drop -> drop.getItem().getCount()).sum();
+        helper.assertTrue(logos == 1, Component.literal("one Logos"));
         helper.succeed();
     }
 
@@ -60,16 +69,12 @@ final class SacredOakTests {
         var level = helper.getLevel();
         var near = helper.absolutePos(BlockPos.ZERO);
         var face = RealmTravel.findOrCarveFace(level, near);
-        helper.assertTrue(isFace(level, face), Component.literal("a face to arrive at"));
+        helper.assertTrue(RealmTravel.isFace(level.getBlockState(face)), Component.literal("a face to arrive at"));
         // the game records where faces are a moment after they are placed
         helper.runAfterDelay(5, () -> {
             helper.assertTrue(RealmTravel.findOrCarveFace(level, near).equals(face), Component.literal("the same face again"));
             helper.succeed();
         });
-    }
-
-    private static boolean isFace(ServerLevel level, BlockPos pos) {
-        return level.getBlockState(pos).is(SacredOak.CARVED.get());
     }
 
     private SacredOakTests() {}
