@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "peruna:forge_template",
+  "base": "peruna:bronze_leggings",
+  "addition": "peruna:logos",
+  "result": {
+    "id": "peruna:celestial_bronze_leggings"
+  }
+}
