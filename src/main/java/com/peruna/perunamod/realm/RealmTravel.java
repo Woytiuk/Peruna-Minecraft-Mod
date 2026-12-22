@@ -15,16 +15,14 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 
-/** Moves a player between the Overworld and the Divine Realm. Works like a Nether portal: use a face near the far side, or make one. */
+/** Moves a player between the Overworld and the Divine Realm. Works like a Nether portal: use an idol near the far side, or make one. */
 final class RealmTravel {
-    private static final int FACE_SEARCH = 128; // the distance Nether portals link over
-    private static final int TREE_SEARCH = 16;
+    private static final int IDOL_SEARCH = 128; // the distance Nether portals link over
+    private static final int GROUND_SEARCH = 16;
 
-    /** Right-clicking an idol or a carved face. A god's full armour is needed to enter the realm, but not to leave it. */
+    /** Right-clicking an idol. A god's full armour is needed to enter the realm, but not to leave it. */
     static InteractionResult use(Level level, Player player) {
         if (!(level instanceof ServerLevel here)) return InteractionResult.SUCCESS;
         boolean goingHome = here.dimension() == SacredOak.DIVINE_REALM;
@@ -42,63 +40,49 @@ final class RealmTravel {
 
     private static void send(Player player, ServerLevel there) {
         BlockPos near = player.blockPosition();
-        // Only the realm makes new faces: they are worth Logos, so going home must not leave one behind.
-        Optional<BlockPos> face = there.dimension() == SacredOak.DIVINE_REALM
-                ? Optional.of(findOrCarveFace(there, near)) : findFace(there, near);
-        BlockPos feet = face.map(found -> inFrontOf(there, found)).orElseGet(() -> surface(there, near));
+        // Only the realm makes new idols: they are worth Logos, so going home must not leave one behind.
+        Optional<BlockPos> idol = there.dimension() == SacredOak.DIVINE_REALM
+                ? Optional.of(findOrPlaceIdol(there, near)) : findIdol(there, near);
+        BlockPos feet = idol.map(found -> inFrontOf(there, found)).orElseGet(() -> surface(there, near));
         player.teleportTo(there, feet.getX() + 0.5, feet.getY(), feet.getZ() + 0.5, Set.of(), player.getYRot(), player.getXRot(), true);
     }
 
-    static BlockPos findOrCarveFace(ServerLevel level, BlockPos near) {
-        return findFace(level, near).orElseGet(() -> {
-            Optional<BlockPos> trunk = findTrunk(level, near);
-            if (trunk.isEmpty()) return placeIdol(level, near);
-            BlockPos face = trunk.get().above(2);
-            Direction front = Direction.Plane.HORIZONTAL.stream()
-                    .filter(side -> level.isEmptyBlock(face.relative(side))).findFirst().orElse(Direction.NORTH);
-            level.setBlockAndUpdate(face, SacredOak.CARVED.get().defaultBlockState().setValue(CarvedOakBlock.FACING, front));
-            return face;
-        });
+    static BlockPos findOrPlaceIdol(ServerLevel level, BlockPos near) {
+        return findIdol(level, near).orElseGet(() -> placeIdol(level, near));
     }
 
-    private static Optional<BlockPos> findFace(ServerLevel level, BlockPos near) {
-        PoiManager faces = level.getPoiManager();
-        faces.ensureLoadedAndValid(level, near, FACE_SEARCH);
-        return faces.findClosest(type -> type.is(SacredOak.FACE_POI.getKey()), near, FACE_SEARCH, PoiManager.Occupancy.ANY)
-                .filter(pos -> isFace(level.getBlockState(pos)));
+    private static Optional<BlockPos> findIdol(ServerLevel level, BlockPos near) {
+        PoiManager idols = level.getPoiManager();
+        idols.ensureLoadedAndValid(level, near, IDOL_SEARCH);
+        return idols.findClosest(type -> type.is(SacredOak.IDOL_POI.getKey()), near, IDOL_SEARCH, PoiManager.Occupancy.ANY)
+                .filter(pos -> level.getBlockState(pos).is(SacredOak.IDOL.get()));
     }
 
-    static boolean isFace(BlockState state) {
-        return state.is(SacredOak.CARVED.get()) || state.is(SacredOak.IDOL.get());
-    }
-
-    /** The lowest log of the nearest sacred oak: at least four logs standing on dirt, which rules out branches. */
-    private static Optional<BlockPos> findTrunk(ServerLevel level, BlockPos near) {
-        BlockPos closest = null;
-        for (BlockPos column : BlockPos.betweenClosed(near.offset(-TREE_SEARCH, 0, -TREE_SEARCH), near.offset(TREE_SEARCH, 0, TREE_SEARCH))) {
-            var pos = surface(level, column).below().mutable();
-            int logs = 0;
-            for (; level.getBlockState(pos).is(SacredOak.LOG.get()); pos.move(Direction.DOWN)) logs++;
-            if (logs < 4 || !level.getBlockState(pos).is(BlockTags.DIRT)) continue;
-            if (closest == null || pos.atY(0).distSqr(near.atY(0)) < closest.atY(0).distSqr(near.atY(0))) closest = pos.above();
-        }
-        return Optional.ofNullable(closest);
-    }
-
-    /** Nowhere near a tree, such as out at sea: leave an idol, standing on dirt because it needs some. */
     private static BlockPos placeIdol(ServerLevel level, BlockPos near) {
-        BlockPos base = surface(level, near);
-        level.setBlockAndUpdate(base.below(), Blocks.DIRT.defaultBlockState());
-        DoublePlantBlock.placeAt(level, SacredOak.IDOL.get().defaultBlockState(), base, Block.UPDATE_ALL);
+        // the nearest open ground, because in the forest the surface is often the top of a tree
+        BlockPos base = surface(level, BlockPos.findClosestMatch(near, GROUND_SEARCH, 0,
+                column -> level.getBlockState(surface(level, column).below()).is(BlockTags.DIRT)).orElse(near));
+        // out at sea there is only water to stand on
+        if (!level.getBlockState(base.below()).isFaceSturdy(level, base.below(), Direction.UP)) {
+            level.setBlockAndUpdate(base.below(), Blocks.DIRT.defaultBlockState());
+        }
+        Direction front = Direction.Plane.HORIZONTAL.stream()
+                .filter(side -> isOpen(level, base.relative(side))).findFirst().orElse(Direction.NORTH);
+        DoublePlantBlock.placeAt(level, SacredOak.IDOL.get().defaultBlockState().setValue(IdolBlock.FACING, front), base, Block.UPDATE_ALL);
         return base;
     }
 
-    /** The ground in front of a face. Not the surface height, which would be on top of any branch overhead. */
-    private static BlockPos inFrontOf(ServerLevel level, BlockPos face) {
-        BlockPos feet = face.relative(level.getBlockState(face).getValue(HorizontalDirectionalBlock.FACING));
-        if (!level.isEmptyBlock(feet)) return surface(level, feet); // built over
+    /** The ground in front of an idol. Not the surface height, which would be on top of any branch overhead. */
+    private static BlockPos inFrontOf(ServerLevel level, BlockPos idol) {
+        BlockPos feet = idol.relative(level.getBlockState(idol).getValue(IdolBlock.FACING));
+        if (!isOpen(level, feet)) return surface(level, feet); // built over
         for (int drop = 0; drop < 6 && level.isEmptyBlock(feet.below()); drop++) feet = feet.below();
         return feet;
+    }
+
+    /** Room to stand: air, or something like grass that a player walks through. */
+    private static boolean isOpen(ServerLevel level, BlockPos pos) {
+        return level.getBlockState(pos).getCollisionShape(level, pos).isEmpty();
     }
 
     private static BlockPos surface(ServerLevel level, BlockPos column) {

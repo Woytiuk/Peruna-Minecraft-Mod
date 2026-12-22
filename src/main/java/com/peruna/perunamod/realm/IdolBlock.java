@@ -22,7 +22,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A carved idol, two blocks high, found in the Overworld: the way into the Divine Realm. Chopping it down gives Logos.
+ * A carved idol, two blocks high: the way between the Overworld and the Divine Realm.
+ * Chopping it down gives Logos; Silk Touch gives the idol itself, to put up somewhere else.
  * It is built on the sunflower's block because that already keeps two halves together and can be placed by world generation.
  */
 public class IdolBlock extends DoublePlantBlock {
@@ -43,6 +44,12 @@ public class IdolBlock extends DoublePlantBlock {
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE;
+    }
+
+    // Any solid floor, not just dirt like a sunflower, so a moved idol can stand indoors.
+    @Override
+    protected boolean mayPlaceOn(BlockState floor, BlockGetter level, BlockPos pos) {
+        return floor.isFaceSturdy(level, pos, Direction.UP);
     }
 
     @Override

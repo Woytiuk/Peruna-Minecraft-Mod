@@ -70,7 +70,6 @@ public class ModCreativeModTabs {
                         output.accept(GodArmour.PERUN_BOOTS);
                         output.accept(SacredOak.LOG);
                         output.accept(SacredOak.IDOL);
-                        output.accept(SacredOak.CARVED);
                         output.accept(SacredOak.PLANKS);
                         output.accept(SacredOak.LEAVES);
                         output.accept(SacredOak.SAPLING);

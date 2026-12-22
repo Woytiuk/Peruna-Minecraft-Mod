@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "peruna:block/carved_sacred_oak",
-    "side": "peruna:block/sacred_oak_log",
-    "top": "peruna:block/sacred_oak_log_top"
-  }
-}

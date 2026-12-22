@@ -13,7 +13,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
@@ -28,8 +33,11 @@ final class SacredOakTests {
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> IDOL_DROPS_ONE_LOGOS =
             FUNCTIONS.register("idol_drops_one_logos", () -> SacredOakTests::idolDropsOneLogos);
 
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> ARRIVALS_SHARE_ONE_FACE =
-            FUNCTIONS.register("arrivals_share_one_face", () -> SacredOakTests::arrivalsShareOneFace);
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> SILK_TOUCH_MOVES_IDOL =
+            FUNCTIONS.register("silk_touch_moves_idol", () -> SacredOakTests::silkTouchMovesIdol);
+
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> ARRIVALS_SHARE_ONE_IDOL =
+            FUNCTIONS.register("arrivals_share_one_idol", () -> SacredOakTests::arrivalsShareOneIdol);
 
     static void register(IEventBus modEventBus) {
         FUNCTIONS.register(modEventBus);
@@ -37,8 +45,8 @@ final class SacredOakTests {
     }
 
     private static void registerTests(RegisterGameTestsEvent event) {
-        // one environment each, so they run one after the other: a face from one would be found by the other
-        for (var test : List.of(IDOL_DROPS_ONE_LOGOS, ARRIVALS_SHARE_ONE_FACE)) {
+        // one environment each, so they run one after the other: an idol from one would be found by the other
+        for (var test : List.of(IDOL_DROPS_ONE_LOGOS, SILK_TOUCH_MOVES_IDOL, ARRIVALS_SHARE_ONE_IDOL)) {
             var environment = event.registerEnvironment(test.getId());
             event.registerTest(test.getId(), new FunctionGameTestInstance(test.getKey(),
                     new TestData<>(environment, ResourceLocation.withDefaultNamespace("empty"), 100, 0, true)));
@@ -64,15 +72,32 @@ final class SacredOakTests {
         helper.succeed();
     }
 
-    // Arriving makes one face and later arrivals use it: if each made its own, every trip would be free Logos.
-    private static void arrivalsShareOneFace(GameTestHelper helper) {
+    // Silk Touch gives the idol instead of Logos, whichever half is hit, and never both.
+    private static void silkTouchMovesIdol(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var base = helper.absolutePos(BlockPos.ZERO).above();
+        level.setBlockAndUpdate(base.below(), Blocks.STONE.defaultBlockState());
+        DoublePlantBlock.placeAt(level, SacredOak.IDOL.get().defaultBlockState(), base, Block.UPDATE_ALL);
+        var axe = new ItemStack(Items.DIAMOND_AXE);
+        axe.enchant(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH), 1);
+        for (BlockPos half : List.of(base, base.above())) {
+            var drops = Block.getDrops(level.getBlockState(half), level, half, null, null, axe);
+            helper.assertTrue(drops.size() == 1 && drops.getFirst().is(SacredOak.IDOL.get().asItem()), Component.literal("one idol, nothing else"));
+        }
+        level.removeBlock(base, false);
+        helper.assertTrue(level.isEmptyBlock(base.above()), Component.literal("no half left behind"));
+        helper.succeed();
+    }
+
+    // Arriving makes one idol and later arrivals use it: if each made its own, every trip would be free Logos.
+    private static void arrivalsShareOneIdol(GameTestHelper helper) {
         var level = helper.getLevel();
         var near = helper.absolutePos(BlockPos.ZERO);
-        var face = RealmTravel.findOrCarveFace(level, near);
-        helper.assertTrue(RealmTravel.isFace(level.getBlockState(face)), Component.literal("a face to arrive at"));
-        // the game records where faces are a moment after they are placed
+        var idol = RealmTravel.findOrPlaceIdol(level, near);
+        helper.assertTrue(level.getBlockState(idol).is(SacredOak.IDOL.get()), Component.literal("an idol to arrive at"));
+        // the game records where idols are a moment after they are placed
         helper.runAfterDelay(5, () -> {
-            helper.assertTrue(RealmTravel.findOrCarveFace(level, near).equals(face), Component.literal("the same face again"));
+            helper.assertTrue(RealmTravel.findOrPlaceIdol(level, near).equals(idol), Component.literal("the same idol again"));
             helper.succeed();
         });
     }
