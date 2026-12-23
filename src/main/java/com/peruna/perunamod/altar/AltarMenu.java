@@ -44,6 +44,8 @@ final class AltarMenu extends ChoiceMenu {
 
     @Override
     protected void choose(int index, ItemStack choice, Player player) {
+        // someone else may have dedicated or broken the altar while this menu was open
+        if (!stillValid(player)) return;
         level.setBlockAndUpdate(altar, level.getBlockState(altar).setValue(AltarBlock.GOD, GODS.get(index)));
     }
 

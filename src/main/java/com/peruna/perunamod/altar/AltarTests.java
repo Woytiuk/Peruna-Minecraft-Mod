@@ -58,10 +58,13 @@ final class AltarTests {
         player.setPos(Vec3.atBottomCenterOf(altar.above()));
 
         var menu = new AltarMenu(0, player.getInventory(), level, altar);
+        var otherMenu = new AltarMenu(1, player.getInventory(), level, altar);
         helper.assertTrue(menu.stillValid(player), Component.literal("a new altar asks for a god"));
         menu.clicked(0, 0, ClickType.PICKUP, player);
         helper.assertTrue(level.getBlockState(altar).getValue(AltarBlock.GOD) == God.CERES, Component.literal("dedicated to Ceres"));
         helper.assertTrue(!menu.stillValid(player), Component.literal("and the menu closes"));
+        otherMenu.clicked(1, 0, ClickType.PICKUP, player);
+        helper.assertTrue(level.getBlockState(altar).getValue(AltarBlock.GOD) == God.CERES, Component.literal("a menu opened earlier can't change it"));
         helper.assertTrue(player.getInventory().isEmpty() && menu.getCarried().isEmpty(), Component.literal("the button stays in the menu"));
 
         var beef = new ItemStack(Items.BEEF, 2);
@@ -76,10 +79,18 @@ final class AltarTests {
         var helmet = new ItemStack(Items.IRON_HELMET);
         helmet.setDamageValue(10);
         player.setItemSlot(EquipmentSlot.HEAD, helmet);
+        var shield = new ItemStack(Items.SHIELD);
+        shield.setDamageValue(10);
+        player.setItemSlot(EquipmentSlot.OFFHAND, shield);
         level.setBlockAndUpdate(altar, Altar.ALTAR.get().defaultBlockState().setValue(AltarBlock.GOD, God.SVAROG));
         var chicken = new ItemStack(Items.CHICKEN, 6);
         offer(level, altar, player, chicken);
         helper.assertTrue(chicken.isEmpty() && !player.getItemBySlot(EquipmentSlot.HEAD).isDamaged(), Component.literal("six chicken repair the helmet"));
+        helper.assertTrue(player.getOffhandItem().getDamageValue() == 10, Component.literal("but not what is held"));
+
+        level.setBlockAndUpdate(altar, Blocks.STONE.defaultBlockState());
+        otherMenu.clicked(1, 0, ClickType.PICKUP, player);
+        helper.assertTrue(level.getBlockState(altar).is(Blocks.STONE), Component.literal("a click after the altar is broken does nothing"));
         helper.succeed();
     }
 

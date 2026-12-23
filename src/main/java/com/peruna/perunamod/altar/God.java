@@ -99,7 +99,7 @@ public enum God implements StringRepresentable {
         boolean repaired = false;
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             var gear = player.getItemBySlot(slot);
-            if (!gear.isDamaged()) continue;
+            if (!slot.isArmor() || !gear.isDamaged()) continue;
             gear.setDamageValue(gear.getDamageValue() - Math.max(1, gear.getMaxDamage() / 4));
             repaired = true;
         }
