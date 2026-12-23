@@ -25,7 +25,20 @@
     "water_color": 5223624,
     "water_fog_color": 1854042
   },
-  "features": [],
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "peruna:realm_places"
+    ],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
   "has_precipitation": false,
   "spawn_costs": {},
   "spawners": {

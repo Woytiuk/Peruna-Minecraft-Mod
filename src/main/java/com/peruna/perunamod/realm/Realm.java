@@ -7,8 +7,7 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.DensityFunction;
-import net.minecraft.world.level.levelgen.structure.StructureType;
-import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -22,15 +21,9 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 public final class Realm {
     private static final DeferredRegister<MapCodec<? extends DensityFunction>> DENSITY_FUNCTIONS =
             DeferredRegister.create(Registries.DENSITY_FUNCTION_TYPE, Peruna.MODID);
-    private static final DeferredRegister<StructureType<?>> STRUCTURES = DeferredRegister.create(Registries.STRUCTURE_TYPE, Peruna.MODID);
-    private static final DeferredRegister<StructurePieceType> PIECES = DeferredRegister.create(Registries.STRUCTURE_PIECE, Peruna.MODID);
+    private static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, Peruna.MODID);
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
             DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, Peruna.MODID);
-
-    static final DeferredHolder<StructureType<?>, StructureType<FixedStructure>> FIXED_STRUCTURE =
-            STRUCTURES.register("fixed", () -> () -> FixedStructure.CODEC);
-    static final DeferredHolder<StructurePieceType, StructurePieceType.StructureTemplateType> FIXED_PIECE =
-            PIECES.register("fixed", () -> FixedStructure.Piece::new);
 
     /** Where a player was when they entered the realm, so going home takes them back there. Kept on death, because a bed in the realm can bring them back to it. */
     static final DeferredHolder<AttachmentType<?>, AttachmentType<GlobalPos>> CAME_FROM = ATTACHMENTS.register("came_from",
@@ -41,8 +34,8 @@ public final class Realm {
         DENSITY_FUNCTIONS.register("distance", () -> Distance.CODEC);
         DENSITY_FUNCTIONS.register("grid", () -> Grid.CODEC);
         DENSITY_FUNCTIONS.register(modEventBus);
-        STRUCTURES.register(modEventBus);
-        PIECES.register(modEventBus);
+        FEATURES.register("realm_places", RealmPlaces::new);
+        FEATURES.register(modEventBus);
         ATTACHMENTS.register(modEventBus);
     }
 

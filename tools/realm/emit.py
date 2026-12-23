@@ -1,9 +1,8 @@
 """Writes the Divine Realm into src/main/resources. Run it after changing terrain.py (the shape of the land), land.py (what grows and runs over it) or sites.py (the places)."""
 import json,os,shutil,world,nbt,sites,land,terrain
-from terrain import SITES,ground,G
+from terrain import ground
 M=world.RES+'data/peruna/'
 S=land.everything()
-CENTRE=dict(world_tree=(0,0),olympus=SITES['olympus'],pyramid=(150,0),celtic=(-150,0),library=SITES['library'],perun_forest=SITES['perun'],baba_yaga=SITES['yaga'],arrival=SITES['arrival'],palace=SITES['palace'],zen=SITES['zen'])
 # one owner per block, so it never matters which place the game builds first
 own={}
 for k in S:                                             # land comes last, so the places win
@@ -13,8 +12,6 @@ for k in S:                                             # land comes last, so th
 for k,v in S.items():                                   # air is only needed where it digs into the ground
     for p,q in list(v.items()):
         if q=='air' and p[1]>ground(p[0],p[2]): del v[p]
-for p,q in S.pop('land').items():                        # too wide for one structure: the game only looks 8 chunks round its centre
-    a,b=(min(3,max(0,(c+320)//160)) for c in(p[0],p[2])); S.setdefault(f'land_{a}{b}',{})[p]=q; CENTRE[f'land_{a}{b}']=(a*160-240,b*160-240)
 W={p:q for v in S.values() for p,q in v.items()}
 def at(p):
     if p in W: return W[p]
@@ -37,26 +34,24 @@ for v in S.values():
         drop=(n in('lantern','soul_lantern') and (above=='air' if 'hanging=true' in q else below=='air')) or (n in('campfire','soul_campfire','candle','lily_pad') and below=='air') or (n=='hanging_roots' and above=='air') or (n in ROOT and below!=n and below not in ROOT[n])
         if drop: bad.append((p,q,below,above))
 assert not bad,('nothing holds these up',bad)
-for d in('structure/realm','worldgen/structure/realm'): shutil.rmtree(M+d,ignore_errors=True); os.makedirs(M+d)
+shutil.rmtree(M+'structure/realm',ignore_errors=True)
 def w(f,d): os.makedirs(os.path.dirname(M+f),exist_ok=True); open(M+f,'w').write(json.dumps(d,indent=2)+'\n')
-size=0; count=0
+size=0; count=0; parts=[]
 for k,v in S.items():
     x0,y0,z0=[min(p[i] for p in v) for i in range(3)]; tiles={}
     for p,q in v.items(): tiles.setdefault(tuple((p[i]-(x0,y0,z0)[i])//48 for i in range(3)),{})[p]=q
-    parts=[]; cx,cz=CENTRE[k]
     for i,(t,bl) in enumerate(sorted(tiles.items(),key=lambda a:(a[0][1],a[0][0],a[0][2]))):
         o=[int(min(p[a] for p in bl)) for a in range(3)]; e=[max(p[a] for p in bl) for a in range(3)]
-        for a,c in((0,cx),(2,cz)): assert abs(o[a]//16-c//16)<=8 and abs(e[a]//16-c//16)<=8,(k,o,e)
         pal=[];ix={};out=[]
         for p,q in sorted(bl.items(),key=lambda a:(a[0][1],a[0][2],a[0][0])):
             if q not in ix: ix[q]=len(pal); pal.append(world.parse(q))
             out.append((p[0]-o[0],p[1]-o[1],p[2]-o[2],ix[q]))
         d=nbt.structure([e[a]-o[a]+1 for a in range(3)],pal,out); f=f'structure/realm/{k}/{i}.nbt'; os.makedirs(os.path.dirname(M+f),exist_ok=True); open(M+f,'wb').write(d); size+=len(d); count+=len(out)
         parts.append({"template":f"peruna:realm/{k}/{i}","pos":o})
-    w(f'worldgen/structure/realm/{k}.json',{"type":"peruna:fixed","biomes":"#peruna:is_divine_realm","step":"surface_structures","spawn_overrides":{},"centre":[cx,G,cz],"parts":parts}); print(k,len(v),'blocks',len(parts),'parts')
-ch=[(CENTRE[k][0]//16,CENTRE[k][1]//16) for k in S]; assert len(set(ch))==len(ch)
+    print(k,len(v),'blocks')
 print('total',count,'blocks',size//1024,'KB')
-w('worldgen/structure_set/divine_realm.json',{"structures":[{"structure":f"peruna:realm/{k}","weight":1} for k in S],"placement":{"type":"minecraft:random_spread","spacing":1,"separation":0,"salt":0}})
+w('worldgen/configured_feature/realm_places.json',{"type":"peruna:realm_places","config":{"parts":parts}})
+w('worldgen/placed_feature/realm_places.json',{"feature":"peruna:realm_places","placement":[]})
 # --- the realm itself
 V='data/data/minecraft/'; end=world.vanilla(V+'worldgen/noise_settings/end.json'); r={k:0.0 for k in end['noise_router']}; r['final_density']=terrain.density_json(); r['temperature']=terrain.temperature_json()
 B=lambda n:{"type":"minecraft:block","result_state":{"Name":"minecraft:"+n,**({"Properties":{"snowy":"false"}} if n=='grass_block' else {})}}
@@ -81,12 +76,11 @@ def biome(f,plants,animals,temperature=.6,**colours):
     """vanilla's meadow in other colours. The plants stay in the order above: two biomes that disagree on it stop the world from loading"""
     p=sorted(plants,key=PLANTS.index)
     e={**me['effects'],**{k:zu['effects'][k] for k in('sky_color','fog_color','water_color','water_fog_color')},**colours}
-    w(f'worldgen/biome/{f}.json',{**me,"temperature":temperature,"has_precipitation":False,"carvers":[],"features":[[]]*9+[['minecraft:'+q for q in p]] if p else [],"spawners":{**none,"creature":herd(*animals)},"effects":e})
+    w(f'worldgen/biome/{f}.json',{**me,"temperature":temperature,"has_precipitation":False,"carvers":[],"features":[[]]*4+[["peruna:realm_places"]]+[[]]*4+[['minecraft:'+q for q in p]],"spawners":{**none,"creature":herd(*animals)},"effects":e})
 biome('divine_meadow',PLANTS[1:4],('sheep','rabbit'))
 biome('divine_sands',[],('camel','rabbit'),2.0)
 biome('olympian_hills',['patch_grass_plain','flower_plain','patch_bush'],('goat','donkey'),.8,grass_color=0xA9AE5A,foliage_color=0x7E8F45)
 biome('celtic_moor',['patch_grass_meadow','flower_meadow','patch_large_fern'],('sheep','horse'),fog_color=0xC4D3D6,grass_color=0x5E9E4C,foliage_color=0x4F8A3E)
 biome('zen_hills',['flower_cherry','patch_grass_plain'],('panda','rabbit'),fog_color=0xEBE3E8,grass_color=0x83B86A,foliage_color=0x6FA558,water_color=0x4C9AA0)
 biome('dark_wood',['patch_large_fern','patch_grass_taiga_2','patch_berry_common','brown_mushroom_normal','red_mushroom_normal','patch_firefly_bush_near_water'],('wolf','fox','frog'),fog_color=0x77867A,sky_color=0x7C9AA8,water_color=0x4A5B3C,water_fog_color=0x1E2614,grass_color=0x4E6B3C,foliage_color=0x3F5A32)
-w('tags/worldgen/biome/is_divine_realm.json',{"values":["peruna:"+b for b in NEAR]+["peruna:forest_of_zutibor"]})
 print('checked')

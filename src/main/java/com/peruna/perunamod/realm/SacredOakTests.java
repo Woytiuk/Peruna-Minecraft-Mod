@@ -20,7 +20,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.levelgen.DensityFunction;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
@@ -110,21 +109,17 @@ final class SacredOakTests {
         });
     }
 
-    // The realm's places are files the JSON names; a missing one would only leave a hole. And players must arrive at an idol that is really there.
+    // Builds the realm's places the way world generation does, in the chunk where players arrive: the idol must really be there, and every file must exist.
     private static void realmIsComplete(GameTestHelper helper) {
         var level = helper.getLevel();
-        var templates = level.getServer().getStructureManager();
-        boolean idol = false;
-        for (var structure : level.registryAccess().lookupOrThrow(Registries.STRUCTURE)) {
-            if (!(structure instanceof FixedStructure place)) continue;
-            for (var part : place.parts) {
-                var template = templates.get(part.template());
-                helper.assertTrue(template.isPresent(), Component.literal("missing " + part.template()));
-                idol |= template.get().filterBlocks(part.pos(), new StructurePlaceSettings(), SacredOak.IDOL.get()).stream()
-                        .anyMatch(block -> block.pos().equals(RealmTravel.ARRIVAL));
-            }
+        var places = level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).getOrThrow(
+                ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(Peruna.MODID, "realm_places"))).value();
+        for (var part : ((RealmPlaces.Config) places.config()).parts()) {
+            helper.assertTrue(level.getServer().getStructureManager().get(part.template()).isPresent(), Component.literal("missing " + part.template()));
         }
-        helper.assertTrue(idol, Component.literal("an idol at the arrival point"));
+        level.getChunk(RealmTravel.ARRIVAL);
+        places.place(level, level.getChunkSource().getGenerator(), level.getRandom(), RealmTravel.ARRIVAL);
+        helper.assertTrue(level.getBlockState(RealmTravel.ARRIVAL).is(SacredOak.IDOL.get()), Component.literal("an idol at the arrival point"));
         var land = level.registryAccess().lookupOrThrow(Registries.DENSITY_FUNCTION).getOrThrow(
                 ResourceKey.create(Registries.DENSITY_FUNCTION, ResourceLocation.fromNamespaceAndPath(Peruna.MODID, "realm/top"))).value();
         double height = land.compute(new DensityFunction.SinglePointContext(RealmTravel.ARRIVAL.getX(), 0, RealmTravel.ARRIVAL.getZ()));
