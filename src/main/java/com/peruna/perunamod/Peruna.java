@@ -1,5 +1,6 @@
 package com.peruna.perunamod;
 
+import com.peruna.perunamod.altar.Altar;
 import com.peruna.perunamod.block.ModBlocks;
 import com.peruna.perunamod.castingpot.CastingPot;
 import com.peruna.perunamod.forge.MythicForge;
@@ -35,6 +36,7 @@ public class Peruna {
         MythicForge.register(modEventBus);
         GodArmour.register(modEventBus);
         SacredOak.register(modEventBus);
+        Altar.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
     }

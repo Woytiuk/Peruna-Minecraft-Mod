@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "peruna:bronze_block"
+    "peruna:bronze_block",
+    "peruna:altar"
   ]
 }
