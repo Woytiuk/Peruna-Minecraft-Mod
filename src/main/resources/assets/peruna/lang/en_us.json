@@ -51,6 +51,12 @@
   "item.peruna.perun_chestplate.empty": "Click an elytra onto this to fly",
   "item.peruna.perun_leggings": "Perun's Leggings",
   "item.peruna.perun_boots": "Perun's Boots",
+  "item.peruna.perun_axe": "Perun's Axe",
+  "item.peruna.perun_axe.power": "Right-click to call down lightning",
+  "item.peruna.poseidon_trident": "Poseidon's Trident",
+  "item.peruna.poseidon_trident.power": "Always returns when thrown",
+  "item.peruna.svarog_hammer": "Svarog's Hammer",
+  "item.peruna.svarog_hammer.power": "Right-click to strike the ground with fire",
   "container.peruna.svarog_forge": "Svarog's Forge: %s gold each",
   "item.peruna.celestial_bronze_compass": "Celestial Bronze Compass",
   "item.peruna.celestial_bronze_compass.none": "No Sacred site nearby"

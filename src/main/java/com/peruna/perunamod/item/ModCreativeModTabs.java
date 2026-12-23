@@ -5,6 +5,7 @@ import com.peruna.perunamod.block.ModBlocks;
 import com.peruna.perunamod.castingpot.CastingPot;
 import com.peruna.perunamod.forge.MythicForge;
 import com.peruna.perunamod.godarmour.GodArmour;
+import com.peruna.perunamod.godarmour.GodWeapons;
 import com.peruna.perunamod.realm.SacredOak;
 import com.peruna.perunamod.sacredsite.SacredSite;
 import net.minecraft.core.registries.Registries;
@@ -68,6 +69,10 @@ public class ModCreativeModTabs {
                         output.accept(GodArmour.PERUN_CHESTPLATE);
                         output.accept(GodArmour.PERUN_LEGGINGS);
                         output.accept(GodArmour.PERUN_BOOTS);
+                        //God weapons
+                        output.accept(GodWeapons.PERUN_AXE);
+                        output.accept(GodWeapons.POSEIDON_TRIDENT);
+                        output.accept(GodWeapons.SVAROG_HAMMER);
                         output.accept(SacredOak.LOG);
                         output.accept(SacredOak.IDOL);
                         output.accept(SacredOak.PLANKS);

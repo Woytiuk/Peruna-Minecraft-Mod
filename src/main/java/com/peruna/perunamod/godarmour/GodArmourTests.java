@@ -11,7 +11,9 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestData;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -20,6 +22,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
@@ -49,6 +52,9 @@ final class GodArmourTests {
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> PERUN_ELYTRA_SLOT =
             FUNCTIONS.register("perun_elytra_slot", () -> GodArmourTests::perunElytraSlot);
 
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> GOD_WEAPONS =
+            FUNCTIONS.register("god_weapons", () -> GodArmourTests::godWeapons);
+
     static void register(IEventBus modEventBus) {
         FUNCTIONS.register(modEventBus);
         modEventBus.addListener(GodArmourTests::registerTests);
@@ -56,7 +62,7 @@ final class GodArmourTests {
 
     private static void registerTests(RegisterGameTestsEvent event) {
         var environment = event.registerEnvironment(ResourceLocation.fromNamespaceAndPath(Peruna.MODID, "god_armour"));
-        for (var test : List.of(GUARDIAN_IMMUNITY, SVAROG_SET, SVAROG_FORGED_GEAR, PERUN_LIGHTNING, PERUN_ELYTRA_SLOT)) {
+        for (var test : List.of(GUARDIAN_IMMUNITY, SVAROG_SET, SVAROG_FORGED_GEAR, PERUN_LIGHTNING, PERUN_ELYTRA_SLOT, GOD_WEAPONS)) {
             event.registerTest(test.getId(), new FunctionGameTestInstance(test.getKey(),
                     new TestData<>(environment, ResourceLocation.withDefaultNamespace("empty"), 100, 0, true)));
         }
@@ -146,6 +152,31 @@ final class GodArmourTests {
         helper.assertTrue(chestplate.has(DataComponents.GLIDER), Component.literal("glides with an elytra"));
         helper.assertTrue(ItemStack.matches(PerunChestplateItem.takeOut(chestplate), elytra), Component.literal("the same elytra comes back"));
         helper.assertTrue(ItemStack.matches(chestplate, untouched), Component.literal("the chestplate is as it was"));
+        helper.succeed();
+    }
+
+    // A strike hurts mobs near it but not its caller or a wearer of Perun's set; the hammer burns; the trident returns without an enchantment.
+    private static void godWeapons(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        var pig = helper.spawn(EntityType.PIG, BlockPos.ZERO);
+        var perunsPig = helper.spawn(EntityType.PIG, BlockPos.ZERO);
+        wear(perunsPig, GodArmour.PERUN_HELMET, GodArmour.PERUN_CHESTPLATE, GodArmour.PERUN_LEGGINGS, GodArmour.PERUN_BOOTS);
+        player.setPos(pig.position());
+        float health = player.getHealth();
+        GodWeapons.hurtAround(level, player, pig.position(), 3, DamageTypes.LIGHTNING_BOLT, 4, struck -> {});
+        helper.assertTrue(pig.getHealth() == pig.getMaxHealth() - 4, Component.literal("the strike hurts"));
+        helper.assertTrue(perunsPig.getHealth() == perunsPig.getMaxHealth(), Component.literal("not through Perun's set"));
+
+        var sheep = helper.spawn(EntityType.SHEEP, BlockPos.ZERO);
+        player.setOnGround(true);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(GodWeapons.SVAROG_HAMMER.get()));
+        GodWeapons.SVAROG_HAMMER.get().use(level, player, InteractionHand.MAIN_HAND);
+        helper.assertTrue(sheep.isOnFire() && sheep.getHealth() < sheep.getMaxHealth(), Component.literal("the hammer burns what it hits"));
+        helper.assertTrue(player.getHealth() == health && !player.isOnFire(), Component.literal("nothing hurts the one who called it"));
+
+        var trident = new ItemStack(GodWeapons.POSEIDON_TRIDENT.get());
+        helper.assertTrue(!trident.isEnchanted() && EnchantmentHelper.getTridentReturnToOwnerAcceleration(level, trident, player) == 3, Component.literal("the trident returns"));
         helper.succeed();
     }
 
