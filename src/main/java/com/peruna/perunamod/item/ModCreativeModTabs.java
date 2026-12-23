@@ -55,6 +55,10 @@ public class ModCreativeModTabs {
                         output.accept(ModTools.CELESTIAL_BRONZE_PICKAXE);
                         output.accept(ModTools.CELESTIAL_BRONZE_AXE);
                         output.accept(ModTools.CELESTIAL_BRONZE_HOE);
+                        //God weapons
+                        output.accept(GodWeapons.PERUN_AXE);
+                        output.accept(GodWeapons.POSEIDON_TRIDENT);
+                        output.accept(GodWeapons.SVAROG_HAMMER);
                         //God armour
                         output.accept(GodArmour.POSEIDON_HELMET);
                         output.accept(GodArmour.POSEIDON_CHESTPLATE);
@@ -69,10 +73,6 @@ public class ModCreativeModTabs {
                         output.accept(GodArmour.PERUN_CHESTPLATE);
                         output.accept(GodArmour.PERUN_LEGGINGS);
                         output.accept(GodArmour.PERUN_BOOTS);
-                        //God weapons
-                        output.accept(GodWeapons.PERUN_AXE);
-                        output.accept(GodWeapons.POSEIDON_TRIDENT);
-                        output.accept(GodWeapons.SVAROG_HAMMER);
                         output.accept(SacredOak.LOG);
                         output.accept(SacredOak.IDOL);
                         output.accept(SacredOak.PLANKS);
