@@ -1,5 +1,6 @@
 package com.peruna.perunamod.item;
 
+import com.peruna.perunamod.altar.Altar;
 import com.peruna.perunamod.Peruna;
 import com.peruna.perunamod.block.ModBlocks;
 import com.peruna.perunamod.castingpot.CastingPot;
@@ -68,6 +69,7 @@ public class ModCreativeModTabs {
                         output.accept(GodArmour.PERUN_CHESTPLATE);
                         output.accept(GodArmour.PERUN_LEGGINGS);
                         output.accept(GodArmour.PERUN_BOOTS);
+                        output.accept(Altar.ALTAR);
                         output.accept(SacredOak.LOG);
                         output.accept(SacredOak.IDOL);
                         output.accept(SacredOak.PLANKS);
