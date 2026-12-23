@@ -23,7 +23,7 @@ def reach(v,start):
                     if (Y<=y or v[x,y+2,z]==0) and all(v[X,k,Z]==0 for k in range(Y,y+2)) and not seen[X,Y,Z]: seen[X,Y,Z]=True; q.append((X,Y,Z))
                     break
     return seen
-GOALS=dict(olympus=(0,150,-140),pyramid=(155,101,0),celtic=(-150,101,3),tomb=(-156,101,-43),library=(98,103,-101),library_gallery=(108,109,-110),perun=(-98,101,125),yaga=(115,101,115),palace=(-108,106,-132),palace_upstairs=(-84,112,-116),baths=(-131,106,-112),zen=(217,108,101),pagoda=(226,107,81),bell=(190,102,116),world_tree=(0,0,0))
+GOALS=dict(olympus=(0,150,-140),pyramid=(155,101,0),celtic=(-150,101,3),tomb=(-156,101,-43),library=(98,103,-101),library_gallery=(108,109,-110),perun=(-98,101,125),yaga=(115,101,115),palace=(-108,106,-132),palace_upstairs=(-84,112,-116),baths=(-131,106,-112),zen=(217,108,101),pagoda=(224,111,59),bell=(190,102,116),world_tree=(0,0,0))
 if __name__=='__main__':
     S=land.everything(); seen=reach(build(S),(0,101,207)); bad=[]
     for k,(x,y,z) in GOALS.items():

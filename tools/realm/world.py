@@ -36,7 +36,7 @@ def tex(n):
     if n in TINT: a[...,:3]=(a[...,:3].astype(float)*np.array(TINT[n])/ (200 if n=='grass_block_top' else 150)).clip(0,255)
     if n=='water_still': a[...,3]=255
     DATA.append(a); TEX[n]=len(DATA)-1; return TEX[n]
-ALT={'wheat':('wheat_stage7',)*3,'farmland':('farmland_moist','dirt','dirt'),'bamboo':('bamboo_stalk',)*3,'waxed_cut_copper':('cut_copper',)*3,'bamboo_mosaic':('bamboo_mosaic',)*3,'bell':('gold_block',)*3,'smooth_quartz_slab':('quartz_block_bottom',)*3,'grass_block':('grass_block_top','grass_block_side','dirt'),'water':('water_still',)*3,'dirt_path':('dirt_path_top','dirt_path_side','dirt'),'smooth_quartz':('quartz_block_bottom',)*3,'quartz_block':('quartz_block_top','quartz_block_side','quartz_block_bottom'),
+ALT={'wheat':('wheat_stage7',)*3,'farmland':('farmland_moist','dirt','dirt'),'bamboo':('bamboo_stalk',)*3,'waxed_cut_copper':('cut_copper',)*3,'waxed_copper_block':('copper_block',)*3,'waxed_cut_copper_stairs':('cut_copper',)*3,'waxed_cut_copper_slab':('cut_copper',)*3,'stripped_oak_wood':('stripped_oak_log',)*3,'bamboo_mosaic':('bamboo_mosaic',)*3,'bell':('gold_block',)*3,'smooth_quartz_slab':('quartz_block_bottom',)*3,'grass_block':('grass_block_top','grass_block_side','dirt'),'water':('water_still',)*3,'dirt_path':('dirt_path_top','dirt_path_side','dirt'),'smooth_quartz':('quartz_block_bottom',)*3,'quartz_block':('quartz_block_top','quartz_block_side','quartz_block_bottom'),
  'smooth_sandstone':('sandstone_top',)*3,'smooth_red_sandstone_slab':('red_sandstone_top',)*3,'player':('stone',)*3,'smooth_red_sandstone':('red_sandstone_top',)*3,'campfire':('campfire_fire','campfire_log_lit','campfire_log'),'soul_campfire':('soul_campfire_fire','soul_campfire_log_lit','campfire_log'),
  'snow_block':('snow',)*3,'moss_carpet':('moss_block',)*3,'peruna:sacred_oak_idol':('sacred_oak_idol',)*3,'peruna:altar':('polished_diorite',)*3,'magma_block':('magma',)*3,'skeleton_skull':('bone_block_side',)*3,'skeleton_wall_skull':('bone_block_side',)*3,'cauldron':('cauldron_top','cauldron_side','cauldron_side'),'iron_chain':('chain',)*3,'chain':('chain',)*3,'podzol':('podzol_top','podzol_side','dirt'),'white_bed':('white_wool',)*3,'red_bed':('red_wool',)*3,'player_head':('bone_block_side',)*3}
 def faces(n):
@@ -59,7 +59,10 @@ def boxes(n,p):
     s=n.split(':')[1]
     if s.endswith('_stairs'):
         y=(0,.5) if p['half']=='bottom' else (.5,1); o=[(0,y[0],0,1,y[1],1)]; z=(.5,1) if y[0]==0 else (0,.5)
-        f=dict(north=(0,0,1,.5),south=(0,.5,1,1),west=(0,0,.5,1),east=(.5,0,1,1))[p['facing']]; return o+[(f[0],z[0],f[1],f[2],z[1],f[3])]
+        f=dict(north=(0,0,1,.5),south=(0,.5,1,1),west=(0,0,.5,1),east=(.5,0,1,1))[p['facing']]; 
+        if p['shape']!='straight':                                          # corners: a quarter more, or a quarter only
+            import statues; q=statues._corners(p['half'],p['facing'],p['shape']); lo=0 if y[0]==0 else 1; return o+[(X/2,z[0],Z/2,X/2+.5,z[1],Z/2+.5) for X,Y_,Z in q if Y_!=lo]
+        return o+[(f[0],z[0],f[1],f[2],z[1],f[3])]
     if s.endswith('_slab'): return [dict(bottom=(0,0,0,1,.5,1),top=(0,.5,0,1,1,1),double=(0,0,0,1,1,1))[p['type']]]
     if s.endswith('_wall') or s.endswith('_fence'):
         a=.25 if s.endswith('_wall') else .375; r=[(a,0,a,1-a,1,1-a)]

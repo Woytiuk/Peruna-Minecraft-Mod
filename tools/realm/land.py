@@ -1,5 +1,6 @@
 """What joins the places up: water, bridges, roads, the aqueduct, the Roman wall, fields and trees. It goes round whatever sites.py has built."""
-import numpy as np, math, sites
+import numpy as np, math, sites, statues
+from statues import carve
 from sites import *
 from terrain import RIVER,RIVERS,ROAD,LIMES,SITES,WATER,HALF,GROUND,KINDS,PEOPLE,FX,FZ,curve,kind,noise,spline
 def build(places):
@@ -10,7 +11,7 @@ def build(places):
     near=grow(taken,4)
     water(s,r,taken); [falls(s,r,*p) for p in((40,-116,60,-102),(-36,-118,-54,-92))]
     for k,l in ROAD.items(): road(s,r,k,l,taken)
-    ring(s,r,taken); limes(s,r); aqueduct(s,r); fields(s,r,near); nile(s,r,near); patches(s,r,taken); woods(s,r,near)
+    colossi(s,r); ring(s,r,taken); limes(s,r); aqueduct(s,r); fields(s,r,near); nile(s,r,near); patches(s,r,taken); woods(s,r,near)
     return s
 def water(s,r,taken):
     bed=dict(sands=mix(r,('sand',5),('clay',1)),zen=mix(r,('gravel',3),('stone',1),('mossy_cobblestone',1)),wood=mix(r,('mud',3),('clay',1),('dirt',1))); other=mix(r,('gravel',4),('sand',2),('clay',1),('stone',1))
@@ -56,8 +57,16 @@ def road(s,r,name,line,taken):
                 s[(a,g,b)]=paving()
         if i-last>=6 and not any(wet[max(0,i-5):i+6]):                       # a lamp every 18 blocks, left and right in turn
             last=i; sd=1 if (i//6)%2 else -1; a,b=I(x-tz*sd*(w+1.6)),I(z+tx*sd*(w+1.6)); g=ground(a,b)
-            if g>=G-1 and not taken[a+HALF,b+HALF]: s.b(a,g+1,b,'mossy_cobblestone_wall'); s.b(a,g+2,b,'spruce_fence'); s.b(a,g+3,b,'spruce_fence'); s.b(a,g+4,b,'lantern')
+            if g>=G-1 and not taken[a+HALF,b+HALF]: lamp(s,a,g,b,abs(tz)>abs(tx))
     if any(wet): bridge(s,line[wet.index(True)],line[len(wet)-1-wet[::-1].index(True)],*STYLE.get(name,('cobblestone','cobblestone','cobblestone_wall')))
+def lamp(s,x,g,z,along_x):
+    """a wooden post on a stone foot, with a lantern hung from each end of its arm"""
+    s.b(x,g+1,z,'stone_bricks'); s.b(x,g+2,z,'stone_brick_wall')
+    for y in(3,4,5): s.b(x,g+y,z,'spruce_fence')
+    s.b(x,g+6,z,slab('spruce'))
+    for sd in(-1,1):
+        X_,Z_=(x+sd,z) if along_x else (x,z+sd)
+        if ground(X_,Z_)<g+3: s.keep(X_,g+5,Z_,'spruce_fence'); s.keep(X_,g+4,Z_,'lantern[hanging=true]')
 def bridge(s,p,q,m,full,rail):
     p,q=np.array(p),np.array(q); u=(q-p)/np.hypot(*(q-p)); p=p-u*6; q=q+u*6; L=np.hypot(*(q-p)); m=m or 'smooth_quartz'; cells={}
     for t in np.arange(0,L+.1,.3):
@@ -70,6 +79,28 @@ def bridge(s,p,q,m,full,rail):
         if .12<t<.88: s[(x,y-1,z)]=full                                                    # the arch below: thick at the feet
         foot=2.2*(1/max(.12,math.sin(math.pi*t))-1)
         for q in range(max(ground(x,z)+1,I(y-1-foot)),y): s[(x,q,z)]=full
+def colossi(s,r):
+    """Poseidon astride the river below Olympus, and Ceres among her wheat by the Nile"""
+    st=mix(r,('stone_bricks',4),('mossy_stone_bricks',2),('andesite',1)); x,z=62,-84
+    for sd in(-1,1):
+        for a in range(-3,4):
+            for b in range(-3,5):
+                X_,Z_=x+sd*7+a,z+b; g=ground(X_,Z_); e=max(abs(a),abs(b-.5)-.5)==3
+                for y in range(min(g,G),G+(1 if e else 2)): s[(X_,y,Z_)]=st()
+                for y in range(G+2,g+1): s[(X_,y,Z_)]='air'
+    carve(s,statues.poseidon(),35,(x,G+2,z))
+    x,z=118,45
+    for a in range(-13,14):
+        for b in range(-13,14):
+            d=math.hypot(a,b); g=ground(x+a,z+b); m=max(abs(a),abs(b))
+            if d>13+r.uniform(-1,.6) or g<G-1: continue
+            if m<=5: s.box(x+a,min(g,G),z+b,x+a,G+(3 if m<=3 else 1 if m==4 else 0),z+b,'smooth_stone' if m in(5,3) else st)
+            elif abs(a)<=1 and b>0: s[(x+a,g,z+b)]='andesite' if a==0 else 'smooth_stone'
+            elif g==G and (abs(a)==abs(b) or 8.5<d<9.5): s[(x+a,g,z+b)]='water'; s[(x+a,g-1,z+b)]='clay'
+            elif g==G: s[(x+a,g,z+b)]='farmland[moisture=7]'; s[(x+a,g+1,z+b)]='wheat[age=7]'
+    for a in range(-1,2): s[(x+a,G+2,z+4)]=stair('stone_brick','north')
+    for a,b in((-3,3),(3,3),(-3,-3),(3,-3)): s[(x+a,G+4,z+b)]='lantern'
+    carve(s,statues.ceres(),27,(x,G+4,z))
 def ring(s,r,taken):
     m=mix(r,('dirt_path',5),('gravel',2),('cobblestone',1),('mossy_cobblestone',1))
     for x in range(-55,56):
@@ -89,6 +120,13 @@ def limes(s,r):
             if gate<3 and y<y0+6-(gate>2): continue
             s[(x,y,z)]=st()
         if abs(k)>=1.5: s[(x,y1+1,z)]=st(); (x+z)%3 and s.__setitem__((x,y1+2,z),st())
+    for i in range(0,len(line),7):                                          # buttresses and a string course, so it is not one flat face
+        (x,z),(tx,tz)=line[i],T[i]
+        for k in(-3,3):
+            a,b=I(x-tz*k),I(z+tx*k); g0=ground(a,b)
+            if np.hypot(road_[:,0]-a,road_[:,1]-b).min()<5: continue
+            for y in range(g0+1,top[i]-1): s.keep(a,y,b,st())
+            s.keep(a,top[i]-1,b,'stone_brick_slab')
     for i in range(14,len(line)-6,44):
         x,z=I(line[i][0]),I(line[i][1])
         if np.hypot(road_[:,0]-x,road_[:,1]-z).min()<9: continue
