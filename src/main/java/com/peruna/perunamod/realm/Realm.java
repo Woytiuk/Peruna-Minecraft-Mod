@@ -39,6 +39,7 @@ public final class Realm {
 
     public static void register(IEventBus modEventBus) {
         DENSITY_FUNCTIONS.register("distance", () -> Distance.CODEC);
+        DENSITY_FUNCTIONS.register("grid", () -> Grid.CODEC);
         DENSITY_FUNCTIONS.register(modEventBus);
         STRUCTURES.register(modEventBus);
         PIECES.register(modEventBus);

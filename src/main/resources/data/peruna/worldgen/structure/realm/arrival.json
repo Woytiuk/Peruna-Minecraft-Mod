@@ -12,17 +12,9 @@
     {
       "template": "peruna:realm/arrival/0",
       "pos": [
-        -4,
-        100,
-        121
-      ]
-    },
-    {
-      "template": "peruna:realm/arrival/1",
-      "pos": [
         -13,
         100,
-        169
+        192
       ]
     }
   ]

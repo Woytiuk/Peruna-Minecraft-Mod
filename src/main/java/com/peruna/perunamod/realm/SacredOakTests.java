@@ -19,6 +19,7 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.IEventBus;
@@ -124,6 +125,10 @@ final class SacredOakTests {
             }
         }
         helper.assertTrue(idol, Component.literal("an idol at the arrival point"));
+        var land = level.registryAccess().lookupOrThrow(Registries.DENSITY_FUNCTION).getOrThrow(
+                ResourceKey.create(Registries.DENSITY_FUNCTION, ResourceLocation.fromNamespaceAndPath(Peruna.MODID, "realm/top"))).value();
+        double height = land.compute(new DensityFunction.SinglePointContext(RealmTravel.ARRIVAL.getX(), 0, RealmTravel.ARRIVAL.getZ()));
+        helper.assertTrue(height == RealmTravel.ARRIVAL.getY() - 0.5, Component.literal("level ground under it"));
         helper.succeed();
     }
 

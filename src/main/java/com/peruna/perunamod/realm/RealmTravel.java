@@ -20,7 +20,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 /** Moves a player between the world they came from and the one place where everyone arrives in the Divine Realm. */
 final class RealmTravel {
     private static final int IDOL_SEARCH = 128; // the distance Nether portals link over
-    /** The idol at the south edge of the island. It is part of the island's structures, and is put back here if someone took it. */
+    /** The idol in the south of the island. It is part of the island's structures, and is put back here if someone took it. */
     static final BlockPos ARRIVAL = new BlockPos(0, 101, 209);
 
     /** Right-clicking an idol. A god's full armour is needed to enter the realm, but not to leave it. */

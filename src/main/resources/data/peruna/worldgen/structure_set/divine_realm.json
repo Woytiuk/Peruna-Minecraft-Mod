@@ -33,7 +33,75 @@
       "weight": 1
     },
     {
-      "structure": "peruna:realm/roads",
+      "structure": "peruna:realm/palace",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:realm/zen",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:realm/land_02",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:realm/land_01",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:realm/land_03",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:realm/land_11",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:realm/land_12",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:realm/land_21",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:realm/land_22",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:realm/land_23",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:realm/land_32",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:realm/land_33",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:realm/land_13",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:realm/land_10",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:realm/land_31",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:realm/land_20",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:realm/land_30",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:realm/land_00",
       "weight": 1
     }
   ],

@@ -12,7 +12,7 @@
     {
       "template": "peruna:realm/perun_forest/0",
       "pos": [
-        -167,
+        -165,
         101,
         66
       ]
@@ -20,23 +20,23 @@
     {
       "template": "peruna:realm/perun_forest/1",
       "pos": [
-        -173,
-        99,
+        -174,
+        100,
         109
       ]
     },
     {
       "template": "peruna:realm/perun_forest/2",
       "pos": [
-        -162,
-        101,
+        -166,
+        104,
         157
       ]
     },
     {
       "template": "peruna:realm/perun_forest/3",
       "pos": [
-        -125,
+        -126,
         100,
         61
       ]
@@ -44,7 +44,7 @@
     {
       "template": "peruna:realm/perun_forest/4",
       "pos": [
-        -125,
+        -126,
         99,
         109
       ]
@@ -52,32 +52,32 @@
     {
       "template": "peruna:realm/perun_forest/5",
       "pos": [
-        -125,
-        101,
+        -126,
+        102,
         157
       ]
     },
     {
       "template": "peruna:realm/perun_forest/6",
       "pos": [
-        -77,
-        101,
-        82
+        -78,
+        104,
+        78
       ]
     },
     {
       "template": "peruna:realm/perun_forest/7",
       "pos": [
-        -77,
-        101,
+        -78,
+        103,
         109
       ]
     },
     {
       "template": "peruna:realm/perun_forest/8",
       "pos": [
-        -77,
-        101,
+        -78,
+        105,
         157
       ]
     }

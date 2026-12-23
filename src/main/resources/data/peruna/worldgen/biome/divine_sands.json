@@ -1,6 +1,6 @@
 {
   "carvers": [],
-  "downfall": 0.0,
+  "downfall": 0.8,
   "effects": {
     "fog_color": 15982000,
     "mood_sound": {
@@ -31,7 +31,20 @@
   "spawners": {
     "ambient": [],
     "axolotls": [],
-    "creature": [],
+    "creature": [
+      {
+        "type": "minecraft:camel",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 2
+      },
+      {
+        "type": "minecraft:rabbit",
+        "maxCount": 4,
+        "minCount": 2,
+        "weight": 2
+      }
+    ],
     "misc": [],
     "monster": [],
     "underground_water_creature": [],

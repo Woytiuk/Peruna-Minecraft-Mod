@@ -6,7 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.world.level.levelgen.DensityFunction;
 
-/** How far a column is from the point (x, z). World generation JSON has no way to ask this, and the realm's island and mountain are round. */
+/** How far a column is from the point (x, z). World generation JSON has no way to ask this, and the far islands start at a set distance from the realm's middle. */
 record Distance(double x, double z) implements DensityFunction.SimpleFunction {
     static final MapCodec<Distance> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Codec.DOUBLE.fieldOf("x").forGetter(Distance::x),

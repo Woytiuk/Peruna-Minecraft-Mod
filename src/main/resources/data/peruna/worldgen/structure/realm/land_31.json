@@ -1,0 +1,93 @@
+{
+  "type": "peruna:fixed",
+  "biomes": "#peruna:is_divine_realm",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "centre": [
+    240,
+    100,
+    -80
+  ],
+  "parts": [
+    {
+      "template": "peruna:realm/land_31/0",
+      "pos": [
+        160,
+        103,
+        -152
+      ]
+    },
+    {
+      "template": "peruna:realm/land_31/1",
+      "pos": [
+        174,
+        100,
+        -75
+      ]
+    },
+    {
+      "template": "peruna:realm/land_31/2",
+      "pos": [
+        197,
+        100,
+        -7
+      ]
+    },
+    {
+      "template": "peruna:realm/land_31/3",
+      "pos": [
+        213,
+        103,
+        -158
+      ]
+    },
+    {
+      "template": "peruna:realm/land_31/4",
+      "pos": [
+        244,
+        106,
+        -91
+      ]
+    },
+    {
+      "template": "peruna:realm/land_31/5",
+      "pos": [
+        211,
+        101,
+        -46
+      ]
+    },
+    {
+      "template": "peruna:realm/land_31/6",
+      "pos": [
+        237,
+        108,
+        -2
+      ]
+    },
+    {
+      "template": "peruna:realm/land_31/7",
+      "pos": [
+        257,
+        108,
+        -136
+      ]
+    },
+    {
+      "template": "peruna:realm/land_31/8",
+      "pos": [
+        256,
+        102,
+        -50
+      ]
+    },
+    {
+      "template": "peruna:realm/land_31/9",
+      "pos": [
+        274,
+        110,
+        -14
+      ]
+    }
+  ]
+}

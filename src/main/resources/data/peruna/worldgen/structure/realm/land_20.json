@@ -1,0 +1,157 @@
+{
+  "type": "peruna:fixed",
+  "biomes": "#peruna:is_divine_realm",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "centre": [
+    80,
+    100,
+    -240
+  ],
+  "parts": [
+    {
+      "template": "peruna:realm/land_20/0",
+      "pos": [
+        7,
+        110,
+        -288
+      ]
+    },
+    {
+      "template": "peruna:realm/land_20/1",
+      "pos": [
+        0,
+        102,
+        -240
+      ]
+    },
+    {
+      "template": "peruna:realm/land_20/2",
+      "pos": [
+        43,
+        140,
+        -172
+      ]
+    },
+    {
+      "template": "peruna:realm/land_20/3",
+      "pos": [
+        54,
+        108,
+        -285
+      ]
+    },
+    {
+      "template": "peruna:realm/land_20/4",
+      "pos": [
+        48,
+        100,
+        -226
+      ]
+    },
+    {
+      "template": "peruna:realm/land_20/5",
+      "pos": [
+        48,
+        100,
+        -192
+      ]
+    },
+    {
+      "template": "peruna:realm/land_20/6",
+      "pos": [
+        96,
+        109,
+        -274
+      ]
+    },
+    {
+      "template": "peruna:realm/land_20/7",
+      "pos": [
+        104,
+        120,
+        -225
+      ]
+    },
+    {
+      "template": "peruna:realm/land_20/8",
+      "pos": [
+        96,
+        106,
+        -192
+      ]
+    },
+    {
+      "template": "peruna:realm/land_20/9",
+      "pos": [
+        148,
+        137,
+        -241
+      ]
+    },
+    {
+      "template": "peruna:realm/land_20/10",
+      "pos": [
+        144,
+        120,
+        -240
+      ]
+    },
+    {
+      "template": "peruna:realm/land_20/11",
+      "pos": [
+        144,
+        117,
+        -192
+      ]
+    },
+    {
+      "template": "peruna:realm/land_20/12",
+      "pos": [
+        34,
+        148,
+        -247
+      ]
+    },
+    {
+      "template": "peruna:realm/land_20/13",
+      "pos": [
+        36,
+        148,
+        -240
+      ]
+    },
+    {
+      "template": "peruna:realm/land_20/14",
+      "pos": [
+        44,
+        148,
+        -171
+      ]
+    },
+    {
+      "template": "peruna:realm/land_20/15",
+      "pos": [
+        48,
+        148,
+        -171
+      ]
+    },
+    {
+      "template": "peruna:realm/land_20/16",
+      "pos": [
+        134,
+        148,
+        -203
+      ]
+    },
+    {
+      "template": "peruna:realm/land_20/17",
+      "pos": [
+        144,
+        148,
+        -239
+      ]
+    }
+  ]
+}

@@ -36,7 +36,7 @@ def tex(n):
     if n in TINT: a[...,:3]=(a[...,:3].astype(float)*np.array(TINT[n])/ (200 if n=='grass_block_top' else 150)).clip(0,255)
     if n=='water_still': a[...,3]=255
     DATA.append(a); TEX[n]=len(DATA)-1; return TEX[n]
-ALT={'grass_block':('grass_block_top','grass_block_side','dirt'),'water':('water_still',)*3,'dirt_path':('dirt_path_top','dirt_path_side','dirt'),'smooth_quartz':('quartz_block_bottom',)*3,'quartz_block':('quartz_block_top','quartz_block_side','quartz_block_bottom'),
+ALT={'wheat':('wheat_stage7',)*3,'farmland':('farmland_moist','dirt','dirt'),'bamboo':('bamboo_stalk',)*3,'waxed_cut_copper':('cut_copper',)*3,'bamboo_mosaic':('bamboo_mosaic',)*3,'bell':('gold_block',)*3,'smooth_quartz_slab':('quartz_block_bottom',)*3,'grass_block':('grass_block_top','grass_block_side','dirt'),'water':('water_still',)*3,'dirt_path':('dirt_path_top','dirt_path_side','dirt'),'smooth_quartz':('quartz_block_bottom',)*3,'quartz_block':('quartz_block_top','quartz_block_side','quartz_block_bottom'),
  'smooth_sandstone':('sandstone_top',)*3,'smooth_red_sandstone_slab':('red_sandstone_top',)*3,'player':('stone',)*3,'smooth_red_sandstone':('red_sandstone_top',)*3,'campfire':('campfire_fire','campfire_log_lit','campfire_log'),'soul_campfire':('soul_campfire_fire','soul_campfire_log_lit','campfire_log'),
  'snow_block':('snow',)*3,'moss_carpet':('moss_block',)*3,'peruna:sacred_oak_idol':('sacred_oak_idol',)*3,'peruna:altar':('polished_diorite',)*3,'magma_block':('magma',)*3,'skeleton_skull':('bone_block_side',)*3,'skeleton_wall_skull':('bone_block_side',)*3,'cauldron':('cauldron_top','cauldron_side','cauldron_side'),'iron_chain':('chain',)*3,'chain':('chain',)*3,'podzol':('podzol_top','podzol_side','dirt'),'white_bed':('white_wool',)*3,'red_bed':('red_wool',)*3,'player_head':('bone_block_side',)*3}
 def faces(n):
@@ -74,12 +74,12 @@ def boxes(n,p):
         return [dict(north=(0,0,.81,1,1,1),south=(0,0,0,1,1,.19),west=(.81,0,0,1,1,1),east=(0,0,0,.19,1,1))[p['facing']]]
     if s.endswith('_door'): return [dict(north=(0,0,.81,1,1,1),south=(0,0,0,1,1,.19),west=(.81,0,0,1,1,1),east=(0,0,0,.19,1,1))[p['facing']]]
     if s.endswith('skull') or s.endswith('_head'): return [(.25,0,.25,.75,.5,.75)]
-    if s in('chain','iron_chain','end_rod','lightning_rod','pointed_dripstone','hanging_roots') or s.endswith('candle'): return [(.42,0,.42,.58,1 if 'candle' not in s else .4,.58)]
+    if s in('chain','iron_chain','end_rod','lightning_rod','pointed_dripstone','hanging_roots') or s in('bamboo','bell') or s.endswith('candle'): return [(.42,0,.42,.58,1 if 'candle' not in s else .4,.58)]
     if s in('ladder',): return [(0,0,0,1,1,.1)]
     if s=='dirt_path': return [(0,0,0,1,.94,1)]
     if s=='water': return [(0,0,0,1,.88,1)]
     if s=='sacred_oak_idol': return [(.15,0,.15,.85,1,.85)]
-    if s in('short_grass','fern','poppy','dandelion','cornflower','allium','azure_bluet','oxeye_daisy','brown_mushroom','red_mushroom','vine','cobweb','dead_bush','glow_lichen'): return [(.3,0,.49,.7,.7,.51),(.49,0,.3,.51,.7,.7)]
+    if s in('short_grass','fern','poppy','dandelion','cornflower','allium','azure_bluet','oxeye_daisy','brown_mushroom','red_mushroom','vine','cobweb','dead_bush','glow_lichen','wheat','sugar_cane'): return [(.3,0,.49,.7,.7,.51),(.49,0,.3,.51,.7,.7)]
     if s.endswith('_bed'): return [(0,.1,0,1,.55,1)]
     return [(0,0,0,1,1,1)]
 class Volume:
@@ -96,11 +96,11 @@ class Volume:
             if 0<=a<s.n[0] and 0<=b<s.n[1] and 0<=c<s.n[2]: s.v[b,c,a]=s.id(st)
     def terrain(s):
         import terrain as t
-        X,Z=np.meshgrid(np.arange(s.n[0])+s.o[0],np.arange(s.n[2])+s.o[2]); X=X.astype(float);Z=Z.astype(float); T=t.top(X,Z); Bt=t.bottom(X,Z); sand=t.dist(X,Z,*t.SITES['pyramid'])<58
+        X,Z=np.meshgrid(np.arange(s.n[0])+s.o[0],np.arange(s.n[2])+s.o[2]); i,j=np.clip(X+t.HALF,0,2*t.HALF-1),np.clip(Z+t.HALF,0,2*t.HALF-1); T,Bt,K=t.FT[i,j],t.FB[i,j],t.KINDS[i,j]; sand=K==t.PEOPLE.index('sands'); rocky=K==t.PEOPLE.index('hills')
         gi,di,si,sn,sst,ca=[s.id(q) for q in('grass_block','dirt','stone','sand','sandstone','calcite')]
         for b in range(s.n[1]):
             y=b+s.o[1]; sol=(y<T)&(y>Bt); d=np.floor(T)-y
-            g1=np.random.RandomState(y).rand(*T.shape); m=np.where((y-122)/14>g1,ca,np.where((y-111)/5>g1,si,np.where(d==0,np.where(sand,sn,gi),np.where(d<=3,np.where(sand,sst,di),si))))
+            g1=np.random.RandomState(y).rand(*T.shape); m=np.where(rocky&((y-122)/14>g1),ca,np.where(rocky&((y-111)/5>g1),si,np.where(d==0,np.where(sand,sn,gi),np.where(d<=3,np.where(sand,sst,di),si))))
             s.v[b]=np.where(sol,m,0)
     def render(s,path,target,yaw,pitch,scale,w=1400,h=900,ss=2):
         so=H+'ray.so'

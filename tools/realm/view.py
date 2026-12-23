@@ -1,17 +1,17 @@
 """Draws the realm to cache/p_*.png without starting the game. Give names (olympus, hut_in, ...) to draw only those."""
-import sys,time,world,sites
+import sys,time,world,land
 from terrain import SITES
-VIEW=dict(world_tree=((0,150,0),30,14,6.0),olympus=((0,150,-135),28,28,7.6),pyramid=((152,112,0),-55,26,9),celtic=((-150,106,-2),50,34,9.5),perun_forest=((-110,108,125),65,38,9),baba_yaga=((115,110,125),160,24,11),arrival=((0,107,203),20,28,18),library=((98,108,-94),32,30,11))
+VIEW=dict(world_tree=((0,150,0),30,14,6.0),olympus=((0,150,-135),28,28,7.6),pyramid=((152,112,0),-55,26,9),celtic=((-150,106,-2),50,34,9.5),perun_forest=((-110,108,125),65,38,9),baba_yaga=((115,110,125),160,24,11),arrival=((0,107,203),20,28,18),library=((98,108,-94),32,30,11),palace=((-108,112,-112),28,30,9.5),zen=((206,110,100),-50,28,11),rome_and_wall=((-125,108,-95),10,24,5.2),nile=((118,104,20),-20,30,6.5),moor=((-190,104,10),30,30,5),wood=((120,104,150),-150,30,5.5),east=((190,104,90),-70,26,4.6),north=((0,120,-150),0,24,3.4),south=((0,104,170),200,30,4))
 KEY=dict(world_tree='tree',perun_forest='perun',baba_yaga='yaga')
-t=time.time(); S={k:f() for k,f in sites.ALL.items()}
+t=time.time(); S=land.everything()
 for k,v in S.items():
     xs,ys,zs=zip(*v); print(k,len(v),'air',sum(q=='air' for q in v.values()),'x',min(xs),max(xs),'y',min(ys),max(ys),'z',min(zs),max(zs))
     for q in set(v.values()): world.parse(q)
 import numpy as np
 P=world.H+'p_'; t=time.time(); want=sys.argv[1:]
-V=world.Volume(-262,20,-262,262,250,262); V.terrain(); V.put(S['roads'])
+V=world.Volume(-328,12,-328,328,250,328); V.terrain(); V.put(S['land'])
 for k,v in S.items():
-    if k!='roads': V.put(v)
+    if k!='land': V.put(v)
 print('built',time.time()-t); full=V.v.copy(); seen=set(); go=lambda n:seen.add(n) or not want or n in want
 def cut(n,f,tg,y,p,sc):
     """a picture with the blocks where f(x,y,z) is true taken away"""
@@ -19,7 +19,7 @@ def cut(n,f,tg,y,p,sc):
     B,C,A=np.indices((1,V.n[2],V.n[0]))[0:3]; X=A[0]+V.o[0]; Z=C[0]+V.o[2]
     for b in range(V.n[1]): V.v[b][f(X,b+V.o[1],Z)]=0
     V.render(P+n+'.png',tg,y,p,sc,1200,900); V.v[:]=full
-if go('all'): V.render(P+'all.png',(0,110,0),25,30,2.5)
+if go('all'): V.render(P+'all.png',(0,100,8),25,34,2.05)
 for k,(tg,y,p,sc) in VIEW.items():
     if go(k): V.render(P+k+'.png',tg,y,p,sc,1200,900)
 no=lambda X,y,Z:np.zeros(X.shape,bool)
@@ -34,6 +34,11 @@ cut('library_in',lambda X,y,Z:(X>100)&(X<130)&(y>101)&(Z<-60),(96,108,-108),62,2
 cut('library_nave',lambda X,y,Z:((y>115)&(np.hypot(X-98,Z+98)<45))|((Z>-97)&(y>102)&(np.hypot(X-98,Z+98)<60)),(98,107,-112),12,38,17)
 cut('library_shelves',lambda X,y,Z:(X>90)&(X<130)&(y>101)&(Z<-60)&(Z>-136),(84,109,-108),78,14,24)
 cut('library_serapis',lambda X,y,Z:(np.hypot(X-98,Z+98)<48)&(y>101)&(Z>-125),(98,111,-128),0,3,34)
+cut('palace_in',lambda X,y,Z:(X<-109)&(y>105)&(np.hypot(X+108,Z+118)<56)|((Z>-75)&(y>105)&(X<-40)),(-104,114,-116),-62,22,14)
+cut('palace_court',lambda X,y,Z:(y>112)&(np.hypot(X+108,Z+118)<56)|((X>-100)&(X<-20)&(y>150)),(-108,106,-116),20,42,14)
+cut('zen_in',lambda X,y,Z:(np.hypot(X-208,Z-100)<40)&(y>111)&((X>203)|(y>116))|((np.hypot(X-208,Z-100)>34)&(y>104)&(X<215)),(214,108,99),-60,36,20)
+cut('zen_gate',lambda X,y,Z:(X<172)&(y>101)|(X>204),(188,108,100),-65,22,17)
+cut('gate_of_rome',lambda X,y,Z:(np.hypot(X,Z)<60)&(y>101),(-102,106,-66),25,28,17)
 cut('tomb_in',lambda X,y,Z:((X>-156)&(y>100)&(Z<-20))|(X>-110),(-160,104,-40),75,18,22)
 cut('hut_in',lambda X,y,Z:(np.hypot(X-115,Z-125)>18)|(y>117)|((Z<121)&(y>113)),(115,114,126),195,38,34)
 assert set(want)<=seen,('no such picture',set(want)-seen,'choose from',sorted(seen)); print(time.time()-t)
