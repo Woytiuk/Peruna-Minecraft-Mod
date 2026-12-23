@@ -96,178 +96,28 @@
                                                                             "type": "minecraft:add",
                                                                             "argument1": {
                                                                               "type": "minecraft:add",
-                                                                              "argument1": {
-                                                                                "type": "minecraft:add",
-                                                                                "argument1": {
-                                                                                  "type": "minecraft:add",
-                                                                                  "argument1": {
-                                                                                    "type": "minecraft:add",
-                                                                                    "argument1": {
-                                                                                      "type": "minecraft:add",
-                                                                                      "argument1": {
-                                                                                        "type": "minecraft:add",
-                                                                                        "argument1": {
-                                                                                          "type": "minecraft:add",
-                                                                                          "argument1": 100.5,
-                                                                                          "argument2": {
-                                                                                            "type": "minecraft:spline",
-                                                                                            "spline": {
-                                                                                              "coordinate": {
-                                                                                                "type": "peruna:distance",
-                                                                                                "x": 0,
-                                                                                                "z": -140
-                                                                                              },
-                                                                                              "points": [
-                                                                                                {
-                                                                                                  "location": 0.0,
-                                                                                                  "value": 46.0,
-                                                                                                  "derivative": 0.0
-                                                                                                },
-                                                                                                {
-                                                                                                  "location": 34.0,
-                                                                                                  "value": 46.0,
-                                                                                                  "derivative": 0.0
-                                                                                                },
-                                                                                                {
-                                                                                                  "location": 80.0,
-                                                                                                  "value": 0.0,
-                                                                                                  "derivative": 0.0
-                                                                                                }
-                                                                                              ]
-                                                                                            }
-                                                                                          }
-                                                                                        },
-                                                                                        "argument2": {
-                                                                                          "type": "minecraft:spline",
-                                                                                          "spline": {
-                                                                                            "coordinate": {
-                                                                                              "type": "peruna:distance",
-                                                                                              "x": 20,
-                                                                                              "z": -98
-                                                                                            },
-                                                                                            "points": [
-                                                                                              {
-                                                                                                "location": 0.0,
-                                                                                                "value": 14.0,
-                                                                                                "derivative": 0.0
-                                                                                              },
-                                                                                              {
-                                                                                                "location": 16.0,
-                                                                                                "value": 0.0,
-                                                                                                "derivative": 0.0
-                                                                                              }
-                                                                                            ]
-                                                                                          }
-                                                                                        }
-                                                                                      },
-                                                                                      "argument2": {
-                                                                                        "type": "minecraft:spline",
-                                                                                        "spline": {
-                                                                                          "coordinate": {
-                                                                                            "type": "peruna:distance",
-                                                                                            "x": 38,
-                                                                                            "z": -105
-                                                                                          },
-                                                                                          "points": [
-                                                                                            {
-                                                                                              "location": 0.0,
-                                                                                              "value": 9.0,
-                                                                                              "derivative": 0.0
-                                                                                            },
-                                                                                            {
-                                                                                              "location": 19.0,
-                                                                                              "value": 0.0,
-                                                                                              "derivative": 0.0
-                                                                                            }
-                                                                                          ]
-                                                                                        }
-                                                                                      }
-                                                                                    },
-                                                                                    "argument2": {
-                                                                                      "type": "minecraft:spline",
-                                                                                      "spline": {
-                                                                                        "coordinate": {
-                                                                                          "type": "peruna:distance",
-                                                                                          "x": 53,
-                                                                                          "z": -120
-                                                                                        },
-                                                                                        "points": [
-                                                                                          {
-                                                                                            "location": 0.0,
-                                                                                            "value": 9.0,
-                                                                                            "derivative": 0.0
-                                                                                          },
-                                                                                          {
-                                                                                            "location": 19.0,
-                                                                                            "value": 0.0,
-                                                                                            "derivative": 0.0
-                                                                                          }
-                                                                                        ]
-                                                                                      }
-                                                                                    }
-                                                                                  },
-                                                                                  "argument2": {
-                                                                                    "type": "minecraft:spline",
-                                                                                    "spline": {
-                                                                                      "coordinate": {
-                                                                                        "type": "peruna:distance",
-                                                                                        "x": 46,
-                                                                                        "z": -141
-                                                                                      },
-                                                                                      "points": [
-                                                                                        {
-                                                                                          "location": 0.0,
-                                                                                          "value": 11.0,
-                                                                                          "derivative": 0.0
-                                                                                        },
-                                                                                        {
-                                                                                          "location": 18.0,
-                                                                                          "value": 0.0,
-                                                                                          "derivative": 0.0
-                                                                                        }
-                                                                                      ]
-                                                                                    }
-                                                                                  }
-                                                                                },
-                                                                                "argument2": {
-                                                                                  "type": "minecraft:spline",
-                                                                                  "spline": {
-                                                                                    "coordinate": {
-                                                                                      "type": "peruna:distance",
-                                                                                      "x": 52,
-                                                                                      "z": -163
-                                                                                    },
-                                                                                    "points": [
-                                                                                      {
-                                                                                        "location": 0.0,
-                                                                                        "value": 19.0,
-                                                                                        "derivative": 0.0
-                                                                                      },
-                                                                                      {
-                                                                                        "location": 15.0,
-                                                                                        "value": 0.0,
-                                                                                        "derivative": 0.0
-                                                                                      }
-                                                                                    ]
-                                                                                  }
-                                                                                }
-                                                                              },
+                                                                              "argument1": 100.5,
                                                                               "argument2": {
                                                                                 "type": "minecraft:spline",
                                                                                 "spline": {
                                                                                   "coordinate": {
                                                                                     "type": "peruna:distance",
-                                                                                    "x": 36,
-                                                                                    "z": -177
+                                                                                    "x": 0,
+                                                                                    "z": -140
                                                                                   },
                                                                                   "points": [
                                                                                     {
                                                                                       "location": 0.0,
-                                                                                      "value": 28.0,
+                                                                                      "value": 46.0,
                                                                                       "derivative": 0.0
                                                                                     },
                                                                                     {
-                                                                                      "location": 17.0,
+                                                                                      "location": 34.0,
+                                                                                      "value": 46.0,
+                                                                                      "derivative": 0.0
+                                                                                    },
+                                                                                    {
+                                                                                      "location": 80.0,
                                                                                       "value": 0.0,
                                                                                       "derivative": 0.0
                                                                                     }
@@ -280,17 +130,17 @@
                                                                               "spline": {
                                                                                 "coordinate": {
                                                                                   "type": "peruna:distance",
-                                                                                  "x": 21,
-                                                                                  "z": -191
+                                                                                  "x": 20,
+                                                                                  "z": -98
                                                                                 },
                                                                                 "points": [
                                                                                   {
                                                                                     "location": 0.0,
-                                                                                    "value": 35.0,
+                                                                                    "value": 14.0,
                                                                                     "derivative": 0.0
                                                                                   },
                                                                                   {
-                                                                                    "location": 18.0,
+                                                                                    "location": 16.0,
                                                                                     "value": 0.0,
                                                                                     "derivative": 0.0
                                                                                   }
@@ -303,17 +153,17 @@
                                                                             "spline": {
                                                                               "coordinate": {
                                                                                 "type": "peruna:distance",
-                                                                                "x": 0,
-                                                                                "z": -184
+                                                                                "x": 38,
+                                                                                "z": -105
                                                                               },
                                                                               "points": [
                                                                                 {
                                                                                   "location": 0.0,
-                                                                                  "value": 39.0,
+                                                                                  "value": 9.0,
                                                                                   "derivative": 0.0
                                                                                 },
                                                                                 {
-                                                                                  "location": 15.0,
+                                                                                  "location": 19.0,
                                                                                   "value": 0.0,
                                                                                   "derivative": 0.0
                                                                                 }
@@ -326,17 +176,17 @@
                                                                           "spline": {
                                                                             "coordinate": {
                                                                               "type": "peruna:distance",
-                                                                              "x": -18,
-                                                                              "z": -185
+                                                                              "x": 53,
+                                                                              "z": -120
                                                                             },
                                                                             "points": [
                                                                               {
                                                                                 "location": 0.0,
-                                                                                "value": 39.0,
+                                                                                "value": 9.0,
                                                                                 "derivative": 0.0
                                                                               },
                                                                               {
-                                                                                "location": 17.0,
+                                                                                "location": 19.0,
                                                                                 "value": 0.0,
                                                                                 "derivative": 0.0
                                                                               }
@@ -349,13 +199,13 @@
                                                                         "spline": {
                                                                           "coordinate": {
                                                                             "type": "peruna:distance",
-                                                                            "x": -39,
-                                                                            "z": -180
+                                                                            "x": 46,
+                                                                            "z": -141
                                                                           },
                                                                           "points": [
                                                                             {
                                                                               "location": 0.0,
-                                                                              "value": 26.0,
+                                                                              "value": 11.0,
                                                                               "derivative": 0.0
                                                                             },
                                                                             {
@@ -372,17 +222,17 @@
                                                                       "spline": {
                                                                         "coordinate": {
                                                                           "type": "peruna:distance",
-                                                                          "x": -49,
-                                                                          "z": -162
+                                                                          "x": 52,
+                                                                          "z": -163
                                                                         },
                                                                         "points": [
                                                                           {
                                                                             "location": 0.0,
-                                                                            "value": 16.0,
+                                                                            "value": 19.0,
                                                                             "derivative": 0.0
                                                                           },
                                                                           {
-                                                                            "location": 16.0,
+                                                                            "location": 15.0,
                                                                             "value": 0.0,
                                                                             "derivative": 0.0
                                                                           }
@@ -395,17 +245,17 @@
                                                                     "spline": {
                                                                       "coordinate": {
                                                                         "type": "peruna:distance",
-                                                                        "x": -58,
-                                                                        "z": -142
+                                                                        "x": 36,
+                                                                        "z": -177
                                                                       },
                                                                       "points": [
                                                                         {
                                                                           "location": 0.0,
-                                                                          "value": 13.0,
+                                                                          "value": 28.0,
                                                                           "derivative": 0.0
                                                                         },
                                                                         {
-                                                                          "location": 19.0,
+                                                                          "location": 17.0,
                                                                           "value": 0.0,
                                                                           "derivative": 0.0
                                                                         }
@@ -418,17 +268,17 @@
                                                                   "spline": {
                                                                     "coordinate": {
                                                                       "type": "peruna:distance",
-                                                                      "x": -51,
-                                                                      "z": -121
+                                                                      "x": 21,
+                                                                      "z": -191
                                                                     },
                                                                     "points": [
                                                                       {
                                                                         "location": 0.0,
-                                                                        "value": 14.0,
+                                                                        "value": 35.0,
                                                                         "derivative": 0.0
                                                                       },
                                                                       {
-                                                                        "location": 17.0,
+                                                                        "location": 18.0,
                                                                         "value": 0.0,
                                                                         "derivative": 0.0
                                                                       }
@@ -441,17 +291,17 @@
                                                                 "spline": {
                                                                   "coordinate": {
                                                                     "type": "peruna:distance",
-                                                                    "x": -37,
-                                                                    "z": -106
+                                                                    "x": 0,
+                                                                    "z": -184
                                                                   },
                                                                   "points": [
                                                                     {
                                                                       "location": 0.0,
-                                                                      "value": 11.0,
+                                                                      "value": 39.0,
                                                                       "derivative": 0.0
                                                                     },
                                                                     {
-                                                                      "location": 19.0,
+                                                                      "location": 15.0,
                                                                       "value": 0.0,
                                                                       "derivative": 0.0
                                                                     }
@@ -464,13 +314,13 @@
                                                               "spline": {
                                                                 "coordinate": {
                                                                   "type": "peruna:distance",
-                                                                  "x": -20,
-                                                                  "z": -98
+                                                                  "x": -18,
+                                                                  "z": -185
                                                                 },
                                                                 "points": [
                                                                   {
                                                                     "location": 0.0,
-                                                                    "value": 15.0,
+                                                                    "value": 39.0,
                                                                     "derivative": 0.0
                                                                   },
                                                                   {
@@ -487,17 +337,17 @@
                                                             "spline": {
                                                               "coordinate": {
                                                                 "type": "peruna:distance",
-                                                                "x": 100,
-                                                                "z": 59
+                                                                "x": -39,
+                                                                "z": -180
                                                               },
                                                               "points": [
                                                                 {
                                                                   "location": 0.0,
-                                                                  "value": 6.0,
+                                                                  "value": 26.0,
                                                                   "derivative": 0.0
                                                                 },
                                                                 {
-                                                                  "location": 16.0,
+                                                                  "location": 18.0,
                                                                   "value": 0.0,
                                                                   "derivative": 0.0
                                                                 }
@@ -510,17 +360,17 @@
                                                           "spline": {
                                                             "coordinate": {
                                                               "type": "peruna:distance",
-                                                              "x": 120,
-                                                              "z": -157
+                                                              "x": -49,
+                                                              "z": -162
                                                             },
                                                             "points": [
                                                               {
                                                                 "location": 0.0,
-                                                                "value": 7.0,
+                                                                "value": 16.0,
                                                                 "derivative": 0.0
                                                               },
                                                               {
-                                                                "location": 19.0,
+                                                                "location": 16.0,
                                                                 "value": 0.0,
                                                                 "derivative": 0.0
                                                               }
@@ -533,17 +383,17 @@
                                                         "spline": {
                                                           "coordinate": {
                                                             "type": "peruna:distance",
-                                                            "x": 123,
-                                                            "z": -106
+                                                            "x": -58,
+                                                            "z": -142
                                                           },
                                                           "points": [
                                                             {
                                                               "location": 0.0,
-                                                              "value": 9.0,
+                                                              "value": 13.0,
                                                               "derivative": 0.0
                                                             },
                                                             {
-                                                              "location": 17.0,
+                                                              "location": 19.0,
                                                               "value": 0.0,
                                                               "derivative": 0.0
                                                             }
@@ -556,17 +406,17 @@
                                                       "spline": {
                                                         "coordinate": {
                                                           "type": "peruna:distance",
-                                                          "x": -179,
-                                                          "z": -79
+                                                          "x": -51,
+                                                          "z": -121
                                                         },
                                                         "points": [
                                                           {
                                                             "location": 0.0,
-                                                            "value": 10.0,
+                                                            "value": 14.0,
                                                             "derivative": 0.0
                                                           },
                                                           {
-                                                            "location": 33.0,
+                                                            "location": 17.0,
                                                             "value": 0.0,
                                                             "derivative": 0.0
                                                           }
@@ -579,17 +429,17 @@
                                                     "spline": {
                                                       "coordinate": {
                                                         "type": "peruna:distance",
-                                                        "x": 119,
-                                                        "z": -103
+                                                        "x": -37,
+                                                        "z": -106
                                                       },
                                                       "points": [
                                                         {
                                                           "location": 0.0,
-                                                          "value": 10.0,
+                                                          "value": 11.0,
                                                           "derivative": 0.0
                                                         },
                                                         {
-                                                          "location": 27.0,
+                                                          "location": 19.0,
                                                           "value": 0.0,
                                                           "derivative": 0.0
                                                         }
@@ -602,17 +452,17 @@
                                                   "spline": {
                                                     "coordinate": {
                                                       "type": "peruna:distance",
-                                                      "x": -92,
-                                                      "z": -108
+                                                      "x": -20,
+                                                      "z": -98
                                                     },
                                                     "points": [
                                                       {
                                                         "location": 0.0,
-                                                        "value": 8.0,
+                                                        "value": 15.0,
                                                         "derivative": 0.0
                                                       },
                                                       {
-                                                        "location": 19.0,
+                                                        "location": 17.0,
                                                         "value": 0.0,
                                                         "derivative": 0.0
                                                       }
@@ -625,17 +475,17 @@
                                                 "spline": {
                                                   "coordinate": {
                                                     "type": "peruna:distance",
-                                                    "x": 80,
-                                                    "z": -86
+                                                    "x": 100,
+                                                    "z": 59
                                                   },
                                                   "points": [
                                                     {
                                                       "location": 0.0,
-                                                      "value": 9.0,
+                                                      "value": 6.0,
                                                       "derivative": 0.0
                                                     },
                                                     {
-                                                      "location": 19.0,
+                                                      "location": 16.0,
                                                       "value": 0.0,
                                                       "derivative": 0.0
                                                     }
@@ -648,17 +498,17 @@
                                               "spline": {
                                                 "coordinate": {
                                                   "type": "peruna:distance",
-                                                  "x": -162,
-                                                  "z": -64
+                                                  "x": 120,
+                                                  "z": -157
                                                 },
                                                 "points": [
                                                   {
                                                     "location": 0.0,
-                                                    "value": 8.0,
+                                                    "value": 7.0,
                                                     "derivative": 0.0
                                                   },
                                                   {
-                                                    "location": 24.0,
+                                                    "location": 19.0,
                                                     "value": 0.0,
                                                     "derivative": 0.0
                                                   }
@@ -671,17 +521,17 @@
                                             "spline": {
                                               "coordinate": {
                                                 "type": "peruna:distance",
-                                                "x": -120,
-                                                "z": -117
+                                                "x": -179,
+                                                "z": -79
                                               },
                                               "points": [
                                                 {
                                                   "location": 0.0,
-                                                  "value": 9.0,
+                                                  "value": 10.0,
                                                   "derivative": 0.0
                                                 },
                                                 {
-                                                  "location": 18.0,
+                                                  "location": 33.0,
                                                   "value": 0.0,
                                                   "derivative": 0.0
                                                 }
@@ -694,17 +544,17 @@
                                           "spline": {
                                             "coordinate": {
                                               "type": "peruna:distance",
-                                              "x": -162,
-                                              "z": -77
+                                              "x": -92,
+                                              "z": -108
                                             },
                                             "points": [
                                               {
                                                 "location": 0.0,
-                                                "value": 6.0,
+                                                "value": 8.0,
                                                 "derivative": 0.0
                                               },
                                               {
-                                                "location": 23.0,
+                                                "location": 19.0,
                                                 "value": 0.0,
                                                 "derivative": 0.0
                                               }
@@ -717,8 +567,8 @@
                                         "spline": {
                                           "coordinate": {
                                             "type": "peruna:distance",
-                                            "x": -99,
-                                            "z": -141
+                                            "x": -162,
+                                            "z": -64
                                           },
                                           "points": [
                                             {
@@ -727,7 +577,7 @@
                                               "derivative": 0.0
                                             },
                                             {
-                                              "location": 25.0,
+                                              "location": 24.0,
                                               "value": 0.0,
                                               "derivative": 0.0
                                             }
@@ -740,17 +590,17 @@
                                       "spline": {
                                         "coordinate": {
                                           "type": "peruna:distance",
-                                          "x": -71,
-                                          "z": -53
+                                          "x": -120,
+                                          "z": -117
                                         },
                                         "points": [
                                           {
                                             "location": 0.0,
-                                            "value": 8.0,
+                                            "value": 9.0,
                                             "derivative": 0.0
                                           },
                                           {
-                                            "location": 30.0,
+                                            "location": 18.0,
                                             "value": 0.0,
                                             "derivative": 0.0
                                           }
@@ -763,8 +613,8 @@
                                     "spline": {
                                       "coordinate": {
                                         "type": "peruna:distance",
-                                        "x": -81,
-                                        "z": -38
+                                        "x": -162,
+                                        "z": -77
                                       },
                                       "points": [
                                         {
@@ -773,7 +623,7 @@
                                           "derivative": 0.0
                                         },
                                         {
-                                          "location": 20.0,
+                                          "location": 23.0,
                                           "value": 0.0,
                                           "derivative": 0.0
                                         }
@@ -786,17 +636,17 @@
                                   "spline": {
                                     "coordinate": {
                                       "type": "peruna:distance",
-                                      "x": 58,
-                                      "z": -60
+                                      "x": -99,
+                                      "z": -141
                                     },
                                     "points": [
                                       {
                                         "location": 0.0,
-                                        "value": 5.0,
+                                        "value": 8.0,
                                         "derivative": 0.0
                                       },
                                       {
-                                        "location": 16.0,
+                                        "location": 25.0,
                                         "value": 0.0,
                                         "derivative": 0.0
                                       }
@@ -809,17 +659,17 @@
                                 "spline": {
                                   "coordinate": {
                                     "type": "peruna:distance",
-                                    "x": -88,
-                                    "z": 49
+                                    "x": -71,
+                                    "z": -53
                                   },
                                   "points": [
                                     {
                                       "location": 0.0,
-                                      "value": 6.0,
+                                      "value": 8.0,
                                       "derivative": 0.0
                                     },
                                     {
-                                      "location": 19.0,
+                                      "location": 30.0,
                                       "value": 0.0,
                                       "derivative": 0.0
                                     }
@@ -832,17 +682,17 @@
                               "spline": {
                                 "coordinate": {
                                   "type": "peruna:distance",
-                                  "x": 154,
-                                  "z": -127
+                                  "x": -81,
+                                  "z": -38
                                 },
                                 "points": [
                                   {
                                     "location": 0.0,
-                                    "value": 10.0,
+                                    "value": 6.0,
                                     "derivative": 0.0
                                   },
                                   {
-                                    "location": 28.0,
+                                    "location": 20.0,
                                     "value": 0.0,
                                     "derivative": 0.0
                                   }
@@ -855,17 +705,17 @@
                             "spline": {
                               "coordinate": {
                                 "type": "peruna:distance",
-                                "x": 141,
-                                "z": -85
+                                "x": -88,
+                                "z": 49
                               },
                               "points": [
                                 {
                                   "location": 0.0,
-                                  "value": 7.0,
+                                  "value": 6.0,
                                   "derivative": 0.0
                                 },
                                 {
-                                  "location": 18.0,
+                                  "location": 19.0,
                                   "value": 0.0,
                                   "derivative": 0.0
                                 }
@@ -878,8 +728,8 @@
                           "spline": {
                             "coordinate": {
                               "type": "peruna:distance",
-                              "x": -46,
-                              "z": 187
+                              "x": 154,
+                              "z": -127
                             },
                             "points": [
                               {
@@ -888,7 +738,7 @@
                                 "derivative": 0.0
                               },
                               {
-                                "location": 30.0,
+                                "location": 28.0,
                                 "value": 0.0,
                                 "derivative": 0.0
                               }
@@ -901,8 +751,8 @@
                         "spline": {
                           "coordinate": {
                             "type": "peruna:distance",
-                            "x": 174,
-                            "z": 91
+                            "x": -46,
+                            "z": 187
                           },
                           "points": [
                             {
@@ -911,7 +761,7 @@
                               "derivative": 0.0
                             },
                             {
-                              "location": 27.0,
+                              "location": 30.0,
                               "value": 0.0,
                               "derivative": 0.0
                             }
@@ -924,8 +774,8 @@
                       "spline": {
                         "coordinate": {
                           "type": "peruna:distance",
-                          "x": -112,
-                          "z": -68
+                          "x": 174,
+                          "z": 91
                         },
                         "points": [
                           {
@@ -947,17 +797,17 @@
                     "spline": {
                       "coordinate": {
                         "type": "peruna:distance",
-                        "x": 127,
-                        "z": -119
+                        "x": -112,
+                        "z": -68
                       },
                       "points": [
                         {
                           "location": 0.0,
-                          "value": 9.0,
+                          "value": 10.0,
                           "derivative": 0.0
                         },
                         {
-                          "location": 18.0,
+                          "location": 27.0,
                           "value": 0.0,
                           "derivative": 0.0
                         }

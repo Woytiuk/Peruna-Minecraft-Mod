@@ -1,6 +1,6 @@
-"""The seven places of the Divine Realm, block by block. Coordinates are the realm's own; the ground is y=100."""
+"""The places of the Divine Realm, block by block. Coordinates are the realm's own; the ground is y=100."""
 import numpy as np, math
-from terrain import SITES,ground,G
+from terrain import SITES,LIBRARY_ROADS,ground,G
 R=np.random.RandomState
 O=['north','east','south','west']; DV=dict(north=(0,-1),east=(1,0),south=(0,1),west=(-1,0)); OPP=dict(north='south',south='north',east='west',west='east')
 LEAF='peruna:sacred_oak_leaves[persistent=true]'; LOG='peruna:sacred_oak_log'
@@ -41,6 +41,11 @@ def stair(m,f,half='bottom',shape='straight'): return f'{m}_stairs[facing={f},ha
 def slab(m,t='bottom'): return f'{m}_slab[type={t}]'
 def mix(rnd,*opts):
     n=[o for o,_ in opts]; w=np.array([k for _,k in opts],float); w/=w.sum(); return lambda *_: n[rnd.choice(len(n),p=w)]
+def palm(s,x0,z0,h):
+    for y in range(h): s.b(x0+(y>h//2),G+1+y,z0,'jungle_log')
+    x1=x0+1; y=G+1+h; s.b(x1,y,z0,'jungle_leaves[persistent=true]')
+    for dx,dz in((1,0),(-1,0),(0,1),(0,-1),(1,1),(-1,-1),(1,-1),(-1,1)):
+        for q in range(1,4): s.b(x1+dx*q,y+(1 if q==1 else 0 if q==2 else -1),z0+dz*q,'jungle_leaves[persistent=true]')
 def brazier(s,x,y,z,base='chiseled_quartz_block',soul=False): s.b(x,y,z,base); s.b(x,y+1,z,('soul_' if soul else '')+'campfire[lit=true]')
 
 # =====================================================================================================
@@ -286,14 +291,129 @@ def pyramid():
         for k in range(n): 
             w=n-k-1; s.box(x0-w,G+1+k,z0-w,x0+w,G+1+k,z0+w,skin if k<n-2 else 'gold_block')
     for x0,z0,h in((cx-40,cz-24,7),(cx-34,cz+27,8),(cx-49,cz+20,6),(cx-26,cz-37,7),(cx-52,cz-17,7)):
-        for y in range(h): s.b(x0+(y>h//2),G+1+y,z0,'jungle_log')
-        x1=x0+1; y=G+1+h; s.b(x1,y,z0,'jungle_leaves[persistent=true]')
-        for dx,dz in((1,0),(-1,0),(0,1),(0,-1),(1,1),(-1,-1),(1,-1),(-1,1)):
-            for q in range(1,4): s.b(x1+dx*q,y+(1 if q==1 else 0 if q==2 else -1),z0+dz*q,'jungle_leaves[persistent=true]')
+        palm(s,x0,z0,h)
     # the pool
     for x in range(cx-50,cx-41):
         for z in range(cz-33,cz-26): e=x in(cx-50,cx-42) or z in(cz-33,cz-27); s.b(x,G,z,'cut_sandstone' if e else 'water'); s.b(x,G-1,z,'cut_sandstone'); 
     for x,z in((-48,-31),(-45,-29)): s.b(cx+x,G+1,cz+z,'lily_pad')
+    return s
+
+# =====================================================================================================
+def library():
+    """The Library of Alexandria: a Greek hall behind an Egyptian gate, as the Ptolemies mixed them. u is east, v is south, from the middle."""
+    s=Site(); r=R(23); cx,cz=SITES['library']; SQ='smooth_quartz'; CU='oxidized_cut_copper'
+    B=lambda u0,y0,v0,u1,y1,v1,st: s.box(cx+u0,G+y0,cz+v0,cx+u1,G+y1,cz+v1,st)
+    b=lambda u,y,v,st: s.b(cx+u,G+y,cz+v,st)
+    wall=mix(r,('smooth_sandstone',8),('cut_sandstone',3),('sandstone',1)); band=lambda x,y,z:('lapis_block','gold_block','red_terracotta')[(x+z)%3]
+    def papyrus(u,v,y0,y1):                                                 # a fluted Greek shaft with an Egyptian papyrus head
+        b(u,y0,v,'chiseled_sandstone'); B(u,y0+1,v,u,y1-1,v,'quartz_pillar[axis=y]'); b(u,y0+2,v,'lapis_block'); b(u,y1-2,v,'gold_block'); b(u,y1-1,v,'oxidized_copper'); b(u,y1,v,'chiseled_sandstone')
+        for f in O: b(u+DV[f][0],y1-1,v+DV[f][1],stair(CU,OPP[f],'top'))
+    B(-23,0,-29,23,0,30,lambda x,y,z:SQ if (x//2+z//2)%2 else 'cut_sandstone')
+    for u in(-23,23): B(u,0,-29,u,0,30,'peruna:bronze_block')
+    for v in(-29,30): B(-23,0,v,23,0,v,'peruna:bronze_block')
+    # --- the great hall
+    s.cyl(cx,G,G+2,cz-27,9,SQ); B(-19,1,-28,19,2,7,SQ)
+    for u in range(-18,19): b(u,2,8,stair(SQ,'north')); b(u,1,8,SQ); b(u,1,9,stair(SQ,'north'))
+    B(-16,2,-26,16,2,1,lambda x,y,z:'lapis_block' if (abs(x-cx)+abs(z-cz))%8==0 else 'polished_diorite' if (abs(x-cx)+abs(z-cz))%8==4 else SQ)
+    for u in(-17,17):
+        B(u,3,-27,u,16,2,wall)
+        for v in range(-27,3,5): B(u+(1 if u>0 else -1),3,v,u+(1 if u>0 else -1),16,v,'quartz_pillar[axis=y]'); b(u+(1 if u>0 else -1),16,v,'chiseled_quartz_block')
+        for v in range(-25,2,5): B(u,13,v,u,15,v+1,'light_blue_stained_glass')
+    for v in(-27,2): B(-17,3,v,17,16,v,wall)
+    B(-16,3,-26,16,16,1,'air')
+    B(-18,17,-28,18,17,7,band); B(-16,17,-26,16,17,1,lambda x,y,z:'glowstone' if (x*7+z*13)%41==0 else 'gold_block' if (x*5+z*11)%17==0 else 'blue_concrete')
+    B(-17,17,3,17,17,5,SQ); B(-19,18,-29,19,18,8,SQ)                       # the painted band, the star ceiling, the cornice
+    for u in(-16,-10,-5,5,10,16): papyrus(u,6,3,16)
+    for k in range(0,20):                                                   # the green copper roof, with a winged sun in the gable
+        y=19+k//2
+        for v in range(-29,9):
+            for sd in(-1,1): b(sd*(19-k),y,v,slab(CU,'bottom' if k%2==0 else 'top'))
+        for v in(-27,6): B(-18+k,y,v,18-k,y,v,SQ) if k<18 else None
+    B(-1,21,7,1,23,7,'gold_block'); b(0,22,7,'red_terracotta')
+    for sd in(-1,1): B(sd*2,22,7,sd*8,22,7,'lapis_block'); B(sd*2,21,7,sd*6,21,7,'oxidized_copper'); B(sd*2,20,7,sd*4,20,7,'red_terracotta')
+    for v in(-29,8): b(0,29,v,'gold_block'); b(0,30,v,'gold_block')
+    B(-3,3,2,3,9,2,'air')
+    for u in(-4,4): B(u,3,2,u,10,2,'gold_block')
+    B(-3,10,2,3,10,2,'gold_block'); B(-2,11,2,2,11,2,'lapis_block'); b(0,11,2,'gold_block')
+    # the shelves: books, and the ends of rolled papyrus
+    def shelf(ax): return lambda x,y,z: 'bookshelf' if r.rand()<.65 else 'stripped_birch_log[axis=%s]'%ax if r.rand()<.8 else 'birch_planks'
+    for sd in(-1,1):
+        B(sd*16,3,-26,sd*16,6,1,shelf('x')); B(sd*16,7,-26,sd*16,7,1,'dark_oak_planks')
+        B(sd*10,8,-26,sd*16,8,1,'spruce_planks'); B(sd*9,8,-26,sd*9,8,1,SQ)      # the gallery
+        B(sd*16,9,-26,sd*16,12,1,shelf('x'))
+        for v in range(-26,2): b(sd*15,13,v,slab('dark_oak')); b(sd*9,9,v,'spruce_fence')
+        for v in(-24,-19,-14,-9,-4,1):
+            B(sd*9,3,v,sd*9,3,v,'chiseled_sandstone'); B(sd*9,4,v,sd*9,16,v,'quartz_pillar[axis=y]'); B(sd*9,7,v,sd*9,8,v,'chiseled_quartz_block'); b(sd*9,16,v,'gold_block'); b(sd*9,5,v,'lapis_block')
+            for y in range(3,7): b(sd*16,y,v,'dark_oak_log')
+            for y in range(9,13): b(sd*16,y,v,'dark_oak_log')
+        for v in(-24,-19,-14,-9):
+            B(sd*12,3,v,sd*15,5,v,shelf('z')); B(sd*12,6,v,sd*15,6,v,slab('dark_oak')); B(sd*12,3,v,sd*12,5,v,'dark_oak_log')
+        for v in(-26,-21,-16,-11,-6,-1): b(sd*12,7,v,'lantern[hanging=true]'); b(sd*12,16,v,'lantern[hanging=true]')
+        for v in(-21,-11): b(sd*11,9,v,'lectern[facing=%s]'%('west' if sd>0 else 'east'))
+        B(sd*14,8,-5,sd*15,8,1,'air')                                       # the way up
+        for k in range(6):
+            for u in(14,15): b(sd*u,3+k,-k,stair('spruce','north')); B(sd*u,3,-k,sd*u,2+k,-k,'spruce_planks') if k else None
+        for v in range(-4,2): b(sd*13,9,v,'spruce_fence')
+    # reading tables down the nave
+    for sd in(-1,1):
+        for v0 in(-24,-6):
+            for v in range(v0,v0+4):
+                b(sd*5,3,v,slab('dark_oak','top'))
+                for q in(-1,1): b(sd*5+q,3,v,stair('spruce','west' if q<0 else 'east'))
+            b(sd*5,4,v0+1,'candle[candles=3,lit=true]'); b(sd*5,4,v0+3,'lantern')
+        b(sd*3,3,-1,'lectern[facing=south]')
+    # Eratosthenes measured the whole Earth from here
+    B(-1,3,-15,1,3,-13,'polished_blackstone'); B(0,4,-14,0,5,-14,'peruna:bronze_block')
+    s.ball(cx,G+9,cz-14,3.4,3.4,3.4,lambda x,y,z:'green_concrete' if math.sin(x*1.1+1)+math.sin(y*1.3)+math.sin(z*.9+x*.5)>.7 else 'light_blue_concrete')
+    for k in range(60): a=k*math.pi/30; b(math.cos(a)*4.6,9+math.sin(a)*4.6,-14,'peruna:bronze_block')
+    # --- the apse, with Serapis, the god the Ptolemies made from Osiris and Zeus
+    for y in range(3,17):
+        for u in range(-9,10):
+            for v in range(-36,-26):
+                d=math.hypot(u,v+27)
+                if d<=9 and (v<-27 or abs(u)<=7) and (v<-27 or y<15): b(u,y,v,wall() if d>8 and v<-27 else 'air')
+    for u in(-8,8): B(u,3,-27,u,15,-27,'gold_block')
+    B(-8,15,-27,8,15,-27,'gold_block')
+    s.cyl(cx,G+17,G+17,cz-27,9.4,lambda x,y,z:band(x,y,z) if z<cz-28 else s.get((x,y,z),SQ))
+    for y in range(18,25):
+        w=9.4*math.sqrt(max(0,1-((y-18)/7)**2))
+        for u in range(-10,11):
+            for v in range(-37,-28):
+                if math.hypot(u,v+27)<=w: s.keep(cx+u,G+y,cz+v,CU)
+    B(-3,3,-34,3,4,-30,SQ); B(-3,4,-30,3,4,-30,'lapis_block')
+    B(-3,5,-34,3,12,-34,'gold_block'); B(-2,13,-34,2,16,-34,'gold_block'); B(-2,5,-33,2,7,-32,SQ); B(-1,5,-31,1,7,-31,'blue_wool'); B(-1,8,-33,1,11,-33,'white_wool'); B(-1,8,-32,1,8,-32,'blue_wool'); B(1,9,-33,1,11,-33,'blue_wool')
+    for u in(-2,2): B(u,9,-33,u,11,-33,'white_wool' if u<0 else 'blue_wool'); b(u,8,-32,'white_terracotta'); b(u,8,-31,'white_terracotta')
+    B(-1,12,-33,1,14,-33,'white_terracotta'); B(-1,12,-32,1,12,-32,'brown_wool'); B(-1,15,-33,1,15,-33,'brown_wool'); b(-1,14,-33,'lapis_block'); b(1,14,-33,'lapis_block')
+    B(3,5,-32,3,14,-32,'gold_block'); b(0,16,-33,'gold_block')
+    for u in(-6,6): brazier(s,cx+u,G+3,cz-30)
+    # --- the court: covered walks either side of a pool
+    for sd in(-1,1):
+        B(sd*22,1,9,sd*22,11,25,wall); B(sd*22,8,9,sd*22,8,25,band); B(sd*19,1,8,sd*22,9,8,wall); B(sd*19,1,25,sd*22,9,25,wall)
+        for v in range(10,25):
+            for k in range(8): b(sd*(15+k),9+k//2,v,slab(CU,'bottom' if k%2==0 else 'top'))
+            b(sd*21,1,v,stair(SQ,'east' if sd>0 else 'west'))
+        B(sd*16,8,10,sd*16,8,24,SQ)
+        for v in(11,15,19,23): B(sd*16,1,v,sd*16,1,v,'chiseled_quartz_block'); B(sd*16,2,v,sd*16,6,v,'quartz_pillar[axis=y]'); b(sd*16,7,v,'chiseled_quartz_block'); b(sd*19,8,v,'lantern[hanging=true]'); b(sd*19,9,v,'dark_oak_log[axis=x]'); B(sd*20,9,v,sd*21,9,v,'dark_oak_log[axis=x]'); B(sd*17,9,v,sd*18,9,v,'dark_oak_log[axis=x]')
+        for v,h in((12,6),(22,7)): B(sd*9-1,0,v-1,sd*9+1,0,v+1,'grass_block'); palm(s,cx+sd*9,cz+v,h)
+    B(-4,0,12,4,0,22,'cut_sandstone'); B(-4,-1,12,4,-1,22,'prismarine'); B(-3,0,13,3,0,21,'water')
+    for u,v in((-2,14),(2,16),(-1,19),(3,20)): b(u,1,v,'lily_pad')
+    # --- the gate: two Egyptian towers with a Greek gable between them
+    for y in range(1,21):
+        o=20-y//7; st=band if y in(4,19) else wall
+        for sd in(-1,1): B(sd*5,y,25,sd*o,y,29-y//11,st)
+    for sd in(-1,1):
+        B(sd*4,21,24,sd*19,21,29,SQ); B(sd*4,22,24,sd*19,22,29,slab('smooth_sandstone'))
+        for u in(8,15):
+            B(sd*u,1,30,sd*u,26,30,'stripped_spruce_log'); B(sd*u+1,23,30,sd*u+3,25,30,'cyan_wool' if u==8 else 'white_wool'); B(sd*u+1,24,30,sd*u+3,24,30,'yellow_wool')
+        for u in(11,12): B(sd*u,8,29,sd*u,10,29,'lapis_block' if u==11 else 'red_terracotta'); B(sd*u,12,28,sd*u,15,28,'red_terracotta' if u==11 else 'gold_block')
+        B(sd*4,1,26,sd*4,11,29,'cut_sandstone')
+    B(-4,9,26,4,11,29,'cut_sandstone'); B(-4,10,30,4,10,30,'lapis_block'); B(-1,9,30,1,11,30,'gold_block'); b(0,10,30,'red_terracotta')
+    B(-5,12,25,5,12,30,SQ)
+    for k in range(5): B(-4+k,13+k//2,26,4-k,13+k//2,29,SQ); [b(sd*(5-k),13+k//2,v,slab(CU,'bottom' if k%2==0 else 'top')) for sd in(-1,1) for v in range(25,31)]
+    B(0,15,25,0,15,30,slab(CU))
+    for sd in(-1,1):                                                        # two obelisks of pink granite: "Cleopatra's needles" stood in this city
+        B(sd*8-1,1,33,sd*8+1,1,35,'cut_sandstone'); B(sd*8,2,34,sd*8,15,34,lambda x,y,z:'chiseled_red_sandstone' if y%4==1 else 'polished_granite'); b(sd*8,16,34,'gold_block'); b(sd*8,17,34,'end_rod[facing=up]')
+        brazier(s,cx+sd*4,G+1,cz+32,'chiseled_sandstone')
     return s
 
 # =====================================================================================================
@@ -508,6 +628,7 @@ def roads():
     road(s,54,0,102,0,r); road(s,-54,0,-121,0,r)
     ux,uz=-.7071,.7071; road(s,-37,37,-86,125-39,r)
     road(s,-86,86,-88,125,r); road(s,38,37,115,104,r)
+    for q in LIBRARY_ROADS: road(s,*q,r)
     return s
 def arrival():
     s=Site(); r=R(19); cx,cz=SITES['arrival']
@@ -526,4 +647,4 @@ def arrival():
         a=math.pi*(.0+k/6); x,z=round(cx+math.cos(a)*10),round(cz+math.sin(a)*10); s.box(x,G+1,z,x,G+3+k%2,z,'chiseled_stone_bricks' if k%2 else 'stone_bricks'); s.b(x,G+4+k%2,z,'lantern')
     road(s,0,194,0,121,r)
     return s
-ALL=dict(world_tree=world_tree,olympus=olympus,pyramid=pyramid,celtic=celtic,perun_forest=perun_forest,baba_yaga=baba_yaga,arrival=arrival,roads=roads)
+ALL=dict(world_tree=world_tree,olympus=olympus,pyramid=pyramid,celtic=celtic,library=library,perun_forest=perun_forest,baba_yaga=baba_yaga,arrival=arrival,roads=roads)

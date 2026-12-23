@@ -1,7 +1,7 @@
 """Draws the realm to cache/p_*.png without starting the game. Give names (olympus, hut_in, ...) to draw only those."""
 import sys,time,world,sites
 from terrain import SITES
-VIEW=dict(world_tree=((0,150,0),30,14,6.0),olympus=((0,150,-135),28,28,7.6),pyramid=((152,112,0),-55,26,9),celtic=((-150,106,-2),50,34,9.5),perun_forest=((-110,108,125),65,38,9),baba_yaga=((115,110,125),160,24,11),arrival=((0,107,203),20,28,18))
+VIEW=dict(world_tree=((0,150,0),30,14,6.0),olympus=((0,150,-135),28,28,7.6),pyramid=((152,112,0),-55,26,9),celtic=((-150,106,-2),50,34,9.5),perun_forest=((-110,108,125),65,38,9),baba_yaga=((115,110,125),160,24,11),arrival=((0,107,203),20,28,18),library=((98,108,-94),32,30,11))
 KEY=dict(world_tree='tree',perun_forest='perun',baba_yaga='yaga')
 t=time.time(); S={k:f() for k,f in sites.ALL.items()}
 for k,v in S.items():
@@ -30,6 +30,10 @@ cut('nav',lambda X,y,Z:(Z>-1)|((y>90)&(np.hypot(X,Z)<30)),(0,82,-8),0,28,20)
 cut('prav',lambda X,y,Z:(y>206)&(y<216)&(np.hypot(X,Z)<46)|((Z>2)&(y>199)),(0,206,-2),15,24,17)
 cut('temple_in',lambda X,y,Z:(y>157)&(np.hypot(X,Z+140)<34)|((X>1)&(y>150)&(np.hypot(X,Z+140)<34)),(-2,152,-146),70,30,20)
 cut('pyramid_in',lambda X,y,Z:(Z>1)&(X>95)&(y>100),(158,107,-4),10,16,18)
+cut('library_in',lambda X,y,Z:(X>100)&(X<130)&(y>101)&(Z<-60),(96,108,-108),62,24,15)
+cut('library_nave',lambda X,y,Z:((y>115)&(np.hypot(X-98,Z+98)<45))|((Z>-97)&(y>102)&(np.hypot(X-98,Z+98)<60)),(98,107,-112),12,38,17)
+cut('library_shelves',lambda X,y,Z:(X>90)&(X<130)&(y>101)&(Z<-60)&(Z>-136),(84,109,-108),78,14,24)
+cut('library_serapis',lambda X,y,Z:(np.hypot(X-98,Z+98)<48)&(y>101)&(Z>-125),(98,111,-128),0,3,34)
 cut('tomb_in',lambda X,y,Z:((X>-156)&(y>100)&(Z<-20))|(X>-110),(-160,104,-40),75,18,22)
 cut('hut_in',lambda X,y,Z:(np.hypot(X-115,Z-125)>18)|(y>117)|((Z<121)&(y>113)),(115,114,126),195,38,34)
 assert set(want)<=seen,('no such picture',set(want)-seen,'choose from',sorted(seen)); print(time.time()-t)

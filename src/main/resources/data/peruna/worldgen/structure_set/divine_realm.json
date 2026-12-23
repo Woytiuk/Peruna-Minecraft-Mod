@@ -17,6 +17,10 @@
       "weight": 1
     },
     {
+      "structure": "peruna:realm/library",
+      "weight": 1
+    },
+    {
       "structure": "peruna:realm/perun_forest",
       "weight": 1
     },

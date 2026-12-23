@@ -1,0 +1,29 @@
+{
+  "type": "peruna:fixed",
+  "biomes": "#peruna:is_divine_realm",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "centre": [
+    98,
+    100,
+    -98
+  ],
+  "parts": [
+    {
+      "template": "peruna:realm/library/0",
+      "pos": [
+        75,
+        100,
+        -134
+      ]
+    },
+    {
+      "template": "peruna:realm/library/1",
+      "pos": [
+        75,
+        99,
+        -86
+      ]
+    }
+  ]
+}

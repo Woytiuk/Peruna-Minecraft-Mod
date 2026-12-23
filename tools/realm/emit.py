@@ -3,7 +3,7 @@ import json,os,shutil,world,nbt,sites,terrain
 from terrain import SITES,ground,G
 M=world.RES+'data/peruna/'
 S={k:f() for k,f in sites.ALL.items()}
-CENTRE=dict(world_tree=(0,0),olympus=SITES['olympus'],pyramid=(150,0),celtic=(-150,0),perun_forest=SITES['perun'],baba_yaga=SITES['yaga'],arrival=SITES['arrival'],roads=(0,40))
+CENTRE=dict(world_tree=(0,0),olympus=SITES['olympus'],pyramid=(150,0),celtic=(-150,0),library=SITES['library'],perun_forest=SITES['perun'],baba_yaga=SITES['yaga'],arrival=SITES['arrival'],roads=(0,40))
 # one owner per block, so it never matters which place the game builds first
 own={}
 for k in [q for q in S if q!='roads']+['roads']:

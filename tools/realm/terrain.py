@@ -1,9 +1,10 @@
 """The Divine Realm's shape. One description, used both to write the game's JSON and to simulate it here."""
 import numpy as np, json
 G=100   # y of the grass on the flat parts
-SITES=dict(tree=(0,0),olympus=(0,-140),pyramid=(150,0),celtic=(-150,0),perun=(-110,125),yaga=(115,125),arrival=(0,205))
+SITES=dict(tree=(0,0),olympus=(0,-140),pyramid=(150,0),celtic=(-150,0),perun=(-110,125),yaga=(115,125),arrival=(0,205),library=(98,-98))
 MOUNT=[(0,46),(34,46),(80,0)]
 ROADS=[(-37,37,-88,125),(38,37,115,104),(0,50,0,200),(54,0,102,0),(-54,0,-121,0)]
+LIBRARY_ROADS=[(78,0,98,-62),(90,-64,4,-57)]
 def _seg(x,z,a,b,c,d):
     t=min(1,max(0,((x-a)*(c-a)+(z-b)*(d-b))/((c-a)**2+(d-b)**2))); return np.hypot(x-a-t*(c-a),z-b-t*(d-b))
 def _lumps():
@@ -21,7 +22,9 @@ def _lumps():
         if abs(z)<rad+5 and abs(x)<160: continue
         if any(_seg(x,z,*q)<rad+6 for q in ROADS): continue
         out.append((round(x),round(z),min(10,int(r.uniform(4,11)*rad/24)+2),int(rad)))
-    return out
+    # the library came later: it only takes hills away, so the others stay where they were
+    lx,lz=SITES['library']; clear=lambda x,z,rad: np.hypot(x-lx,z-lz)>40+rad*.8 and all(_seg(x,z,*q)>rad+5 for q in LIBRARY_ROADS)
+    return out[:15]+[h for h in out[15:] if clear(h[0],h[1],h[3])]
 HILLS=_lumps()
 RIM=[(round(236*np.cos(a)),round(236*np.sin(a)),h,w) for a,h,w in   # bays and headlands. Not the game's noise, which would change them with the seed
      ((.15,13,70),(.55,-9,48),(.95,11,60),(1.3,-6,40),(1.85,9,55),(2.3,-12,62),(2.75,8,45),(3.2,-9,58),(3.65,14,66),(4.1,-10,50),(4.55,7,60),(5.0,-12,64),(5.45,10,48),(5.9,-11,56))]
