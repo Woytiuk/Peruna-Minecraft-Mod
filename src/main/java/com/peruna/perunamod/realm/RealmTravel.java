@@ -74,11 +74,11 @@ final class RealmTravel {
     }
 
     /** The ground in front of an idol. Not the surface height, which would be on top of any branch overhead. */
-    private static BlockPos inFrontOf(ServerLevel level, BlockPos idol) {
+    static BlockPos inFrontOf(ServerLevel level, BlockPos idol) {
         BlockPos feet = idol.relative(level.getBlockState(idol).getValue(IdolBlock.FACING));
         if (!isOpen(level, feet)) return surface(level, feet); // built over
         for (int drop = 0; drop < 6 && level.isEmptyBlock(feet.below()); drop++) feet = feet.below();
-        return feet;
+        return level.isEmptyBlock(feet.below()) ? idol.above(2) : feet; // facing a long fall or the void: stand on top of the idol instead
     }
 
     /** Room to stand: air, or something like grass that a player walks through. */

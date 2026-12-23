@@ -51,8 +51,8 @@ def world_tree():
     stone=mix(r,('deepslate',5),('cobbled_deepslate',3),('tuff',2),('mossy_cobblestone',1))
     s.ball(0,82,0,25,11,25,stone); s.ball(0,82,0,23,9.6,23,'air')
     s.cyl(0,72,75,0,22,stone); s.disc(0,75,0,21.5,mix(r,('deepslate',4),('moss_block',3),('mud',2),('tuff',2)))
-    for (px,pz,glow) in((-13,6,'sea_lantern'),(12,8,'magma_block')):      # the living water and the dead water
-        s.disc(px,75,pz,4.6,'polished_blackstone' if glow=='magma_block' else 'prismarine'); s.disc(px,75,pz,3.4,'water'); s.disc(px,74,pz,4.6,glow if glow=='sea_lantern' else 'blackstone')
+    for px,pz,rim,bed in((-13,6,'prismarine','sea_lantern'),(12,8,'polished_blackstone','blackstone')):      # the living water and the dead water
+        s.disc(px,75,pz,4.6,rim); s.disc(px,75,pz,3.4,'water'); s.disc(px,74,pz,4.6,bed)
     for k in range(26):
         a=r.uniform(0,2*math.pi); d=r.uniform(8,20); y=82+int(9.6*math.sqrt(max(0,1-(d/23)**2))); n=r.randint(1,4)
         for q in range(n): s.b(math.cos(a)*d,y-q,math.sin(a)*d,'hanging_roots' if q==n-1 and n>1 else 'rooted_dirt')
@@ -110,7 +110,7 @@ def world_tree():
     for e in ends[::3]: s.b(e[0],e[1]-5,e[2],'shroomlight'); 
     # --- Prav: a deck in the crown with a golden altar ring, open to the sky
     s.disc(0,199,0,12,'peruna:sacred_oak_planks',3.7); s.disc(0,199,0,12.6,'peruna:bronze_block',11.4)
-    for y in range(200,207): s.disc(0,y,0,11.4,'air',0 if y<206 else 0)
+    for y in range(200,207): s.disc(0,y,0,11.4,'air',0)
     s.disc(0,199,0,3.7,lambda x,y,z:s.get((x,y,z),'air'))
     for y in range(200,203):
         for k in range(24):
@@ -180,7 +180,7 @@ def olympus():
         for z in range(zc-hl-1,zc+hl+2):
             for sd in(-1,1):
                 x=cx+sd*(hw+1-k); top='bottom' if k%2==0 else 'top'
-                s.b(x,y,z,slab('waxed_cut_copper' if False else 'cut_copper',top) if False else ('bricks' if False else slab('smooth_red_sandstone',top)))
+                s.b(x,y,z,slab('smooth_red_sandstone',top))
         for z in(zc-hl,zc+hl):                                             # gable walls
             for x in range(cx-hw-1+k+1,cx+hw+1-k): s.b(x,y,z,'smooth_quartz' if (abs(x-cx)+k)%7 else 'gold_block')
     for z in range(zc-hl-1,zc+hl+2): s.b(cx,ct+10,z,slab('smooth_red_sandstone')); 
@@ -252,7 +252,7 @@ def pyramid():
     s.box(cx-15,G+13,cz-11,cx+15,G+13,cz+11,skin); s.box(cx-14,G+1,cz-10,cx+14,G+12,cz+10,'air')
     for x in range(cx-14,cx+15,4):
         for z in(cz-6,cz+6): s.box(x,G+1,z,x,G+1,z,'chiseled_sandstone'); s.box(x,G+2,z,x,G+10,z,lambda a,y,c:'lapis_block' if y in(G+3,G+9) else 'gold_block' if y==G+10 else 'cut_sandstone'); s.box(x-1,G+11,z-1,x+1,G+11,z+1,'chiseled_sandstone'); s.b(x,G+12,z,'cut_sandstone')
-        for z in(cz-10,cz+10): s.b(x+2,G+5,z,'chiseled_sandstone'); s.b(x+2,G+7,z,'lapis_block'); s.b(x+2,G+6,z,'soul_lantern' if False else 'shroomlight')
+        for z in(cz-10,cz+10): s.b(x+2,G+5,z,'chiseled_sandstone'); s.b(x+2,G+7,z,'lapis_block'); s.b(x+2,G+6,z,'shroomlight')
     s.box(cx-32,G+1,cz-1,cx-15,G+4,cz+1,'air'); s.box(cx-32,G,cz-2,cx-15,G,cz+2,'cut_sandstone')
     for x in range(cx-28,cx-15):
         s.box(x,G+1,cz-2,x,G+5,cz-2,'cut_sandstone'); s.box(x,G+1,cz+2,x,G+5,cz+2,'cut_sandstone'); s.box(x,G+5,cz-1,x,G+5,cz+1,'cut_sandstone')
@@ -262,7 +262,7 @@ def pyramid():
     s.box(cx-32,G+6,cz-4,cx-29,G+8,cz+4,'cut_sandstone'); s.box(cx-33,G+9,cz-5,cx-29,G+9,cz+5,'smooth_sandstone'); s.box(cx-33,G+7,cz-2,cx-33,G+7,cz+2,'lapis_block'); s.b(cx-33,G+7,cz,'gold_block'); s.box(cx-32,G+1,cz-2,cx-29,G+5,cz+2,'air')
     # the scales: a heart against a feather
     x0=cx+2; s.box(x0-1,G+1,cz-3,x0+1,G+1,cz+3,'smooth_sandstone'); s.box(x0,G+2,cz,x0,G+6,cz,'gold_block'); s.box(x0,G+7,cz-3,x0,G+7,cz+3,'gold_block')
-    for z,p,y in((-3,'redstone_block',4),(3,'white_wool',4)): s.box(x0,G+5,cz+z,x0,G+6,cz+z,'iron_chain[axis=y]' if False else 'chain[axis=y]'); s.b(x0,G+y,cz+z,slab('smooth_sandstone','top')); s.b(x0,G+y+1,cz+z,p); 
+    for z,p,y in((-3,'redstone_block',4),(3,'white_wool',4)): s.box(x0,G+5,cz+z,x0,G+6,cz+z,'chain[axis=y]'); s.b(x0,G+y,cz+z,slab('smooth_sandstone','top')); s.b(x0,G+y+1,cz+z,p); 
     # Anubis at the far end, black and gold
     a=cx+11
     s.box(a-1,G+1,cz-3,a+2,G+2,cz+3,'cut_sandstone'); bl='polished_blackstone'
@@ -515,7 +515,6 @@ def arrival():
     for x,z in((0,1),(0,-1),(1,0),(-1,0)):
         for q in range(5,11): s.b(cx+x*q,G,cz+z*q,'peruna:sacred_oak_planks')
     # the idol you arrive at stands on the far side, looking at the World Tree
-    s.box(cx-1,G+1,cz+4,cx+1,G+1,cz+6,'polished_andesite') if False else None
     s.b(cx,G+1,cz+4,'peruna:sacred_oak_idol[facing=north,half=lower]'); s.b(cx,G+2,cz+4,'peruna:sacred_oak_idol[facing=north,half=upper]')
     # a gate of two living oaks bent together over the road north
     for sd in(-1,1):

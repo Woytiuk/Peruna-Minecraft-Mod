@@ -32,8 +32,8 @@ for v in S.values():
                 m=name(at((x+a,y,z+b))); c[d]=(m.endswith('_fence') and n.endswith('_fence')) or (m.endswith('_wall') and n.endswith('_wall')) or solid((x+a,y,z+b))
             v[p]=n+'['+','.join(f'{d}={("true" if t else "false") if n.endswith("_fence") else ("low" if t else "none")}' for d,t in c.items())+']'
         drop=(n in('lantern','soul_lantern') and (above=='air' if 'hanging=true' in q else below=='air')) or (n in('campfire','soul_campfire','candle','lily_pad') and below=='air') or (n=='hanging_roots' and above=='air')
-        if drop: bad.append((p,q,below,above)); del v[p]
-print('unsupported, removed:',len(bad),bad[:6])
+        if drop: bad.append((p,q,below,above))
+assert not bad,('nothing holds these up',bad)
 for d in('structure/realm','worldgen/structure/realm'): shutil.rmtree(M+d,ignore_errors=True); os.makedirs(M+d)
 def w(f,d): os.makedirs(os.path.dirname(M+f),exist_ok=True); open(M+f,'w').write(json.dumps(d,indent=2)+'\n')
 size=0; count=0

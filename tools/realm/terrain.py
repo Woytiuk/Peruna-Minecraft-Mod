@@ -11,7 +11,7 @@ def _lumps():
     r=np.random.RandomState(12); out=[]
     ox,oz=SITES['olympus']
     for k in range(15):                       # crags round the mountain, tallest behind the temple, none on the stairs
-        a=np.pi*(-0.36+1.72*k/14)-np.pi*.0; dx,dz=np.cos(a+np.pi*.5-np.pi*.5),-np.sin(a); back=max(0,-dz)
+        a=np.pi*(-0.36+1.72*k/14); dx,dz=np.cos(a),-np.sin(a); back=max(0,-dz)
         d=r.uniform(44,58); out.append((round(ox+dx*d),round(oz+dz*d),int(r.uniform(9,16)+30*back**2),int(r.uniform(15,20))))
     keep=[(*SITES['tree'],58),(*SITES['pyramid'],66),(*SITES['celtic'],50),(*SITES['perun'],62),(*SITES['yaga'],50),(*SITES['arrival'],26),(ox,oz,84)]
     while len(out)<15+22:

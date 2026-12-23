@@ -32,9 +32,10 @@ public final class Realm {
     static final DeferredHolder<StructurePieceType, StructurePieceType.StructureTemplateType> FIXED_PIECE =
             PIECES.register("fixed", () -> FixedStructure.Piece::new);
 
-    /** Where a player was when they entered the realm, so going home takes them back there. */
+    /** Where a player was when they entered the realm, so going home takes them back there. Kept on death, because a bed in the realm can bring them back to it. */
     static final DeferredHolder<AttachmentType<?>, AttachmentType<GlobalPos>> CAME_FROM = ATTACHMENTS.register("came_from",
-            () -> AttachmentType.builder(() -> GlobalPos.of(Level.OVERWORLD, BlockPos.ZERO)).serialize(GlobalPos.MAP_CODEC).build());
+            () -> AttachmentType.builder(() -> GlobalPos.of(Level.OVERWORLD, BlockPos.ZERO)).serialize(GlobalPos.MAP_CODEC)
+                    .copyOnDeath().build());
 
     public static void register(IEventBus modEventBus) {
         DENSITY_FUNCTIONS.register("distance", () -> Distance.CODEC);

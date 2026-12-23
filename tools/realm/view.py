@@ -12,7 +12,7 @@ P=world.H+'p_'; t=time.time(); want=sys.argv[1:]
 V=world.Volume(-262,20,-262,262,250,262); V.terrain(); V.put(S['roads'])
 for k,v in S.items():
     if k!='roads': V.put(v)
-print('built',time.time()-t); full=V.v.copy(); go=lambda n:not want or n in want
+print('built',time.time()-t); full=V.v.copy(); seen=set(); go=lambda n:seen.add(n) or not want or n in want
 def cut(n,f,tg,y,p,sc):
     """a picture with the blocks where f(x,y,z) is true taken away"""
     if not go(n): return
@@ -32,4 +32,4 @@ cut('temple_in',lambda X,y,Z:(y>157)&(np.hypot(X,Z+140)<34)|((X>1)&(y>150)&(np.h
 cut('pyramid_in',lambda X,y,Z:(Z>1)&(X>95)&(y>100),(158,107,-4),10,16,18)
 cut('tomb_in',lambda X,y,Z:((X>-156)&(y>100)&(Z<-20))|(X>-110),(-160,104,-40),75,18,22)
 cut('hut_in',lambda X,y,Z:(np.hypot(X-115,Z-125)>18)|(y>117)|((Z<121)&(y>113)),(115,114,126),195,38,34)
-print(time.time()-t)
+assert set(want)<=seen,('no such picture',set(want)-seen,'choose from',sorted(seen)); print(time.time()-t)

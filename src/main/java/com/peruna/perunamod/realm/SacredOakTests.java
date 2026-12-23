@@ -43,6 +43,9 @@ final class SacredOakTests {
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> REALM_IS_COMPLETE =
             FUNCTIONS.register("realm_is_complete", () -> SacredOakTests::realmIsComplete);
 
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> NOBODY_ARRIVES_IN_MID_AIR =
+            FUNCTIONS.register("nobody_arrives_in_mid_air", () -> SacredOakTests::nobodyArrivesInMidAir);
+
     static void register(IEventBus modEventBus) {
         FUNCTIONS.register(modEventBus);
         modEventBus.addListener(SacredOakTests::registerTests);
@@ -50,7 +53,7 @@ final class SacredOakTests {
 
     private static void registerTests(RegisterGameTestsEvent event) {
         // one environment each, so they run one after the other: an idol from one would be found by the other
-        for (var test : List.of(IDOL_DROPS_ONE_LOGOS, SILK_TOUCH_MOVES_IDOL, ARRIVALS_SHARE_ONE_IDOL, REALM_IS_COMPLETE)) {
+        for (var test : List.of(IDOL_DROPS_ONE_LOGOS, SILK_TOUCH_MOVES_IDOL, ARRIVALS_SHARE_ONE_IDOL, REALM_IS_COMPLETE, NOBODY_ARRIVES_IN_MID_AIR)) {
             var environment = event.registerEnvironment(test.getId());
             event.registerTest(test.getId(), new FunctionGameTestInstance(test.getKey(),
                     new TestData<>(environment, ResourceLocation.withDefaultNamespace("empty"), 100, 0, true)));
@@ -121,6 +124,18 @@ final class SacredOakTests {
             }
         }
         helper.assertTrue(idol, Component.literal("an idol at the arrival point"));
+        helper.succeed();
+    }
+
+    // An idol moved to the edge of the island may face the void.
+    private static void nobodyArrivesInMidAir(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var idol = helper.absolutePos(BlockPos.ZERO).above(20);
+        level.setBlockAndUpdate(idol.below(), Blocks.STONE.defaultBlockState());
+        DoublePlantBlock.placeAt(level, SacredOak.IDOL.get().defaultBlockState(), idol, Block.UPDATE_ALL);
+        helper.assertTrue(RealmTravel.inFrontOf(level, idol).equals(idol.above(2)), Component.literal("on top of the idol, not over the drop"));
+        level.setBlockAndUpdate(idol.north().below(), Blocks.STONE.defaultBlockState());
+        helper.assertTrue(RealmTravel.inFrontOf(level, idol).equals(idol.north()), Component.literal("in front of it when there is a floor"));
         helper.succeed();
     }
 
