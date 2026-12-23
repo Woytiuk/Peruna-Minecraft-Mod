@@ -10,8 +10,11 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestData;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
@@ -43,7 +46,7 @@ final class AltarTests {
                 new TestData<>(environment, ResourceLocation.withDefaultNamespace("empty"), 100, 0, true)));
     }
 
-    // Each god takes one sacrifice and gives their blessing. Ceres takes nothing when no crop can grow.
+    // The menu dedicates the altar once. Then it takes the right amount of meat, and none when there is nothing to give.
     private static void sacrifices(GameTestHelper helper) {
         var level = helper.getLevel();
         var altar = helper.absolutePos(BlockPos.ZERO).above();
@@ -52,19 +55,41 @@ final class AltarTests {
         level.setBlockAndUpdate(wheat.below(), Blocks.FARMLAND.defaultBlockState());
         level.setBlockAndUpdate(wheat, Blocks.WHEAT.defaultBlockState());
         var player = helper.makeMockPlayer(GameType.SURVIVAL);
-        var hit = new BlockHitResult(Vec3.atCenterOf(altar), Direction.UP, altar, false);
+        player.setPos(Vec3.atBottomCenterOf(altar.above()));
 
-        var carrots = new ItemStack(Items.GOLDEN_CARROT, 3);
-        level.getBlockState(altar).useItemOn(carrots, level, player, InteractionHand.MAIN_HAND, hit);
-        helper.assertTrue(((CropBlock) Blocks.WHEAT).isMaxAge(level.getBlockState(wheat)), Component.literal("wheat is fully grown"));
-        helper.assertTrue(carrots.getCount() == 2, Component.literal("one carrot taken"));
-        level.getBlockState(altar).useItemOn(carrots, level, player, InteractionHand.MAIN_HAND, hit);
-        helper.assertTrue(carrots.getCount() == 2, Component.literal("nothing to grow, nothing taken"));
+        var menu = new AltarMenu(0, player.getInventory(), level, altar);
+        helper.assertTrue(menu.stillValid(player), Component.literal("a new altar asks for a god"));
+        menu.clicked(0, 0, ClickType.PICKUP, player);
+        helper.assertTrue(level.getBlockState(altar).getValue(AltarBlock.GOD) == God.CERES, Component.literal("dedicated to Ceres"));
+        helper.assertTrue(!menu.stillValid(player), Component.literal("and the menu closes"));
+        helper.assertTrue(player.getInventory().isEmpty() && menu.getCarried().isEmpty(), Component.literal("the button stays in the menu"));
 
-        var fish = new ItemStack(Items.PUFFERFISH);
-        level.getBlockState(altar).useItemOn(fish, level, player, InteractionHand.MAIN_HAND, hit);
-        helper.assertTrue(player.hasEffect(MobEffects.LUCK) && fish.isEmpty(), Component.literal("luck for a pufferfish"));
+        var beef = new ItemStack(Items.BEEF, 2);
+        offer(level, altar, player, beef);
+        helper.assertTrue(beef.getCount() == 2 && !isGrown(level, wheat), Component.literal("two beef are not enough"));
+        beef.setCount(7);
+        offer(level, altar, player, beef);
+        helper.assertTrue(beef.getCount() == 4 && isGrown(level, wheat), Component.literal("three beef grow the wheat"));
+        offer(level, altar, player, beef);
+        helper.assertTrue(beef.getCount() == 4, Component.literal("nothing to grow, nothing taken"));
+
+        var helmet = new ItemStack(Items.IRON_HELMET);
+        helmet.setDamageValue(10);
+        player.setItemSlot(EquipmentSlot.HEAD, helmet);
+        level.setBlockAndUpdate(altar, Altar.ALTAR.get().defaultBlockState().setValue(AltarBlock.GOD, God.SVAROG));
+        var chicken = new ItemStack(Items.CHICKEN, 6);
+        offer(level, altar, player, chicken);
+        helper.assertTrue(chicken.isEmpty() && !player.getItemBySlot(EquipmentSlot.HEAD).isDamaged(), Component.literal("six chicken repair the helmet"));
         helper.succeed();
+    }
+
+    private static void offer(ServerLevel level, BlockPos altar, Player player, ItemStack meat) {
+        level.getBlockState(altar).useItemOn(meat, level, player, InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(altar), Direction.UP, altar, false));
+    }
+
+    private static boolean isGrown(ServerLevel level, BlockPos wheat) {
+        return ((CropBlock) Blocks.WHEAT).isMaxAge(level.getBlockState(wheat));
     }
 
     private AltarTests() {}

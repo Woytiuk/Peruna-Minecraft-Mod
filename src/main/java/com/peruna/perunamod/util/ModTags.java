@@ -27,9 +27,6 @@ public class ModTags {
         public static final TagKey<Item> POSEIDON_ARMOUR = modTag("god_armour/poseidon");
         public static final TagKey<Item> SVAROG_ARMOUR = modTag("god_armour/svarog");
         public static final TagKey<Item> PERUN_ARMOUR = modTag("god_armour/perun");
-        // what each god accepts on the altar
-        public static final TagKey<Item> SACRIFICE_CERES = modTag("sacrifice/ceres");
-        public static final TagKey<Item> SACRIFICE_POSEIDON = modTag("sacrifice/poseidon");
 
         // "c" is the shared namespace other mods use for common tags
         private static TagKey<Item> commonTag(String name){

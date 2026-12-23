@@ -1,0 +1,6 @@
+{
+  "parent": "peruna:block/altar",
+  "textures": {
+    "bowl": "minecraft:block/prismarine_bricks"
+  }
+}

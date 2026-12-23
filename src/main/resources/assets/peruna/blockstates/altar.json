@@ -1,7 +1,22 @@
 {
   "variants": {
-    "": {
+    "god=none": {
       "model": "peruna:block/altar"
+    },
+    "god=ceres": {
+      "model": "peruna:block/altar_ceres"
+    },
+    "god=poseidon": {
+      "model": "peruna:block/altar_poseidon"
+    },
+    "god=perun": {
+      "model": "peruna:block/altar_perun"
+    },
+    "god=svarog": {
+      "model": "peruna:block/altar_svarog"
+    },
+    "god=mars": {
+      "model": "peruna:block/altar_mars"
     }
   }
 }

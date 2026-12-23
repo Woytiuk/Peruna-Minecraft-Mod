@@ -3,7 +3,8 @@
   "textures": {
     "stone": "minecraft:block/polished_diorite",
     "bronze": "peruna:block/bronze_block",
-    "particle": "minecraft:block/polished_diorite"
+    "particle": "minecraft:block/polished_diorite",
+    "bowl": "minecraft:block/polished_diorite"
   },
   "elements": [
     {
@@ -819,6 +820,29 @@
             14
           ],
           "texture": "#bronze"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        14,
+        2
+      ],
+      "to": [
+        14,
+        14.5,
+        14
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#bowl"
         }
       }
     }
