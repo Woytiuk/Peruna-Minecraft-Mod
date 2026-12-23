@@ -241,7 +241,7 @@ def olympus():
     s.box(cx-6,ct+2,c+1,cx+6,ct+2,zc-12,'air')
     s.box(cx-4,f+1,c+1,cx+4,f+4,c+3,'polished_blackstone_bricks'); s.box(cx-4,f+5,c+1,cx+4,f+13,c+1,'polished_blackstone_bricks'); s.box(cx-3,f+6,c+1,cx+3,f+12,c+1,'dark_oak_planks')
     for x in(-4,4): s.box(cx+x,f+5,c+2,cx+x,f+6,c+4,'polished_blackstone_bricks'); s.b(cx+x,f+14,c+1,'gold_block'); s.b(cx+x,f+7,c+4,'gold_block')
-    carve(s,statues.zeus(),15,(cx,f+1,c+4))
+    carve(s,statues.zeus(),15,(cx,f+1,c+4),neck=.675,head=1.45)
     for z in range(zc-10,zc+13,5):
         for x in(cx-7,cx+7): s.b(x,f+6,z,'lantern[hanging=true]'); s.b(x,f+7,z,'gold_block')
     s.disc(cx,f-1,zc+2,2.6,'gold_block'); s.b(cx,f-1,zc+2,'chiseled_quartz_block'); s.b(cx,f,zc+2,'campfire[lit=true]')
@@ -304,7 +304,7 @@ def pyramid():
     x0=cx-5; s.box(x0-1,G+1,cz-3,x0+1,G+1,cz+3,'smooth_sandstone'); s.box(x0,G+2,cz,x0,G+6,cz,'gold_block'); s.box(x0,G+7,cz-3,x0,G+7,cz+3,'gold_block')
     for z,p,y in((-3,'redstone_block',4),(3,'white_wool',4)): s.box(x0,G+5,cz+z,x0,G+6,cz+z,'chain[axis=y]'); s.b(x0,G+y,cz+z,slab('smooth_sandstone','top')); s.b(x0,G+y+1,cz+z,p); 
     # Anubis stands over it
-    s.box(cx+1,G+1,cz-3,cx+7,G+1,cz+3,'cut_sandstone'); s.box(cx+1,G+1,cz-3,cx+1,G+1,cz+3,'lapis_block'); carve(s,statues.anubis(),15,(cx+4,G+2,cz),-90)
+    s.box(cx+1,G+1,cz-3,cx+7,G+1,cz+3,'cut_sandstone'); s.box(cx+1,G+1,cz-3,cx+1,G+1,cz+3,'lapis_block'); carve(s,statues.anubis(),15,(cx+4,G+2,cz),-90,head=1.25)
     for z in(-8,8):                                                        # sarcophagi
         s.box(cx-6,G+1,cz+z-1,cx-2,G+1,cz+z+1,'gold_block'); s.box(cx-6,G+2,cz+z,cx-2,G+2,cz+z,'lapis_block'); s.b(cx-6,G+2,cz+z,'gold_block')
     # --- the avenue: obelisks and sphinxes
@@ -403,7 +403,7 @@ def library():
                 d=math.hypot(u,v+27)
                 if d<=9 and (v<-27 or abs(u)<=7) and (v<-27 or y<15): b(u,y,v,wall() if d>8 and v<-27 else 'air')
     for u in(-8,8): B(u,3,-27,u,15,-27,'gold_block')
-    B(-8,15,-27,8,15,-27,'gold_block')
+    B(-7,15,-27,7,15,-27,'air'); B(-8,16,-27,8,16,-27,'gold_block')
     s.cyl(cx,G+17,G+17,cz-27,9.4,lambda x,y,z:band(x,y,z) if z<cz-28 else s.get((x,y,z),SQ))
     for y in range(18,25):
         w=9.4*math.sqrt(max(0,1-((y-18)/7)**2))
@@ -411,7 +411,7 @@ def library():
             for v in range(-37,-28):
                 if math.hypot(u,v+27)<=w: s.keep(cx+u,G+y,cz+v,CU)
     B(-3,3,-34,3,4,-30,SQ); B(-3,4,-30,3,4,-30,'lapis_block')
-    B(-4,3,-34,4,8,-34,'gold_block'); B(-4,9,-34,4,9,-34,slab('polished_blackstone')); carve(s,statues.serapis(),12,(cx,G+4,cz-32))
+    B(-4,3,-34,4,8,-34,'gold_block'); B(-4,9,-34,4,9,-34,slab('polished_blackstone')); carve(s,statues.serapis(),12,(cx,G+4,cz-32),neck=.675,head=1.4)
     for u in(-6,6): brazier(s,cx+u,G+3,cz-30)
     # --- the court: covered walks either side of a pool
     for sd in(-1,1):
@@ -678,7 +678,7 @@ def palace():
         x,z=cx+sd*14,cz+38; y=max(ground(x+a,z+c) for a in(-3,3) for c in(-2,2))+2
         for a in range(-3,4):
             for c in range(-2,3): s.box(x+a,ground(x+a,z+c)+1,z+c,x+a,y,z+c,'chiseled_stone_bricks' if max(abs(a)-1,abs(c))==2 else 'stone_bricks')
-        carve(s,statues.legionary(),17,(x,y+1,z))
+        carve(s,statues.legionary(),17,(x,y+1,z),head=1.3)
     # --- side wings, two storeys, round a garden court
     for sd in(-1,1):
         a,c=(19,30) if sd>0 else (-30,-19)
@@ -867,7 +867,7 @@ def zen():
     top=max(y for (x,y,z) in s if x==cx+8 and z==cz-2); s.box(cx+8,top,cz-7,cx+8,top+1,cz+3,TL+'s'); s.b(cx+8,top+2,cz-7,'gold_block'); s.b(cx+8,top+2,cz+3,'gold_block')
     # the Buddha, seated on a lotus, with mats before him
     B(5,f+1,-8,16,f+1,4,'polished_blackstone'); B(5,f+1,-8,5,f+1,4,stair('polished_blackstone','east')); s.disc(cx+11,G+f+2,cz-2,6.2,lambda x,y,z:'cherry_planks' if int(math.atan2(z-cz+2,x-cx-11)*5+20)%2 else 'stripped_cherry_log'); s.disc(cx+11,G+f+3,cz-2,5.2,'cherry_planks')
-    carve(s,statues.buddha(),17,(cx+11,G+f+4,cz-2),-90)
+    carve(s,statues.buddha(),17,(cx+11,G+f+4,cz-2),-90,neck=.455,head=1.2)
     for z in(-7,3): b(6,f+2,z,'candle[candles=3,lit=true]'); b(15,f+2,z,'lantern')
     for x in(1,3):
         for z in(-10,-7,3,6): b(x,f+1,z,'red_carpet')

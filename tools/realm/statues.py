@@ -51,12 +51,15 @@ def over(parts,by,where):
     g=both(*[p for _,p in parts if not isinstance(p,list)]); return lambda P:np.where(where(P[...,0],P[...,1],P[...,2]),g(P)+by,-1)
 def rod(m,*pts): return (m,[V(*p) for p in pts])                          # one block thick whatever the size: staffs, antlers, lightning
 def ring_(m,c,R,flat=False,a0=0,a1=360): return rod(m,*[(c[0]+R*math.cos(math.radians(a)),c[1]+(0 if flat else R*math.sin(math.radians(a))),c[2]+(R*math.sin(math.radians(a)) if flat else 0)) for a in np.linspace(a0,a1,25)])
-def carve(s,parts,H,at,yaw=0):
-    """write a figure H blocks tall with its feet at `at`, turned yaw degrees (0 looks south, 90 east)"""
+def carve(s,parts,H,at,yaw=0,neck=.86,head=1):
+    """write a figure H blocks tall with its feet at `at`, turned yaw degrees (0 looks south, 90 east).
+    Small figures need a head bigger than life, or it is one block wide: everything above `neck` grows by `head`"""
+    up=lambda P:np.where(((P[...,1]>neck)&(np.abs(P[...,0])<.16))[...,None],(P-[0,neck,0])/head+[0,neck,0],P)
     rods=[p for p in parts if isinstance(p[1],list)]; parts=[p for p in parts if not isinstance(p[1],list)]
     a=math.radians(yaw); R=int(H*.62)+2; top=int(H*1.35)+2; g=lambda n0,n1:np.arange(n0*2,n1*2)/2+.25
     X,Y,Z=np.meshgrid(g(-R,R+1)-.5,g(0,top),g(-R,R+1)-.5,indexing='ij'); P=np.stack([(X*math.cos(a)-Z*math.sin(a)),Y,(X*math.sin(a)+Z*math.cos(a))],-1)/H
     mats=[m for m,_ in parts]; who=np.full(X.shape,-1)
+    P=up(P)
     for i,(m,f) in enumerate(parts): who[f(P)>0]=i
     n=[k//2 for k in who.shape]; W=who.reshape(n[0],2,n[1],2,n[2],2).transpose(0,2,4,1,3,5).reshape(*n,8)
     for i,j,k in np.argwhere((W>=0).any(-1)):
@@ -64,6 +67,7 @@ def carve(s,parts,H,at,yaw=0):
         st=block(m,mask)
         if st: s[(at[0]+int(i)-R,at[1]+int(j),at[2]+int(k)-R)]=st
     for m,pts in rods:
+        if head!=1 and all(p[1]>neck and abs(p[0])<.11 for p in pts): pts=[(p-[0,neck,0])*head+[0,neck,0] for p in pts]
         full=STONE[m][0] if m in STONE else m; q=[np.array([p[0]*math.cos(a)+p[2]*math.sin(a),p[1],-p[0]*math.sin(a)+p[2]*math.cos(a)])*H for p in pts]
         for u,v in zip(q,q[1:]):
             n=max(1,int(np.abs(v-u).max()*3))
@@ -138,10 +142,10 @@ def legionary():
     q+=[('andesite',f) for _,f in hair(T,'')]+[rod('red_wool',T(0,1.06,.05),T(0,1.09,0),T(0,1.06,-.08),T(0,.98,-.11))]
     return q+[rod('darkoak',(-.23,0,.12),(-.23,1.18,.12)),rod('iron_block',(-.23,1.18,.12),(-.23,1.27,.12)),('red_concrete',slab_((.21,.38,.18),(.1,.2,.022))),('gold_block',slab_((.21,.38,.2),(.03,.035,.03)))]
 def anubis():
-    p,T=body('black',((-.2,.6,.14),(.17,.44,.07)),feet=((-.065,0,-.05),(.065,0,.09)),head=False,big=.98)
-    q=p+[('sand',only(skirt(.33,.56,.13,.095,9,.1),lambda x,y,z:y<.56)),('gold_block',slab_((0,.45,.1),(.03,.1,.02))),('gold_block',over(p,.016,lambda x,y,z:(y>.785)&(y<.845)&(np.abs(x)<.13)))]
+    p,T=body('black',((-.2,.6,.14),(.17,.44,.07)),feet=((-.065,0,-.05),(.065,0,.09)),head=False,big=1.2)
+    q=p+[('sand',only(skirt(.33,.56,.13,.095,9,.1),lambda x,y,z:y<.56)),rod('gold_block',(0,.53,.12),(0,.38,.12)),('gold_block',over(p,.016,lambda x,y,z:(y>.76)&(y<.845)&(np.abs(x)<.13)))]
     q+=[('black',blob(T(0,.93,-.005),(.05,.06,.062))),('black',limb(T(0,.925,.03),T(0,.905,.15),.036,.022)),('sea',only(limb(T(0,.96,-.03),T(0,.78,-.045),.066,.075),lambda x,y,z:z<-.005)),('sea',limb(T(-.062,.92,.0),T(-.07,.77,.04),.024)),('sea',limb(T(.062,.92,.0),T(.07,.77,.04),.024))]
-    q+=[('black',limb(T(sd*.036,.97,-.01),T(sd*.045,1.1,-.02),.024,.012)) for sd in(-1,1)]
+    q+=[rod('black',T(sd*.05,.98,-.01),T(sd*.05,1.1,-.01)) for sd in(-1,1)]
     return q+[rod('gold_block',(-.2,0,.14),(-.2,.92,.14),(-.12,.96,.14))]
 def sphinx():
     """lying with its paws out; 1 is its length"""
