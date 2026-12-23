@@ -32,11 +32,11 @@ public class Peruna {
         ModTools.ITEMS.register(modEventBus);
         ModArmour.ITEMS.register(modEventBus);
         CastingPot.register(modEventBus);
+        Realm.register(modEventBus);
         SacredSite.register(modEventBus);
         MythicForge.register(modEventBus);
         GodArmour.register(modEventBus);
         SacredOak.register(modEventBus);
-        Realm.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
     }
