@@ -1,0 +1,133 @@
+{
+  "type": "peruna:fixed",
+  "biomes": "#peruna:is_divine_realm",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "centre": [
+    0,
+    100,
+    0
+  ],
+  "parts": [
+    {
+      "template": "peruna:realm/world_tree/0",
+      "pos": [
+        -40,
+        71,
+        -40
+      ]
+    },
+    {
+      "template": "peruna:realm/world_tree/1",
+      "pos": [
+        -40,
+        72,
+        8
+      ]
+    },
+    {
+      "template": "peruna:realm/world_tree/2",
+      "pos": [
+        8,
+        72,
+        -40
+      ]
+    },
+    {
+      "template": "peruna:realm/world_tree/3",
+      "pos": [
+        8,
+        72,
+        8
+      ]
+    },
+    {
+      "template": "peruna:realm/world_tree/4",
+      "pos": [
+        -37,
+        119,
+        -30
+      ]
+    },
+    {
+      "template": "peruna:realm/world_tree/5",
+      "pos": [
+        -38,
+        153,
+        8
+      ]
+    },
+    {
+      "template": "peruna:realm/world_tree/6",
+      "pos": [
+        8,
+        148,
+        -30
+      ]
+    },
+    {
+      "template": "peruna:realm/world_tree/7",
+      "pos": [
+        8,
+        154,
+        8
+      ]
+    },
+    {
+      "template": "peruna:realm/world_tree/8",
+      "pos": [
+        -37,
+        167,
+        -37
+      ]
+    },
+    {
+      "template": "peruna:realm/world_tree/9",
+      "pos": [
+        -33,
+        167,
+        8
+      ]
+    },
+    {
+      "template": "peruna:realm/world_tree/10",
+      "pos": [
+        8,
+        167,
+        -40
+      ]
+    },
+    {
+      "template": "peruna:realm/world_tree/11",
+      "pos": [
+        8,
+        167,
+        8
+      ]
+    },
+    {
+      "template": "peruna:realm/world_tree/12",
+      "pos": [
+        -16,
+        215,
+        -13
+      ]
+    },
+    {
+      "template": "peruna:realm/world_tree/13",
+      "pos": [
+        -11,
+        215,
+        8
+      ]
+    },
+    {
+      "template": "peruna:realm/world_tree/14",
+      "pos": [
+        8,
+        215,
+        -3
+      ]
+    }
+  ]
+}

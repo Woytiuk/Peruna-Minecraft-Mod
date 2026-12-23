@@ -1,0 +1,35 @@
+"""Draws the realm to cache/p_*.png without starting the game. Give names (olympus, hut_in, ...) to draw only those."""
+import sys,time,world,sites
+from terrain import SITES
+VIEW=dict(world_tree=((0,150,0),30,14,6.0),olympus=((0,150,-135),28,28,7.6),pyramid=((152,112,0),-55,26,9),celtic=((-150,106,-2),50,34,9.5),perun_forest=((-110,108,125),65,38,9),baba_yaga=((115,110,125),160,24,11),arrival=((0,107,203),20,28,18))
+KEY=dict(world_tree='tree',perun_forest='perun',baba_yaga='yaga')
+t=time.time(); S={k:f() for k,f in sites.ALL.items()}
+for k,v in S.items():
+    xs,ys,zs=zip(*v); print(k,len(v),'air',sum(q=='air' for q in v.values()),'x',min(xs),max(xs),'y',min(ys),max(ys),'z',min(zs),max(zs))
+    for q in set(v.values()): world.parse(q)
+import numpy as np
+P=world.H+'p_'; t=time.time(); want=sys.argv[1:]
+V=world.Volume(-262,20,-262,262,250,262); V.terrain(); V.put(S['roads'])
+for k,v in S.items():
+    if k!='roads': V.put(v)
+print('built',time.time()-t); full=V.v.copy(); go=lambda n:not want or n in want
+def cut(n,f,tg,y,p,sc):
+    """a picture with the blocks where f(x,y,z) is true taken away"""
+    if not go(n): return
+    B,C,A=np.indices((1,V.n[2],V.n[0]))[0:3]; X=A[0]+V.o[0]; Z=C[0]+V.o[2]
+    for b in range(V.n[1]): V.v[b][f(X,b+V.o[1],Z)]=0
+    V.render(P+n+'.png',tg,y,p,sc,1200,900); V.v[:]=full
+if go('all'): V.render(P+'all.png',(0,110,0),25,30,2.5)
+for k,(tg,y,p,sc) in VIEW.items():
+    if go(k): V.render(P+k+'.png',tg,y,p,sc,1200,900)
+no=lambda X,y,Z:np.zeros(X.shape,bool)
+cut('hut',lambda X,y,Z:np.hypot(X-115,Z-125)>16.5 if y>100 else np.hypot(X-115,Z-125)>90,(115,112,125),212,7,20)
+cut('perun_idol',lambda X,y,Z:(np.hypot(X+110,Z-125)>24)&(X>-112) if y>100 else X>999,(-107,108,125),65,22,19)
+cut('tree_cut',lambda X,y,Z:(Z>0)&((np.abs(X)<60)|(y<100)),(0,147,0),0,8,5.4)
+cut('nav',lambda X,y,Z:(Z>-1)|((y>90)&(np.hypot(X,Z)<30)),(0,82,-8),0,28,20)
+cut('prav',lambda X,y,Z:(y>206)&(y<216)&(np.hypot(X,Z)<46)|((Z>2)&(y>199)),(0,206,-2),15,24,17)
+cut('temple_in',lambda X,y,Z:(y>157)&(np.hypot(X,Z+140)<34)|((X>1)&(y>150)&(np.hypot(X,Z+140)<34)),(-2,152,-146),70,30,20)
+cut('pyramid_in',lambda X,y,Z:(Z>1)&(X>95)&(y>100),(158,107,-4),10,16,18)
+cut('tomb_in',lambda X,y,Z:((X>-156)&(y>100)&(Z<-20))|(X>-110),(-160,104,-40),75,18,22)
+cut('hut_in',lambda X,y,Z:(np.hypot(X-115,Z-125)>18)|(y>117)|((Z<121)&(y>113)),(115,114,126),195,38,34)
+print(time.time()-t)

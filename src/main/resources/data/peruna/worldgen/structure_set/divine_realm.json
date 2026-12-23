@@ -1,0 +1,42 @@
+{
+  "structures": [
+    {
+      "structure": "peruna:realm/world_tree",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:realm/olympus",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:realm/pyramid",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:realm/celtic",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:realm/perun_forest",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:realm/baba_yaga",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:realm/arrival",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:realm/roads",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 1,
+    "separation": 0,
+    "salt": 0
+  }
+}

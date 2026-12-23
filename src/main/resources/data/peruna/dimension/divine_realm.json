@@ -1,11 +1,48 @@
 {
-  "type": "minecraft:overworld",
+  "type": "peruna:divine_realm",
   "generator": {
     "type": "minecraft:noise",
-    "settings": "minecraft:overworld",
+    "settings": "peruna:divine_realm",
     "biome_source": {
-      "type": "minecraft:fixed",
-      "biome": "peruna:forest_of_zutibor"
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "peruna:divine_meadow",
+          "parameters": {
+            "temperature": 0.0,
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "peruna:divine_sands",
+          "parameters": {
+            "temperature": 1.0,
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "peruna:forest_of_zutibor",
+          "parameters": {
+            "temperature": -1.0,
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        }
+      ]
     }
   }
 }

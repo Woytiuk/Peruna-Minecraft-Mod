@@ -1,0 +1,85 @@
+{
+  "type": "peruna:fixed",
+  "biomes": "#peruna:is_divine_realm",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "centre": [
+    0,
+    100,
+    -140
+  ],
+  "parts": [
+    {
+      "template": "peruna:realm/olympus/0",
+      "pos": [
+        -33,
+        146,
+        -173
+      ]
+    },
+    {
+      "template": "peruna:realm/olympus/1",
+      "pos": [
+        -29,
+        115,
+        -125
+      ]
+    },
+    {
+      "template": "peruna:realm/olympus/2",
+      "pos": [
+        -4,
+        99,
+        -77
+      ]
+    },
+    {
+      "template": "peruna:realm/olympus/3",
+      "pos": [
+        15,
+        146,
+        -169
+      ]
+    },
+    {
+      "template": "peruna:realm/olympus/4",
+      "pos": [
+        15,
+        146,
+        -125
+      ]
+    },
+    {
+      "template": "peruna:realm/olympus/5",
+      "pos": [
+        -29,
+        147,
+        -169
+      ]
+    },
+    {
+      "template": "peruna:realm/olympus/6",
+      "pos": [
+        -28,
+        147,
+        -125
+      ]
+    },
+    {
+      "template": "peruna:realm/olympus/7",
+      "pos": [
+        15,
+        147,
+        -169
+      ]
+    },
+    {
+      "template": "peruna:realm/olympus/8",
+      "pos": [
+        15,
+        147,
+        -125
+      ]
+    }
+  ]
+}

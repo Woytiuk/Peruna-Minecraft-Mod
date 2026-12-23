@@ -1,0 +1,45 @@
+{
+  "type": "peruna:fixed",
+  "biomes": "#peruna:is_divine_realm",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "centre": [
+    115,
+    100,
+    125
+  ],
+  "parts": [
+    {
+      "template": "peruna:realm/baba_yaga/0",
+      "pos": [
+        70,
+        100,
+        81
+      ]
+    },
+    {
+      "template": "peruna:realm/baba_yaga/1",
+      "pos": [
+        72,
+        100,
+        128
+      ]
+    },
+    {
+      "template": "peruna:realm/baba_yaga/2",
+      "pos": [
+        118,
+        100,
+        80
+      ]
+    },
+    {
+      "template": "peruna:realm/baba_yaga/3",
+      "pos": [
+        118,
+        100,
+        128
+      ]
+    }
+  ]
+}

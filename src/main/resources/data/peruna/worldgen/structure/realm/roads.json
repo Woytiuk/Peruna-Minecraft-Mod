@@ -1,0 +1,141 @@
+{
+  "type": "peruna:fixed",
+  "biomes": "#peruna:is_divine_realm",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "centre": [
+    0,
+    100,
+    40
+  ],
+  "parts": [
+    {
+      "template": "peruna:realm/roads/0",
+      "pos": [
+        -121,
+        100,
+        -4
+      ]
+    },
+    {
+      "template": "peruna:realm/roads/1",
+      "pos": [
+        -86,
+        100,
+        71
+      ]
+    },
+    {
+      "template": "peruna:realm/roads/2",
+      "pos": [
+        -90,
+        100,
+        84
+      ]
+    },
+    {
+      "template": "peruna:realm/roads/3",
+      "pos": [
+        -53,
+        100,
+        -48
+      ]
+    },
+    {
+      "template": "peruna:realm/roads/4",
+      "pos": [
+        -73,
+        100,
+        -12
+      ]
+    },
+    {
+      "template": "peruna:realm/roads/5",
+      "pos": [
+        -73,
+        100,
+        36
+      ]
+    },
+    {
+      "template": "peruna:realm/roads/6",
+      "pos": [
+        -25,
+        100,
+        -60
+      ]
+    },
+    {
+      "template": "peruna:realm/roads/7",
+      "pos": [
+        -2,
+        100,
+        21
+      ]
+    },
+    {
+      "template": "peruna:realm/roads/8",
+      "pos": [
+        -25,
+        100,
+        36
+      ]
+    },
+    {
+      "template": "peruna:realm/roads/9",
+      "pos": [
+        -4,
+        100,
+        84
+      ]
+    },
+    {
+      "template": "peruna:realm/roads/10",
+      "pos": [
+        23,
+        100,
+        -49
+      ]
+    },
+    {
+      "template": "peruna:realm/roads/11",
+      "pos": [
+        35,
+        100,
+        -12
+      ]
+    },
+    {
+      "template": "peruna:realm/roads/12",
+      "pos": [
+        23,
+        100,
+        36
+      ]
+    },
+    {
+      "template": "peruna:realm/roads/13",
+      "pos": [
+        71,
+        100,
+        -4
+      ]
+    },
+    {
+      "template": "peruna:realm/roads/14",
+      "pos": [
+        71,
+        100,
+        63
+      ]
+    },
+    {
+      "template": "peruna:realm/roads/15",
+      "pos": [
+        89,
+        100,
+        84
+      ]
+    }
+  ]
+}

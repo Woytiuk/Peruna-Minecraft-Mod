@@ -19,6 +19,7 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
@@ -39,6 +40,9 @@ final class SacredOakTests {
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> ARRIVALS_SHARE_ONE_IDOL =
             FUNCTIONS.register("arrivals_share_one_idol", () -> SacredOakTests::arrivalsShareOneIdol);
 
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> REALM_IS_COMPLETE =
+            FUNCTIONS.register("realm_is_complete", () -> SacredOakTests::realmIsComplete);
+
     static void register(IEventBus modEventBus) {
         FUNCTIONS.register(modEventBus);
         modEventBus.addListener(SacredOakTests::registerTests);
@@ -46,7 +50,7 @@ final class SacredOakTests {
 
     private static void registerTests(RegisterGameTestsEvent event) {
         // one environment each, so they run one after the other: an idol from one would be found by the other
-        for (var test : List.of(IDOL_DROPS_ONE_LOGOS, SILK_TOUCH_MOVES_IDOL, ARRIVALS_SHARE_ONE_IDOL)) {
+        for (var test : List.of(IDOL_DROPS_ONE_LOGOS, SILK_TOUCH_MOVES_IDOL, ARRIVALS_SHARE_ONE_IDOL, REALM_IS_COMPLETE)) {
             var environment = event.registerEnvironment(test.getId());
             event.registerTest(test.getId(), new FunctionGameTestInstance(test.getKey(),
                     new TestData<>(environment, ResourceLocation.withDefaultNamespace("empty"), 100, 0, true)));
@@ -100,6 +104,24 @@ final class SacredOakTests {
             helper.assertTrue(RealmTravel.findOrPlaceIdol(level, near).equals(idol), Component.literal("the same idol again"));
             helper.succeed();
         });
+    }
+
+    // The realm's places are files the JSON names; a missing one would only leave a hole. And players must arrive at an idol that is really there.
+    private static void realmIsComplete(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var templates = level.getServer().getStructureManager();
+        boolean idol = false;
+        for (var structure : level.registryAccess().lookupOrThrow(Registries.STRUCTURE)) {
+            if (!(structure instanceof FixedStructure place)) continue;
+            for (var part : place.parts) {
+                var template = templates.get(part.template());
+                helper.assertTrue(template.isPresent(), Component.literal("missing " + part.template()));
+                idol |= template.get().filterBlocks(part.pos(), new StructurePlaceSettings(), SacredOak.IDOL.get()).stream()
+                        .anyMatch(block -> block.pos().equals(RealmTravel.ARRIVAL));
+            }
+        }
+        helper.assertTrue(idol, Component.literal("an idol at the arrival point"));
+        helper.succeed();
     }
 
     private SacredOakTests() {}

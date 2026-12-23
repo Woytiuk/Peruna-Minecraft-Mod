@@ -5,9 +5,9 @@ import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.entity.player.Player;
@@ -17,10 +17,11 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.levelgen.Heightmap;
 
-/** Moves a player between the Overworld and the Divine Realm. Works like a Nether portal: use an idol near the far side, or make one. */
+/** Moves a player between the world they came from and the one place where everyone arrives in the Divine Realm. */
 final class RealmTravel {
     private static final int IDOL_SEARCH = 128; // the distance Nether portals link over
-    private static final int GROUND_SEARCH = 16;
+    /** The idol at the south edge of the island. It is part of the island's structures, and is put back here if someone took it. */
+    static final BlockPos ARRIVAL = new BlockPos(0, 101, 209);
 
     /** Right-clicking an idol. A god's full armour is needed to enter the realm, but not to leave it. */
     static InteractionResult use(Level level, Player player) {
@@ -31,19 +32,25 @@ final class RealmTravel {
             player.displayClientMessage(Component.translatable("block.peruna.sacred_oak_idol.refuses"), true);
             return InteractionResult.SUCCESS;
         }
-        ServerLevel there = here.getServer().getLevel(goingHome ? Level.OVERWORLD : SacredOak.DIVINE_REALM);
-        if (there == null) return InteractionResult.FAIL;
-
-        send(player, there);
+        if (goingHome) {
+            // no place to go back to if they came by command, or from a dimension that is gone: then it is the world spawn
+            GlobalPos from = player.getExistingData(Realm.CAME_FROM)
+                    .filter(saved -> here.getServer().getLevel(saved.dimension()) != null)
+                    .orElseGet(() -> GlobalPos.of(Level.OVERWORLD, here.getServer().overworld().getSharedSpawnPos()));
+            ServerLevel home = here.getServer().getLevel(from.dimension());
+            // never makes an idol here: they are worth Logos, so going home must not leave one behind
+            send(player, home, findIdol(home, from.pos()).map(idol -> inFrontOf(home, idol))
+                    .orElseGet(() -> isOpen(home, from.pos()) ? from.pos() : surface(home, from.pos())));
+        } else {
+            ServerLevel realm = here.getServer().getLevel(SacredOak.DIVINE_REALM);
+            if (realm == null) return InteractionResult.FAIL;
+            player.setData(Realm.CAME_FROM, GlobalPos.of(here.dimension(), player.blockPosition()));
+            send(player, realm, inFrontOf(realm, findOrPlaceIdol(realm, ARRIVAL)));
+        }
         return InteractionResult.SUCCESS;
     }
 
-    private static void send(Player player, ServerLevel there) {
-        BlockPos near = player.blockPosition();
-        // Only the realm makes new idols: they are worth Logos, so going home must not leave one behind.
-        Optional<BlockPos> idol = there.dimension() == SacredOak.DIVINE_REALM
-                ? Optional.of(findOrPlaceIdol(there, near)) : findIdol(there, near);
-        BlockPos feet = idol.map(found -> inFrontOf(there, found)).orElseGet(() -> surface(there, near));
+    private static void send(Player player, ServerLevel there, BlockPos feet) {
         player.teleportTo(there, feet.getX() + 0.5, feet.getY(), feet.getZ() + 0.5, Set.of(), player.getYRot(), player.getXRot(), true);
     }
 
@@ -58,17 +65,11 @@ final class RealmTravel {
                 .filter(pos -> level.getBlockState(pos).is(SacredOak.IDOL.get()));
     }
 
-    private static BlockPos placeIdol(ServerLevel level, BlockPos near) {
-        // the nearest open ground, because in the forest the surface is often the top of a tree
-        BlockPos base = surface(level, BlockPos.findClosestMatch(near, GROUND_SEARCH, 0,
-                column -> level.getBlockState(surface(level, column).below()).is(BlockTags.DIRT)).orElse(near));
-        // out at sea there is only water to stand on
+    private static BlockPos placeIdol(ServerLevel level, BlockPos base) {
         if (!level.getBlockState(base.below()).isFaceSturdy(level, base.below(), Direction.UP)) {
             level.setBlockAndUpdate(base.below(), Blocks.DIRT.defaultBlockState());
         }
-        Direction front = Direction.Plane.HORIZONTAL.stream()
-                .filter(side -> isOpen(level, base.relative(side))).findFirst().orElse(Direction.NORTH);
-        DoublePlantBlock.placeAt(level, SacredOak.IDOL.get().defaultBlockState().setValue(IdolBlock.FACING, front), base, Block.UPDATE_ALL);
+        DoublePlantBlock.placeAt(level, SacredOak.IDOL.get().defaultBlockState(), base, Block.UPDATE_ALL);
         return base;
     }
 
