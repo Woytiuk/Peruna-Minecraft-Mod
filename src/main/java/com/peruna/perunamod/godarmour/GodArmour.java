@@ -149,6 +149,7 @@ public final class GodArmour {
     }
 
     public static void register(IEventBus modEventBus) {
+        GodWeapons.register();
         ITEMS.register(modEventBus);
         SvarogForge.register(modEventBus);
         PerunStorm.register();

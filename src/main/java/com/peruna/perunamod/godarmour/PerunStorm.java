@@ -7,6 +7,7 @@ import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityStruckByLightningEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -16,7 +17,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 final class PerunStorm {
     private static final float LIGHTNING_DAMAGE = 5; // the same as a real bolt
 
-    // Melee hits and arrows. The bolt is only for show, so it can't start fires, hurt bystanders or charge creepers.
+    // Melee hits and arrows.
     private static void onHit(LivingIncomingDamageEvent event) {
         var source = event.getSource();
         var target = event.getEntity();
@@ -27,10 +28,20 @@ final class PerunStorm {
         if (!GodArmour.PERUN.isWornBy(attacker) || GodArmour.PERUN.isWornBy(target)) return;
 
         event.setAmount(event.getAmount() + LIGHTNING_DAMAGE);
+        showBolt(level, target.position());
+    }
+
+    /** A bolt that is only for show, so it can't start fires, hurt bystanders or charge creepers. */
+    static void showBolt(ServerLevel level, Vec3 where) {
         var bolt = new LightningBolt(EntityType.LIGHTNING_BOLT, level);
-        bolt.setPos(target.position());
+        bolt.setPos(where);
         bolt.setVisualOnly(true);
         level.addFreshEntity(bolt);
+    }
+
+    // Lightning called by Perun's axe is damage without a real bolt, so onStruck never sees it.
+    private static void onLightningDamage(LivingIncomingDamageEvent event) {
+        if (event.getSource().is(DamageTypeTags.IS_LIGHTNING) && GodArmour.PERUN.isWornBy(event.getEntity())) event.setCanceled(true);
     }
 
     // Cancelling the strike itself also stops it setting the wearer on fire.
@@ -51,6 +62,7 @@ final class PerunStorm {
     static void register() {
         NeoForge.EVENT_BUS.addListener(PerunStorm::onHit);
         NeoForge.EVENT_BUS.addListener(PerunStorm::onStruck);
+        NeoForge.EVENT_BUS.addListener(PerunStorm::onLightningDamage);
         NeoForge.EVENT_BUS.addListener(PerunStorm::onPlayerTick);
     }
 
