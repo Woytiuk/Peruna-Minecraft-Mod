@@ -32,6 +32,8 @@ class MiningGoal extends Goal {
     /** Bronze pickaxe speed is 5 ticks per point of hardness. A golem takes its time. */
     private static final int TICKS_PER_HARDNESS = 12;
     private static final int GIVE_UP_AFTER = 20 * 45;
+    /** One step takes well under a second, so after this long it has slipped or bumped into something. */
+    private static final int STEP_TICKS = 40;
 
     private final BronzeGolem golem;
     private final Set<BlockPos> tooHard = new HashSet<>();
@@ -41,6 +43,7 @@ class MiningGoal extends Goal {
     @Nullable private BlockPos step;
     private int dug;
     private int spent;
+    private int stepping;
     private boolean unloading;
 
     MiningGoal(BronzeGolem golem) {
@@ -189,7 +192,10 @@ class MiningGoal extends Goal {
             return;
         }
         if (!isSolid(level, next.below())) giveUpOnOre(); // a drop
-        else step = next;
+        else {
+            step = next;
+            stepping = 0;
+        }
     }
 
     private static boolean isNextToFluid(ServerLevel level, BlockPos pos) {
@@ -202,7 +208,8 @@ class MiningGoal extends Goal {
 
     private void walkToStep() {
         golem.getMoveControl().setWantedPosition(step.getX() + 0.5, step.getY(), step.getZ() + 0.5, 1);
-        if (golem.blockPosition().equals(step) && golem.onGround()) step = null;
+        // there, or not getting there: either way the next step is worked out from where it stands now
+        if (golem.blockPosition().equals(step) && golem.onGround() || ++stepping > STEP_TICKS) step = null;
     }
 
     // ---- the chest

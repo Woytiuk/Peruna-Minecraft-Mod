@@ -10,7 +10,7 @@ def vanilla(path):
 B=vanilla('summary/blocks/data.json')
 OWN={'peruna:sacred_oak_log':({'axis':['x','y','z']},{'axis':'y'}),'peruna:sacred_oak_planks':({},{}),
  'peruna:sacred_oak_leaves':({'distance':[str(i) for i in range(1,8)],'persistent':['true','false'],'waterlogged':['true','false']},{'distance':'7','persistent':'false','waterlogged':'false'}),
- 'peruna:sacred_oak_idol':({'facing':['north','south','east','west'],'half':['upper','lower']},{'facing':'north','half':'lower'}),'peruna:bronze_block':({},{}),'peruna:altar':({},{})}
+ 'peruna:sacred_oak_idol':({'facing':['north','south','east','west'],'half':['upper','lower']},{'facing':'north','half':'lower'}),'peruna:bronze_block':({},{}),'peruna:altar':({},{}),'peruna:arena_gong':({},{})}
 _c={}
 def parse(s):
     """'oak_stairs[facing=east]' -> (full name, every property), refusing anything the game doesn't have"""

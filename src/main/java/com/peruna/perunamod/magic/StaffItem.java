@@ -1,7 +1,9 @@
 package com.peruna.perunamod.magic;
 
+import com.peruna.perunamod.godarmour.GodArmour;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
@@ -23,6 +25,8 @@ import net.minecraft.world.level.Level;
 
 /** Holds carved gems in layers and casts them all at once, so the mix is the spell. Better metal holds more gems and strikes harder. */
 public class StaffItem extends Item {
+    private static final int COOLDOWN = 30;
+
     private final int layers;
     private final float power;
 
@@ -71,12 +75,21 @@ public class StaffItem extends Item {
         var staff = player.getItemInHand(hand);
         var gems = gems(staff);
         if (gems.isEmpty()) return InteractionResult.PASS;
+        boolean tricks = GodArmour.LOKI.isWornBy(player);
+        player.getCooldowns().addCooldown(staff, tricks ? COOLDOWN / 2 : COOLDOWN);
         if (level instanceof ServerLevel server) {
             for (Gem gem : gems) gem.cast(server, player, power);
+            if (tricks) wildGem(server).ifPresent(gem -> gem.cast(server, player, power));
             server.playSound(null, player.blockPosition(), SoundEvents.ILLUSIONER_CAST_SPELL, player.getSoundSource(), 0.7F, 1.4F);
             staff.hurtAndBreak(gems.size(), player, LivingEntity.getSlotForHand(hand));
         }
         return InteractionResult.SUCCESS;
+    }
+
+    /** With Loki there is always one more spell than you put in, and nobody knows which. Never a ward: a trick should be seen. */
+    private static Optional<Gem> wildGem(ServerLevel level) {
+        return level.registryAccess().lookupOrThrow(Element.REGISTRY).getRandom(level.random)
+                .map(element -> new Gem(element, level.random.nextBoolean() ? Carving.BOLT : Carving.RING));
     }
 
     // Deprecated, but still the hook vanilla calls: see CastingPotItem.

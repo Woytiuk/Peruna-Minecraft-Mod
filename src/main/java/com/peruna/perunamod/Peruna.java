@@ -1,6 +1,7 @@
 package com.peruna.perunamod;
 
 import com.peruna.perunamod.altar.Altar;
+import com.peruna.perunamod.arena.Arena;
 import com.peruna.perunamod.block.ModBlocks;
 import com.peruna.perunamod.boat.BronzeBoats;
 import com.peruna.perunamod.castingpot.CastingPot;
@@ -49,6 +50,7 @@ public class Peruna {
         BronzeGolems.register(modEventBus);
         Heroes.register(modEventBus);
         Magic.register(modEventBus);
+        Arena.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
     }

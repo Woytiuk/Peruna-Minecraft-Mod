@@ -1,6 +1,7 @@
 package com.peruna.perunamod.golem;
 
 import com.peruna.perunamod.Peruna;
+import com.peruna.perunamod.util.TestLand;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -12,7 +13,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
@@ -42,8 +42,9 @@ final class GolemTests {
     // and leaves alone the ore behind planks, the ore behind lava and the ore it wasn't asked for.
     private static void minesAndStores(GameTestHelper helper) {
         var level = helper.getLevel();
-        var start = helper.absolutePos(BlockPos.ZERO).above(2);
-        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) level.setChunkForced(new ChunkPos(start).x + x, new ChunkPos(start).z + z, true);
+        // far from its own arena: the arenas stand side by side, and this much stone would bury the other tests
+        var start = helper.absolutePos(BlockPos.ZERO).offset(0, 2, 64);
+        TestLand.load(level, start);
         for (var pos : BlockPos.betweenClosed(start.offset(-8, -6, -8), start.offset(8, 6, 8))) level.setBlockAndUpdate(pos, Blocks.STONE.defaultBlockState());
         for (var pos : BlockPos.betweenClosed(start.offset(-1, 0, -1), start.offset(1, 2, 1))) level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
         var chest = start.offset(-1, 0, 0);

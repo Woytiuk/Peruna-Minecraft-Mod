@@ -29,6 +29,9 @@ public class ModTags {
         public static final TagKey<Item> POSEIDON_ARMOUR = modTag("god_armour/poseidon");
         public static final TagKey<Item> SVAROG_ARMOUR = modTag("god_armour/svarog");
         public static final TagKey<Item> PERUN_ARMOUR = modTag("god_armour/perun");
+        public static final TagKey<Item> RA_ARMOUR = modTag("god_armour/ra");
+        public static final TagKey<Item> KHONSU_ARMOUR = modTag("god_armour/khonsu");
+        public static final TagKey<Item> LOKI_ARMOUR = modTag("god_armour/loki");
 
         // "c" is the shared namespace other mods use for common tags
         private static TagKey<Item> commonTag(String name){

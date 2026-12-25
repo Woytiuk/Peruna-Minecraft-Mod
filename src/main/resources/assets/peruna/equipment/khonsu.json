@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "peruna:khonsu"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "peruna:khonsu"
+      }
+    ]
+  }
+}

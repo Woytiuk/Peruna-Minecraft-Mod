@@ -1,0 +1,13 @@
+{
+  "order": 2,
+  "fighters": [
+    {
+      "mob": "minecraft:pillager",
+      "count": 5
+    },
+    {
+      "mob": "minecraft:spider",
+      "count": 3
+    }
+  ]
+}
