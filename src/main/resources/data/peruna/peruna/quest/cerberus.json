@@ -1,0 +1,19 @@
+{
+  "hero": "heracles",
+  "order": 4,
+  "defeat": {
+    "mobs": "minecraft:wither_skeleton",
+    "count": 12
+  },
+  "rewards": [
+    {
+      "id": "peruna:logos",
+      "count": 3
+    },
+    {
+      "id": "peruna:divine_ambrosia",
+      "count": 2
+    }
+  ],
+  "xp": 400
+}

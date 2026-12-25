@@ -2,13 +2,17 @@ package com.peruna.perunamod;
 
 import com.peruna.perunamod.altar.Altar;
 import com.peruna.perunamod.block.ModBlocks;
+import com.peruna.perunamod.boat.BronzeBoats;
 import com.peruna.perunamod.castingpot.CastingPot;
 import com.peruna.perunamod.forge.MythicForge;
 import com.peruna.perunamod.godarmour.GodArmour;
+import com.peruna.perunamod.golem.BronzeGolems;
+import com.peruna.perunamod.hero.Heroes;
 import com.peruna.perunamod.item.ModArmour;
 import com.peruna.perunamod.item.ModCreativeModTabs;
 import com.peruna.perunamod.item.ModItems;
 import com.peruna.perunamod.item.ModTools;
+import com.peruna.perunamod.oracle.Oracle;
 import com.peruna.perunamod.realm.SacredOak;
 import com.peruna.perunamod.sacredsite.SacredSite;
 import com.mojang.logging.LogUtils;
@@ -37,6 +41,10 @@ public class Peruna {
         GodArmour.register(modEventBus);
         SacredOak.register(modEventBus);
         Altar.register(modEventBus);
+        Oracle.register(modEventBus);
+        BronzeBoats.register(modEventBus);
+        BronzeGolems.register(modEventBus);
+        Heroes.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
     }

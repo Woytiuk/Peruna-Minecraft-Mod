@@ -1,0 +1,17 @@
+{
+  "hero": "heracles",
+  "order": 2,
+  "bring": [
+    {
+      "ingredient": "minecraft:golden_apple",
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "peruna:logos",
+      "count": 1
+    }
+  ],
+  "xp": 120
+}
