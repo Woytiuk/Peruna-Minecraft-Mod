@@ -1023,7 +1023,7 @@ def labyrinth():
     # ---- the stair down, and the porch over it
     for k in range(G-F):
         a=cx-3-k; y=G-k
-        s.box(a,y-1,cz-2,a,y+5 if k else G+1,cz+2,lambda _,q,c:plaster(a,F+1+min(4,max(0,q-y)),c) if abs(c-cz)==2 else 'air' if q>=y else 'smooth_sandstone'); 
+        s.box(a,y-1,cz-2,a,min(y+5,G),cz+2,lambda _,q,c:plaster(a,F+1+min(4,max(0,q-y)),c) if abs(c-cz)==2 else 'air' if q>=y else 'smooth_sandstone'); 
         if y+5<=G-1: s.box(a,y+5,cz-2,a,y+5,cz+2,'dark_oak_planks')
         for c in(-1,0,1): s.b(a,y,cz+c,stair('smooth_sandstone','east'))
         if k%5==4: s.b(a,y+4,cz,'soul_lantern[hanging=true]')
