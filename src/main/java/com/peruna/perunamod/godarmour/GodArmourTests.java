@@ -55,6 +55,11 @@ final class GodArmourTests {
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> GOD_WEAPONS =
             FUNCTIONS.register("god_weapons", () -> GodArmourTests::godWeapons);
 
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> SUN_AND_MOON =
+            FUNCTIONS.register("sun_and_moon", () -> GodArmourTests::sunAndMoon);
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> LOKI_FOOLS =
+            FUNCTIONS.register("loki_fools", () -> GodArmourTests::lokiFools);
+
     static void register(IEventBus modEventBus) {
         FUNCTIONS.register(modEventBus);
         modEventBus.addListener(GodArmourTests::registerTests);
@@ -62,7 +67,7 @@ final class GodArmourTests {
 
     private static void registerTests(RegisterGameTestsEvent event) {
         var environment = event.registerEnvironment(ResourceLocation.fromNamespaceAndPath(Peruna.MODID, "god_armour"));
-        for (var test : List.of(GUARDIAN_IMMUNITY, SVAROG_SET, SVAROG_FORGED_GEAR, PERUN_LIGHTNING, PERUN_ELYTRA_SLOT, GOD_WEAPONS)) {
+        for (var test : List.of(GUARDIAN_IMMUNITY, SVAROG_SET, SVAROG_FORGED_GEAR, PERUN_LIGHTNING, PERUN_ELYTRA_SLOT, GOD_WEAPONS, SUN_AND_MOON, LOKI_FOOLS)) {
             event.registerTest(test.getId(), new FunctionGameTestInstance(test.getKey(),
                     new TestData<>(environment, ResourceLocation.withDefaultNamespace("empty"), 100, 0, true)));
         }
@@ -87,7 +92,7 @@ final class GodArmourTests {
         wear(wearer, GodArmour.SVAROG_HELMET, GodArmour.SVAROG_CHESTPLATE, GodArmour.SVAROG_LEGGINGS, GodArmour.SVAROG_BOOTS);
         helper.assertTrue(GodArmour.SVAROG.isWornBy(wearer), Component.literal("full set is recognised"));
         var effects = List.of(MobEffects.FIRE_RESISTANCE);
-        helper.onEachTick(() -> GodArmour.giveEffects(wearer, effects));
+        helper.onEachTick(() -> GodArmour.giveEffects(wearer, effects, 0));
         // 70 ticks: past the first renewal, and equipment attributes have been applied
         helper.runAfterDelay(70, () -> {
             helper.assertTrue(wearer.hasEffect(MobEffects.FIRE_RESISTANCE), Component.literal("effect is still on"));
@@ -186,6 +191,38 @@ final class GodArmourTests {
         trident.postHurtEnemy(sheep, player);
         helper.assertTrue(trident.getDamageValue() == 1, Component.literal("hitting wears it down"));
         helper.assertTrue(!trident.isEnchanted() && EnchantmentHelper.getTridentReturnToOwnerAcceleration(level, trident, player) == 3, Component.literal("the trident returns"));
+        helper.succeed();
+    }
+
+    // Ra has the whole day and Khonsu the whole night, never both, each climbing to its peak and back; at the peak the effects are level III.
+    private static void sunAndMoon(GameTestHelper helper) {
+        for (int time = 0; time < 24000; time += 100) {
+            int sun = SunAndMoon.strength(time, SunAndMoon.NOON);
+            int moon = SunAndMoon.strength(time, SunAndMoon.MIDNIGHT);
+            boolean dusk = time % 12000 == 0;
+            helper.assertTrue(dusk ? sun == 0 && moon == 0 : sun > 0 != moon > 0, Component.literal("one at a time, at " + time));
+            helper.assertTrue(sun == SunAndMoon.strength(time + 24000L * 40, SunAndMoon.NOON) && moon == SunAndMoon.strength((time + 12000) % 24000, SunAndMoon.NOON), Component.literal("the same every day, and the moon mirrors the sun"));
+        }
+        helper.assertTrue(SunAndMoon.strength(100, SunAndMoon.NOON) == 1 && SunAndMoon.strength(3000, SunAndMoon.NOON) == 2 && SunAndMoon.strength(4500, SunAndMoon.NOON) == 3
+                && SunAndMoon.strength(6000, SunAndMoon.NOON) == SunAndMoon.AT_PEAK, Component.literal("it climbs"));
+
+        var pig = helper.spawn(EntityType.PIG, BlockPos.ZERO);
+        GodArmour.giveEffects(pig, List.of(MobEffects.STRENGTH), 0);
+        GodArmour.giveEffects(pig, List.of(MobEffects.STRENGTH), 2);
+        helper.assertTrue(pig.getEffect(MobEffects.STRENGTH).getAmplifier() == 2, Component.literal("a stronger level takes over at once"));
+        helper.succeed();
+    }
+
+    // What hunts the wearer turns on another mob, and leaves everything that wasn't hunting them alone.
+    private static void lokiFools(GameTestHelper helper) {
+        var wearer = helper.makeMockPlayer(GameType.SURVIVAL);
+        var hunter = helper.spawn(EntityType.HUSK, BlockPos.ZERO);
+        var bystander = helper.spawn(EntityType.COW, BlockPos.ZERO);
+        wearer.setPos(hunter.position());
+        hunter.setTarget(wearer);
+        LokiTricks.fool(helper.getLevel(), wearer);
+        helper.assertTrue(hunter.getTarget() == bystander, Component.literal("the husk goes for the cow"));
+        helper.assertTrue(bystander.getTarget() == null, Component.literal("the cow does not care"));
         helper.succeed();
     }
 

@@ -33,9 +33,9 @@ public final class Magic {
             BlockBehaviour.Properties.ofFullCopy(Blocks.STONECUTTER).noOcclusion());
     public static final DeferredItem<Item> CARVED_GEM = ITEMS.registerItem("carved_gem", CarvedGemItem::new);
     public static final DeferredItem<Item> BRONZE_STAFF = ITEMS.registerItem("bronze_staff", props -> new StaffItem(2, 1,
-            props.durability(250).enchantable(15).repairable(ModTags.Items.BRONZE_INGOTS).useCooldown(1.5F)));
+            props.durability(250).enchantable(15).repairable(ModTags.Items.BRONZE_INGOTS)));
     public static final DeferredItem<Item> CELESTIAL_BRONZE_STAFF = ITEMS.registerItem("celestial_bronze_staff", props -> new StaffItem(4, 1.5F,
-            props.durability(800).enchantable(30).repairable(ModTags.Items.CELESTIAL_BRONZE_INGOTS).useCooldown(1.5F)));
+            props.durability(800).enchantable(30).repairable(ModTags.Items.CELESTIAL_BRONZE_INGOTS)));
 
     /** One of every gem, for the creative tab. */
     public static void addGems(HolderLookup.Provider registries, CreativeModeTab.Output output) {

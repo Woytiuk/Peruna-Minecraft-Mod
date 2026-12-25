@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "B": "minecraft:blaze_rod",
+    "L": "peruna:logos"
+  },
+  "pattern": [
+    "GGG",
+    "BLB",
+    "GGG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "peruna:sun_disc"
+  }
+}

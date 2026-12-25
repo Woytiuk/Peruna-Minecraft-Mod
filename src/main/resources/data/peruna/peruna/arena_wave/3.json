@@ -1,0 +1,13 @@
+{
+  "order": 3,
+  "fighters": [
+    {
+      "mob": "minecraft:vindicator",
+      "count": 4
+    },
+    {
+      "mob": "minecraft:witch",
+      "count": 2
+    }
+  ]
+}

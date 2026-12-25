@@ -969,6 +969,7 @@ def colosseum():
                 if k>17.4 and 5<=22: pass
             elif gate==3 and k<15.3:
                 for y in range(1,6): s[(X,G+y,Z)]='cut_sandstone' if y<5 else 'chiseled_sandstone'
+    s.b(cx,G+1,cz,'peruna:arena_gong')                                      # strike it and the fights begin
     # the emperor's box, over the north gate
     zb=cz-B-4
     s.box(cx-5,G+6,zb-5,cx+5,G+7,zb+1,lambda x,y,z:'smooth_quartz' if y==G+7 or abs(x-cx)==5 or z==zb+1 else 'bricks'); s.box(cx-4,G+8,zb-4,cx+4,G+13,zb+1,'air')

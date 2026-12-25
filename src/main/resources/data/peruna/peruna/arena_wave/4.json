@@ -1,0 +1,13 @@
+{
+  "order": 4,
+  "fighters": [
+    {
+      "mob": "minecraft:blaze",
+      "count": 4
+    },
+    {
+      "mob": "minecraft:husk",
+      "count": 6
+    }
+  ]
+}
