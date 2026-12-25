@@ -6,6 +6,7 @@ import com.peruna.perunamod.boat.BronzeBoats;
 import com.peruna.perunamod.castingpot.CastingPot;
 import com.peruna.perunamod.forge.MythicForge;
 import com.peruna.perunamod.godarmour.GodArmour;
+import com.peruna.perunamod.golem.BronzeGolems;
 import com.peruna.perunamod.item.ModArmour;
 import com.peruna.perunamod.item.ModCreativeModTabs;
 import com.peruna.perunamod.item.ModItems;
@@ -41,6 +42,7 @@ public class Peruna {
         Altar.register(modEventBus);
         Oracle.register(modEventBus);
         BronzeBoats.register(modEventBus);
+        BronzeGolems.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
     }
