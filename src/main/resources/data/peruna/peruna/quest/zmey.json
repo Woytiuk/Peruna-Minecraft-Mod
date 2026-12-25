@@ -1,0 +1,15 @@
+{
+  "hero": "ilya",
+  "order": 3,
+  "defeat": {
+    "mobs": "minecraft:blaze",
+    "count": 12
+  },
+  "rewards": [
+    {
+      "id": "peruna:shard_of_peruna",
+      "count": 1
+    }
+  ],
+  "xp": 300
+}
