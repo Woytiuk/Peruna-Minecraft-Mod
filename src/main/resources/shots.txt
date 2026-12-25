@@ -5,6 +5,7 @@ gamerule sendCommandFeedback false
 time set 3000
 wait 60
 hide on
+gamemode spectator
 execute in peruna:divine_realm run tp @s 150 142 -85
 fly
 look -135 28
@@ -13,68 +14,59 @@ fly
 look -135 28
 wait 5
 shot colosseum
-execute in peruna:divine_realm run tp @s 188 104 -122
+execute in peruna:divine_realm run tp @s 188 106 -114
 fly
-look 180 -8
+look 180 -4
 wait 60
 fly
-look 180 -8
+look 180 -4
 wait 5
 shot arena
-execute in peruna:divine_realm run tp @s 188 112 -160
+execute in peruna:divine_realm run tp @s -78 103 46.5
 fly
-look 0 18
-wait 60
-fly
-look 0 18
-wait 5
-shot emperor_view
-execute in peruna:divine_realm run tp @s -58 106 38
-fly
-look 60 10
+look 90 28
 wait 300
 fly
-look 60 10
-wait 5
-shot labyrinth_porch
-execute in peruna:divine_realm run tp @s -80 103 46.5
-fly
-look 90 25
-wait 60
-fly
-look 90 25
+look 90 28
 wait 5
 shot labyrinth_stair
-execute in peruna:divine_realm run tp @s -103 88.5 46.5
+execute in peruna:divine_realm run tp @s -119 91 51
 fly
-look 90 5
+look 140 18
 wait 60
 fly
-look 90 5
-wait 5
-shot maze
-gamemode spectator
-execute in peruna:divine_realm run tp @s -119 90 42
-fly
-look 50 12
-wait 80
-fly
-look 50 12
+look 140 18
 wait 5
 shot minotaur_hall
-execute in peruna:divine_realm run tp @s 0 104 222
+execute in peruna:divine_realm run tp @s -101.5 88.5 46.5
 fly
-look 180 -5
+look 20 8
+wait 40
+fly
+look 20 8
+wait 5
+shot maze
+execute in peruna:divine_realm run tp @s 0 106 224
+fly
+look 180 2
 wait 300
 fly
-look 180 -5
+look 180 2
 wait 5
 shot arrival
-execute in peruna:divine_realm run tp @s -60 140 -60
+execute in peruna:divine_realm run tp @s 0 130 -52
 fly
-look 150 10
+look 180 -8
 wait 300
 fly
-look 150 10
+look 180 -8
 wait 5
 shot olympus
+execute in peruna:divine_realm run tp @s 70 150 70
+fly
+look 135 -5
+wait 250
+fly
+look 135 -5
+wait 5
+shot world_tree
