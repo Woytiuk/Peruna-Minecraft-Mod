@@ -3,7 +3,7 @@ pauseOnLostFocus:false
 onboardAccessibility:false
 tutorialStep:none
 narrator:0
-renderDistance:10
+renderDistance:12
 simulationDistance:8
 guiScale:2
 fov:0.0

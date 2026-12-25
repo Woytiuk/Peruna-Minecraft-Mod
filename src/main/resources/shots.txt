@@ -1,88 +1,80 @@
 gamerule doMobSpawning false
 gamerule doDaylightCycle false
+gamerule doWeatherCycle false
 gamerule sendCommandFeedback false
-gamerule doMobLoot false
 time set 3000
-kill @e[type=slime]
-wait 150
-fly
-tp @s 0 -55 -10
-fly
-wait 20
-place template peruna:hero_camp/heracles -6 -61 -6
-wait 30
-tp @s 3 -55.5 -8.5
-fly
-look 18 33
-wait 10
+wait 60
 hide on
-shot camp_heracles
-hide off
-tp @s 40 -55 -10
+execute in peruna:divine_realm run tp @s 150 142 -85
 fly
-wait 20
-place template peruna:hero_camp/ilya 34 -61 -6
-wait 30
-tp @s 43 -55.5 -8.5
+look -135 28
+wait 400
 fly
-look 18 33
-wait 10
-hide on
-shot camp_ilya
-hide off
-tp @s 80 -55 -10
-fly
-wait 20
-place template peruna:hero_camp/odysseus 74 -61 -6
-wait 30
-tp @s 83 -55.5 -8.5
-fly
-look 18 33
-wait 10
-hide on
-shot camp_odysseus
-hide off
-tp @s 120 -55 -10
-fly
-wait 20
-place template peruna:hero_camp/cu_chulainn 114 -61 -6
-wait 30
-tp @s 123 -55.5 -8.5
-fly
-look 18 33
-wait 10
-hide on
-shot camp_cu_chulainn
-hide off
-tp @s 42 -60 -1.5
-wait 10
-talk peruna:hero
-wait 20
-shot quest_menu
-slot 8
-wait 20
-shot quest_taken
-close
-tp @s 0 -60 -40
-wait 10
-setblock 1 -60 -43 peruna:gem_carver
-give @s lapis_block 3
-item replace entity @s weapon.mainhand with lapis_block 3
-look 200 30
-wait 10
-shot carver
-click
-wait 15
-shot carver_menu
-slot 0
+look -135 28
 wait 5
-close
-item replace entity @s weapon.mainhand with peruna:celestial_bronze_staff[peruna:staff_gems=[{element:"peruna:fire",carving:"bolt"},{element:"peruna:ice",carving:"ring"},{element:"peruna:lightning",carving:"bolt"}],custom_model_data={colors:[16773754],strings:["bolt"]}]
-summon zombie 0 -60 -52 {NoAI:1b}
-summon cow 3 -60 -43 {NoAI:1b}
-look 180 5
-wait 30
-use
-wait 3
-shot cast
-wait 30
+shot colosseum
+execute in peruna:divine_realm run tp @s 188 104 -122
+fly
+look 180 -8
+wait 60
+fly
+look 180 -8
+wait 5
+shot arena
+execute in peruna:divine_realm run tp @s 188 112 -160
+fly
+look 0 18
+wait 60
+fly
+look 0 18
+wait 5
+shot emperor_view
+execute in peruna:divine_realm run tp @s -58 106 38
+fly
+look 60 10
+wait 300
+fly
+look 60 10
+wait 5
+shot labyrinth_porch
+execute in peruna:divine_realm run tp @s -80 103 46.5
+fly
+look 90 25
+wait 60
+fly
+look 90 25
+wait 5
+shot labyrinth_stair
+execute in peruna:divine_realm run tp @s -103 88.5 46.5
+fly
+look 90 5
+wait 60
+fly
+look 90 5
+wait 5
+shot maze
+gamemode spectator
+execute in peruna:divine_realm run tp @s -119 90 42
+fly
+look 50 12
+wait 80
+fly
+look 50 12
+wait 5
+shot minotaur_hall
+execute in peruna:divine_realm run tp @s 0 104 222
+fly
+look 180 -5
+wait 300
+fly
+look 180 -5
+wait 5
+shot arrival
+execute in peruna:divine_realm run tp @s -60 140 -60
+fly
+look 150 10
+wait 300
+fly
+look 150 10
+wait 5
+shot olympus
