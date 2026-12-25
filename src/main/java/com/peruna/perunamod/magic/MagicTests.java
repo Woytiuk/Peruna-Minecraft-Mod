@@ -1,6 +1,7 @@
 package com.peruna.perunamod.magic;
 
 import com.peruna.perunamod.Peruna;
+import com.peruna.perunamod.util.TestLand;
 import java.util.function.Consumer;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
@@ -32,7 +33,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /** GameTest for magic. Run with ./gradlew runGameTestServer. */
 final class MagicTests {
     private static final DeferredRegister<Consumer<GameTestHelper>> FUNCTIONS = DeferredRegister.create(Registries.TEST_FUNCTION, Peruna.MODID);
-    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> GEMS_AND_STAFFS = FUNCTIONS.register("gems_and_staffs", () -> MagicTests::gemsAndStaffs);
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> GEMS_AND_STAFFS = FUNCTIONS.register("gems_and_staffs", () -> TestLand.around(MagicTests::gemsAndStaffs));
 
     static void register(IEventBus modEventBus) {
         FUNCTIONS.register(modEventBus);
