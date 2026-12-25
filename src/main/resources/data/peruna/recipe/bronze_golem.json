@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "peruna:bronze",
+    "K": "peruna:bronze_block",
+    "R": "minecraft:redstone_block",
+    "C": "minecraft:chest"
+  },
+  "pattern": [
+    "BRB",
+    "BKB",
+    "BCB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "peruna:bronze_golem"
+  }
+}
