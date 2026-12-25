@@ -33,7 +33,7 @@ final class AltarTests {
             DeferredRegister.create(Registries.TEST_FUNCTION, Peruna.MODID);
 
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> SACRIFICES =
-            FUNCTIONS.register("altar_sacrifices", () -> AltarTests::sacrifices);
+            FUNCTIONS.register("altar_sacrifices", () -> helper -> helper.runAfterDelay(20, () -> sacrifices(helper))); // wheat needs light, which a new chunk gets a moment late
 
     static void register(IEventBus modEventBus) {
         FUNCTIONS.register(modEventBus);

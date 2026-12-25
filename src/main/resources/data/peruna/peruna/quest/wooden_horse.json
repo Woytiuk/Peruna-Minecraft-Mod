@@ -1,0 +1,17 @@
+{
+  "hero": "odysseus",
+  "order": 1,
+  "bring": [
+    {
+      "ingredient": "#minecraft:logs",
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "peruna:bronze_boat",
+      "count": 1
+    }
+  ],
+  "xp": 60
+}

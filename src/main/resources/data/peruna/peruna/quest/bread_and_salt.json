@@ -1,0 +1,21 @@
+{
+  "hero": "ilya",
+  "order": 1,
+  "bring": [
+    {
+      "ingredient": "minecraft:bread",
+      "count": 16
+    },
+    {
+      "ingredient": "minecraft:honey_bottle",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "id": "peruna:bronze",
+      "count": 8
+    }
+  ],
+  "xp": 40
+}
