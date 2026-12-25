@@ -1,6 +1,7 @@
 package com.peruna.perunamod.golem;
 
 import com.peruna.perunamod.Peruna;
+import com.peruna.perunamod.util.TestLand;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -12,7 +13,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
@@ -25,7 +25,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 final class GolemTests {
     private static final DeferredRegister<Consumer<GameTestHelper>> FUNCTIONS = DeferredRegister.create(Registries.TEST_FUNCTION, Peruna.MODID);
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> MINES_AND_STORES =
-            FUNCTIONS.register("golem_mines_and_stores", () -> GolemTests::minesAndStores);
+            FUNCTIONS.register("golem_mines_and_stores", () -> TestLand.around(GolemTests::minesAndStores));
 
     static void register(IEventBus modEventBus) {
         FUNCTIONS.register(modEventBus);
@@ -43,7 +43,6 @@ final class GolemTests {
     private static void minesAndStores(GameTestHelper helper) {
         var level = helper.getLevel();
         var start = helper.absolutePos(BlockPos.ZERO).above(2);
-        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) level.setChunkForced(new ChunkPos(start).x + x, new ChunkPos(start).z + z, true);
         for (var pos : BlockPos.betweenClosed(start.offset(-8, -6, -8), start.offset(8, 6, 8))) level.setBlockAndUpdate(pos, Blocks.STONE.defaultBlockState());
         for (var pos : BlockPos.betweenClosed(start.offset(-1, 0, -1), start.offset(1, 2, 1))) level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
         var chest = start.offset(-1, 0, 0);
