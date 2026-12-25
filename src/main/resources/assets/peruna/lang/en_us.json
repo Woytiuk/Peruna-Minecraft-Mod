@@ -73,6 +73,12 @@
   "item.peruna.svarog_hammer": "Svarog's Hammer",
   "item.peruna.svarog_hammer.power": "Right-click to strike the ground with fire",
   "entity.minecraft.villager.peruna.oracle": "Oracle",
+  "item.peruna.bronze_boat": "Bronze Boat",
+  "entity.peruna.bronze_boat": "Bronze Boat",
+  "entity.peruna.bronze_boat.fuel": "Fuel: %s:%s",
+  "entity.peruna.bronze_boat.no_fuel": "The autopilot needs fuel. Right-click the boat with coal or lava",
+  "entity.peruna.bronze_boat.autopilot_on": "Autopilot on. Hold a lodestone or Celestial Bronze Compass to steer for where it points",
+  "entity.peruna.bronze_boat.autopilot_off": "Autopilot off",
   "container.peruna.svarog_forge": "Svarog's Forge: %s gold each",
   "item.peruna.celestial_bronze_compass": "Celestial Bronze Compass",
   "item.peruna.celestial_bronze_compass.none": "No Sacred site nearby"
