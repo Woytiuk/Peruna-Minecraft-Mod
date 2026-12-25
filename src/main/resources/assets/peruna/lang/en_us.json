@@ -77,7 +77,7 @@
   "entity.peruna.bronze_boat": "Bronze Boat",
   "entity.peruna.bronze_boat.fuel": "Fuel: %s:%s",
   "entity.peruna.bronze_boat.no_fuel": "The autopilot needs fuel. Right-click the boat with coal or lava",
-  "entity.peruna.bronze_boat.autopilot_on": "Autopilot on. Hold a lodestone or Celestial Bronze Compass to steer for where it points",
+  "entity.peruna.bronze_boat.autopilot_on": "Autopilot on. A compass in your hand sets the course",
   "entity.peruna.bronze_boat.autopilot_off": "Autopilot off",
   "item.peruna.bronze_golem": "Bronze Golem",
   "entity.peruna.bronze_golem": "Bronze Golem",
