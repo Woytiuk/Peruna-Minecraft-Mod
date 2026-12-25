@@ -13,6 +13,12 @@ for k,v in S.items():                                   # air is only needed whe
     for p,q in list(v.items()):
         if q=='air' and p[1]>ground(p[0],p[2]): del v[p]
 W={p:q for v in S.values() for p,q in v.items()}
+for v in S.values():                                    # a chunk's plants can grow into the next one before its floors are laid, so sweep them off
+    for (x,y,z),q in list(v.items()):
+        if y==ground(x,z) and q.split('[')[0] not in('grass_block','moss_block','podzol','dirt','coarse_dirt','mud','farmland','water','air'):
+            for up in(1,2):
+                if (x,y+up,z) not in W: v[x,y+up,z]=W[x,y+up,z]='air'
+                else: break
 def at(p):
     if p in W: return W[p]
     return 'grass_block' if p[1]<=ground(p[0],p[2]) else 'air'
