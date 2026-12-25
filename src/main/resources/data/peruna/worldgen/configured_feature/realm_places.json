@@ -1,0 +1,1847 @@
+{
+  "type": "peruna:realm_places",
+  "config": {
+    "parts": [
+      {
+        "template": "peruna:realm/world_tree/0",
+        "pos": [
+          -40,
+          71,
+          -40
+        ]
+      },
+      {
+        "template": "peruna:realm/world_tree/1",
+        "pos": [
+          -40,
+          72,
+          8
+        ]
+      },
+      {
+        "template": "peruna:realm/world_tree/2",
+        "pos": [
+          8,
+          72,
+          -40
+        ]
+      },
+      {
+        "template": "peruna:realm/world_tree/3",
+        "pos": [
+          8,
+          72,
+          8
+        ]
+      },
+      {
+        "template": "peruna:realm/world_tree/4",
+        "pos": [
+          -37,
+          119,
+          -30
+        ]
+      },
+      {
+        "template": "peruna:realm/world_tree/5",
+        "pos": [
+          -38,
+          153,
+          8
+        ]
+      },
+      {
+        "template": "peruna:realm/world_tree/6",
+        "pos": [
+          8,
+          148,
+          -30
+        ]
+      },
+      {
+        "template": "peruna:realm/world_tree/7",
+        "pos": [
+          8,
+          154,
+          8
+        ]
+      },
+      {
+        "template": "peruna:realm/world_tree/8",
+        "pos": [
+          -37,
+          167,
+          -37
+        ]
+      },
+      {
+        "template": "peruna:realm/world_tree/9",
+        "pos": [
+          -33,
+          167,
+          8
+        ]
+      },
+      {
+        "template": "peruna:realm/world_tree/10",
+        "pos": [
+          8,
+          167,
+          -40
+        ]
+      },
+      {
+        "template": "peruna:realm/world_tree/11",
+        "pos": [
+          8,
+          167,
+          8
+        ]
+      },
+      {
+        "template": "peruna:realm/world_tree/12",
+        "pos": [
+          -16,
+          215,
+          -13
+        ]
+      },
+      {
+        "template": "peruna:realm/world_tree/13",
+        "pos": [
+          -11,
+          215,
+          8
+        ]
+      },
+      {
+        "template": "peruna:realm/world_tree/14",
+        "pos": [
+          8,
+          215,
+          -3
+        ]
+      },
+      {
+        "template": "peruna:realm/olympus/0",
+        "pos": [
+          -33,
+          146,
+          -173
+        ]
+      },
+      {
+        "template": "peruna:realm/olympus/1",
+        "pos": [
+          -29,
+          115,
+          -125
+        ]
+      },
+      {
+        "template": "peruna:realm/olympus/2",
+        "pos": [
+          -4,
+          99,
+          -77
+        ]
+      },
+      {
+        "template": "peruna:realm/olympus/3",
+        "pos": [
+          15,
+          146,
+          -169
+        ]
+      },
+      {
+        "template": "peruna:realm/olympus/4",
+        "pos": [
+          15,
+          146,
+          -125
+        ]
+      },
+      {
+        "template": "peruna:realm/olympus/5",
+        "pos": [
+          -29,
+          147,
+          -169
+        ]
+      },
+      {
+        "template": "peruna:realm/olympus/6",
+        "pos": [
+          -28,
+          147,
+          -125
+        ]
+      },
+      {
+        "template": "peruna:realm/olympus/7",
+        "pos": [
+          15,
+          147,
+          -169
+        ]
+      },
+      {
+        "template": "peruna:realm/olympus/8",
+        "pos": [
+          15,
+          147,
+          -125
+        ]
+      },
+      {
+        "template": "peruna:realm/pyramid/0",
+        "pos": [
+          105,
+          99,
+          -40
+        ]
+      },
+      {
+        "template": "peruna:realm/pyramid/1",
+        "pos": [
+          105,
+          100,
+          1
+        ]
+      },
+      {
+        "template": "peruna:realm/pyramid/2",
+        "pos": [
+          153,
+          100,
+          -47
+        ]
+      },
+      {
+        "template": "peruna:realm/pyramid/3",
+        "pos": [
+          153,
+          100,
+          1
+        ]
+      },
+      {
+        "template": "peruna:realm/celtic/0",
+        "pos": [
+          -177,
+          99,
+          -57
+        ]
+      },
+      {
+        "template": "peruna:realm/celtic/1",
+        "pos": [
+          -193,
+          99,
+          -9
+        ]
+      },
+      {
+        "template": "peruna:realm/celtic/2",
+        "pos": [
+          -163,
+          100,
+          39
+        ]
+      },
+      {
+        "template": "peruna:realm/celtic/3",
+        "pos": [
+          -145,
+          99,
+          -52
+        ]
+      },
+      {
+        "template": "peruna:realm/celtic/4",
+        "pos": [
+          -145,
+          99,
+          -9
+        ]
+      },
+      {
+        "template": "peruna:realm/celtic/5",
+        "pos": [
+          -145,
+          110,
+          39
+        ]
+      },
+      {
+        "template": "peruna:realm/library/0",
+        "pos": [
+          75,
+          100,
+          -134
+        ]
+      },
+      {
+        "template": "peruna:realm/library/1",
+        "pos": [
+          75,
+          99,
+          -86
+        ]
+      },
+      {
+        "template": "peruna:realm/perun_forest/0",
+        "pos": [
+          -165,
+          101,
+          66
+        ]
+      },
+      {
+        "template": "peruna:realm/perun_forest/1",
+        "pos": [
+          -174,
+          100,
+          109
+        ]
+      },
+      {
+        "template": "peruna:realm/perun_forest/2",
+        "pos": [
+          -166,
+          104,
+          157
+        ]
+      },
+      {
+        "template": "peruna:realm/perun_forest/3",
+        "pos": [
+          -126,
+          100,
+          61
+        ]
+      },
+      {
+        "template": "peruna:realm/perun_forest/4",
+        "pos": [
+          -126,
+          99,
+          109
+        ]
+      },
+      {
+        "template": "peruna:realm/perun_forest/5",
+        "pos": [
+          -126,
+          102,
+          157
+        ]
+      },
+      {
+        "template": "peruna:realm/perun_forest/6",
+        "pos": [
+          -78,
+          104,
+          78
+        ]
+      },
+      {
+        "template": "peruna:realm/perun_forest/7",
+        "pos": [
+          -78,
+          103,
+          109
+        ]
+      },
+      {
+        "template": "peruna:realm/perun_forest/8",
+        "pos": [
+          -78,
+          105,
+          157
+        ]
+      },
+      {
+        "template": "peruna:realm/baba_yaga/0",
+        "pos": [
+          70,
+          100,
+          84
+        ]
+      },
+      {
+        "template": "peruna:realm/baba_yaga/1",
+        "pos": [
+          72,
+          100,
+          132
+        ]
+      },
+      {
+        "template": "peruna:realm/baba_yaga/2",
+        "pos": [
+          118,
+          100,
+          87
+        ]
+      },
+      {
+        "template": "peruna:realm/baba_yaga/3",
+        "pos": [
+          118,
+          100,
+          132
+        ]
+      },
+      {
+        "template": "peruna:realm/arrival/0",
+        "pos": [
+          -13,
+          100,
+          192
+        ]
+      },
+      {
+        "template": "peruna:realm/palace/0",
+        "pos": [
+          -141,
+          102,
+          -151
+        ]
+      },
+      {
+        "template": "peruna:realm/palace/1",
+        "pos": [
+          -141,
+          101,
+          -103
+        ]
+      },
+      {
+        "template": "peruna:realm/palace/2",
+        "pos": [
+          -93,
+          100,
+          -150
+        ]
+      },
+      {
+        "template": "peruna:realm/palace/3",
+        "pos": [
+          -93,
+          101,
+          -103
+        ]
+      },
+      {
+        "template": "peruna:realm/zen/0",
+        "pos": [
+          171,
+          96,
+          50
+        ]
+      },
+      {
+        "template": "peruna:realm/zen/1",
+        "pos": [
+          171,
+          97,
+          98
+        ]
+      },
+      {
+        "template": "peruna:realm/zen/2",
+        "pos": [
+          219,
+          102,
+          50
+        ]
+      },
+      {
+        "template": "peruna:realm/zen/3",
+        "pos": [
+          219,
+          102,
+          98
+        ]
+      },
+      {
+        "template": "peruna:realm/zen/4",
+        "pos": [
+          217,
+          144,
+          52
+        ]
+      },
+      {
+        "template": "peruna:realm/zen/5",
+        "pos": [
+          219,
+          144,
+          52
+        ]
+      },
+      {
+        "template": "peruna:realm/colosseum/0",
+        "pos": [
+          153,
+          100,
+          -162
+        ]
+      },
+      {
+        "template": "peruna:realm/colosseum/1",
+        "pos": [
+          160,
+          100,
+          -114
+        ]
+      },
+      {
+        "template": "peruna:realm/colosseum/2",
+        "pos": [
+          201,
+          100,
+          -160
+        ]
+      },
+      {
+        "template": "peruna:realm/colosseum/3",
+        "pos": [
+          201,
+          100,
+          -114
+        ]
+      },
+      {
+        "template": "peruna:realm/labyrinth/0",
+        "pos": [
+          -145,
+          86,
+          23
+        ]
+      },
+      {
+        "template": "peruna:realm/labyrinth/1",
+        "pos": [
+          -97,
+          89,
+          38
+        ]
+      },
+      {
+        "template": "peruna:realm/land/0",
+        "pos": [
+          -208,
+          94,
+          -64
+        ]
+      },
+      {
+        "template": "peruna:realm/land/1",
+        "pos": [
+          -220,
+          94,
+          -48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/2",
+        "pos": [
+          -220,
+          94,
+          0
+        ]
+      },
+      {
+        "template": "peruna:realm/land/3",
+        "pos": [
+          -204,
+          95,
+          48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/4",
+        "pos": [
+          -196,
+          95,
+          181
+        ]
+      },
+      {
+        "template": "peruna:realm/land/5",
+        "pos": [
+          -199,
+          48,
+          192
+        ]
+      },
+      {
+        "template": "peruna:realm/land/6",
+        "pos": [
+          -192,
+          95,
+          -76
+        ]
+      },
+      {
+        "template": "peruna:realm/land/7",
+        "pos": [
+          -192,
+          94,
+          57
+        ]
+      },
+      {
+        "template": "peruna:realm/land/8",
+        "pos": [
+          -184,
+          94,
+          96
+        ]
+      },
+      {
+        "template": "peruna:realm/land/9",
+        "pos": [
+          -192,
+          94,
+          144
+        ]
+      },
+      {
+        "template": "peruna:realm/land/10",
+        "pos": [
+          -192,
+          95,
+          192
+        ]
+      },
+      {
+        "template": "peruna:realm/land/11",
+        "pos": [
+          -144,
+          94,
+          -73
+        ]
+      },
+      {
+        "template": "peruna:realm/land/12",
+        "pos": [
+          -106,
+          95,
+          -48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/13",
+        "pos": [
+          -96,
+          94,
+          -92
+        ]
+      },
+      {
+        "template": "peruna:realm/land/14",
+        "pos": [
+          -96,
+          94,
+          -48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/15",
+        "pos": [
+          58,
+          94,
+          -106
+        ]
+      },
+      {
+        "template": "peruna:realm/land/16",
+        "pos": [
+          59,
+          94,
+          -96
+        ]
+      },
+      {
+        "template": "peruna:realm/land/17",
+        "pos": [
+          72,
+          94,
+          -48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/18",
+        "pos": [
+          86,
+          94,
+          0
+        ]
+      },
+      {
+        "template": "peruna:realm/land/19",
+        "pos": [
+          96,
+          95,
+          40
+        ]
+      },
+      {
+        "template": "peruna:realm/land/20",
+        "pos": [
+          96,
+          94,
+          48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/21",
+        "pos": [
+          144,
+          95,
+          72
+        ]
+      },
+      {
+        "template": "peruna:realm/land/22",
+        "pos": [
+          156,
+          94,
+          96
+        ]
+      },
+      {
+        "template": "peruna:realm/land/23",
+        "pos": [
+          160,
+          94,
+          144
+        ]
+      },
+      {
+        "template": "peruna:realm/land/24",
+        "pos": [
+          176,
+          48,
+          192
+        ]
+      },
+      {
+        "template": "peruna:realm/land/25",
+        "pos": [
+          192,
+          48,
+          207
+        ]
+      },
+      {
+        "template": "peruna:realm/land/26",
+        "pos": [
+          -259,
+          122,
+          -117
+        ]
+      },
+      {
+        "template": "peruna:realm/land/27",
+        "pos": [
+          -273,
+          115,
+          -96
+        ]
+      },
+      {
+        "template": "peruna:realm/land/28",
+        "pos": [
+          -282,
+          112,
+          -48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/29",
+        "pos": [
+          -288,
+          104,
+          0
+        ]
+      },
+      {
+        "template": "peruna:realm/land/30",
+        "pos": [
+          -276,
+          104,
+          48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/31",
+        "pos": [
+          -266,
+          117,
+          96
+        ]
+      },
+      {
+        "template": "peruna:realm/land/32",
+        "pos": [
+          -242,
+          117,
+          144
+        ]
+      },
+      {
+        "template": "peruna:realm/land/33",
+        "pos": [
+          -199,
+          110,
+          -207
+        ]
+      },
+      {
+        "template": "peruna:realm/land/34",
+        "pos": [
+          -225,
+          120,
+          -180
+        ]
+      },
+      {
+        "template": "peruna:realm/land/35",
+        "pos": [
+          -240,
+          101,
+          -130
+        ]
+      },
+      {
+        "template": "peruna:realm/land/36",
+        "pos": [
+          -240,
+          96,
+          -96
+        ]
+      },
+      {
+        "template": "peruna:realm/land/37",
+        "pos": [
+          -240,
+          96,
+          -48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/38",
+        "pos": [
+          -240,
+          96,
+          0
+        ]
+      },
+      {
+        "template": "peruna:realm/land/39",
+        "pos": [
+          -240,
+          96,
+          48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/40",
+        "pos": [
+          -240,
+          102,
+          96
+        ]
+      },
+      {
+        "template": "peruna:realm/land/41",
+        "pos": [
+          -237,
+          96,
+          144
+        ]
+      },
+      {
+        "template": "peruna:realm/land/42",
+        "pos": [
+          -199,
+          96,
+          192
+        ]
+      },
+      {
+        "template": "peruna:realm/land/43",
+        "pos": [
+          -149,
+          107,
+          -246
+        ]
+      },
+      {
+        "template": "peruna:realm/land/44",
+        "pos": [
+          -192,
+          107,
+          -240
+        ]
+      },
+      {
+        "template": "peruna:realm/land/45",
+        "pos": [
+          -192,
+          105,
+          -188
+        ]
+      },
+      {
+        "template": "peruna:realm/land/46",
+        "pos": [
+          -192,
+          100,
+          -144
+        ]
+      },
+      {
+        "template": "peruna:realm/land/47",
+        "pos": [
+          -192,
+          96,
+          -96
+        ]
+      },
+      {
+        "template": "peruna:realm/land/48",
+        "pos": [
+          -192,
+          100,
+          -48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/49",
+        "pos": [
+          -192,
+          100,
+          2
+        ]
+      },
+      {
+        "template": "peruna:realm/land/50",
+        "pos": [
+          -192,
+          96,
+          48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/51",
+        "pos": [
+          -192,
+          96,
+          96
+        ]
+      },
+      {
+        "template": "peruna:realm/land/52",
+        "pos": [
+          -192,
+          96,
+          144
+        ]
+      },
+      {
+        "template": "peruna:realm/land/53",
+        "pos": [
+          -192,
+          96,
+          192
+        ]
+      },
+      {
+        "template": "peruna:realm/land/54",
+        "pos": [
+          -146,
+          102,
+          240
+        ]
+      },
+      {
+        "template": "peruna:realm/land/55",
+        "pos": [
+          -140,
+          106,
+          -264
+        ]
+      },
+      {
+        "template": "peruna:realm/land/56",
+        "pos": [
+          -144,
+          107,
+          -240
+        ]
+      },
+      {
+        "template": "peruna:realm/land/57",
+        "pos": [
+          -144,
+          105,
+          -192
+        ]
+      },
+      {
+        "template": "peruna:realm/land/58",
+        "pos": [
+          -144,
+          105,
+          -112
+        ]
+      },
+      {
+        "template": "peruna:realm/land/59",
+        "pos": [
+          -144,
+          96,
+          -91
+        ]
+      },
+      {
+        "template": "peruna:realm/land/60",
+        "pos": [
+          -137,
+          96,
+          -48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/61",
+        "pos": [
+          -136,
+          100,
+          0
+        ]
+      },
+      {
+        "template": "peruna:realm/land/62",
+        "pos": [
+          -144,
+          103,
+          60
+        ]
+      },
+      {
+        "template": "peruna:realm/land/63",
+        "pos": [
+          -143,
+          100,
+          108
+        ]
+      },
+      {
+        "template": "peruna:realm/land/64",
+        "pos": [
+          -144,
+          100,
+          144
+        ]
+      },
+      {
+        "template": "peruna:realm/land/65",
+        "pos": [
+          -144,
+          100,
+          192
+        ]
+      },
+      {
+        "template": "peruna:realm/land/66",
+        "pos": [
+          -144,
+          101,
+          240
+        ]
+      },
+      {
+        "template": "peruna:realm/land/67",
+        "pos": [
+          -96,
+          104,
+          -276
+        ]
+      },
+      {
+        "template": "peruna:realm/land/68",
+        "pos": [
+          -91,
+          102,
+          -238
+        ]
+      },
+      {
+        "template": "peruna:realm/land/69",
+        "pos": [
+          -96,
+          100,
+          -183
+        ]
+      },
+      {
+        "template": "peruna:realm/land/70",
+        "pos": [
+          -71,
+          98,
+          -125
+        ]
+      },
+      {
+        "template": "peruna:realm/land/71",
+        "pos": [
+          -96,
+          96,
+          -96
+        ]
+      },
+      {
+        "template": "peruna:realm/land/72",
+        "pos": [
+          -96,
+          96,
+          -48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/73",
+        "pos": [
+          -96,
+          100,
+          0
+        ]
+      },
+      {
+        "template": "peruna:realm/land/74",
+        "pos": [
+          -96,
+          100,
+          48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/75",
+        "pos": [
+          -96,
+          100,
+          96
+        ]
+      },
+      {
+        "template": "peruna:realm/land/76",
+        "pos": [
+          -96,
+          101,
+          144
+        ]
+      },
+      {
+        "template": "peruna:realm/land/77",
+        "pos": [
+          -96,
+          100,
+          192
+        ]
+      },
+      {
+        "template": "peruna:realm/land/78",
+        "pos": [
+          -96,
+          101,
+          240
+        ]
+      },
+      {
+        "template": "peruna:realm/land/79",
+        "pos": [
+          -42,
+          112,
+          -279
+        ]
+      },
+      {
+        "template": "peruna:realm/land/80",
+        "pos": [
+          -48,
+          100,
+          -239
+        ]
+      },
+      {
+        "template": "peruna:realm/land/81",
+        "pos": [
+          -48,
+          101,
+          -135
+        ]
+      },
+      {
+        "template": "peruna:realm/land/82",
+        "pos": [
+          -41,
+          100,
+          -93
+        ]
+      },
+      {
+        "template": "peruna:realm/land/83",
+        "pos": [
+          -48,
+          100,
+          -48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/84",
+        "pos": [
+          -48,
+          100,
+          0
+        ]
+      },
+      {
+        "template": "peruna:realm/land/85",
+        "pos": [
+          -48,
+          100,
+          48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/86",
+        "pos": [
+          -48,
+          98,
+          104
+        ]
+      },
+      {
+        "template": "peruna:realm/land/87",
+        "pos": [
+          -48,
+          96,
+          144
+        ]
+      },
+      {
+        "template": "peruna:realm/land/88",
+        "pos": [
+          -48,
+          100,
+          192
+        ]
+      },
+      {
+        "template": "peruna:realm/land/89",
+        "pos": [
+          -48,
+          102,
+          240
+        ]
+      },
+      {
+        "template": "peruna:realm/land/90",
+        "pos": [
+          0,
+          110,
+          -288
+        ]
+      },
+      {
+        "template": "peruna:realm/land/91",
+        "pos": [
+          0,
+          102,
+          -240
+        ]
+      },
+      {
+        "template": "peruna:realm/land/92",
+        "pos": [
+          39,
+          106,
+          -118
+        ]
+      },
+      {
+        "template": "peruna:realm/land/93",
+        "pos": [
+          0,
+          100,
+          -89
+        ]
+      },
+      {
+        "template": "peruna:realm/land/94",
+        "pos": [
+          0,
+          100,
+          -48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/95",
+        "pos": [
+          1,
+          100,
+          18
+        ]
+      },
+      {
+        "template": "peruna:realm/land/96",
+        "pos": [
+          0,
+          100,
+          48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/97",
+        "pos": [
+          0,
+          99,
+          96
+        ]
+      },
+      {
+        "template": "peruna:realm/land/98",
+        "pos": [
+          0,
+          100,
+          144
+        ]
+      },
+      {
+        "template": "peruna:realm/land/99",
+        "pos": [
+          0,
+          100,
+          192
+        ]
+      },
+      {
+        "template": "peruna:realm/land/100",
+        "pos": [
+          1,
+          101,
+          240
+        ]
+      },
+      {
+        "template": "peruna:realm/land/101",
+        "pos": [
+          48,
+          108,
+          -285
+        ]
+      },
+      {
+        "template": "peruna:realm/land/102",
+        "pos": [
+          48,
+          100,
+          -239
+        ]
+      },
+      {
+        "template": "peruna:realm/land/103",
+        "pos": [
+          52,
+          100,
+          -192
+        ]
+      },
+      {
+        "template": "peruna:realm/land/104",
+        "pos": [
+          48,
+          96,
+          -144
+        ]
+      },
+      {
+        "template": "peruna:realm/land/105",
+        "pos": [
+          48,
+          96,
+          -96
+        ]
+      },
+      {
+        "template": "peruna:realm/land/106",
+        "pos": [
+          48,
+          96,
+          -48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/107",
+        "pos": [
+          48,
+          96,
+          0
+        ]
+      },
+      {
+        "template": "peruna:realm/land/108",
+        "pos": [
+          48,
+          96,
+          48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/109",
+        "pos": [
+          48,
+          98,
+          96
+        ]
+      },
+      {
+        "template": "peruna:realm/land/110",
+        "pos": [
+          48,
+          96,
+          144
+        ]
+      },
+      {
+        "template": "peruna:realm/land/111",
+        "pos": [
+          48,
+          97,
+          192
+        ]
+      },
+      {
+        "template": "peruna:realm/land/112",
+        "pos": [
+          48,
+          100,
+          240
+        ]
+      },
+      {
+        "template": "peruna:realm/land/113",
+        "pos": [
+          99,
+          109,
+          -262
+        ]
+      },
+      {
+        "template": "peruna:realm/land/114",
+        "pos": [
+          108,
+          117,
+          -240
+        ]
+      },
+      {
+        "template": "peruna:realm/land/115",
+        "pos": [
+          96,
+          100,
+          -192
+        ]
+      },
+      {
+        "template": "peruna:realm/land/116",
+        "pos": [
+          96,
+          100,
+          -144
+        ]
+      },
+      {
+        "template": "peruna:realm/land/117",
+        "pos": [
+          96,
+          100,
+          -96
+        ]
+      },
+      {
+        "template": "peruna:realm/land/118",
+        "pos": [
+          96,
+          100,
+          -48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/119",
+        "pos": [
+          96,
+          96,
+          0
+        ]
+      },
+      {
+        "template": "peruna:realm/land/120",
+        "pos": [
+          96,
+          96,
+          48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/121",
+        "pos": [
+          96,
+          100,
+          96
+        ]
+      },
+      {
+        "template": "peruna:realm/land/122",
+        "pos": [
+          96,
+          96,
+          144
+        ]
+      },
+      {
+        "template": "peruna:realm/land/123",
+        "pos": [
+          96,
+          97,
+          192
+        ]
+      },
+      {
+        "template": "peruna:realm/land/124",
+        "pos": [
+          96,
+          102,
+          240
+        ]
+      },
+      {
+        "template": "peruna:realm/land/125",
+        "pos": [
+          144,
+          108,
+          -224
+        ]
+      },
+      {
+        "template": "peruna:realm/land/126",
+        "pos": [
+          144,
+          100,
+          -192
+        ]
+      },
+      {
+        "template": "peruna:realm/land/127",
+        "pos": [
+          144,
+          100,
+          -122
+        ]
+      },
+      {
+        "template": "peruna:realm/land/128",
+        "pos": [
+          144,
+          100,
+          -96
+        ]
+      },
+      {
+        "template": "peruna:realm/land/129",
+        "pos": [
+          144,
+          106,
+          41
+        ]
+      },
+      {
+        "template": "peruna:realm/land/130",
+        "pos": [
+          144,
+          96,
+          50
+        ]
+      },
+      {
+        "template": "peruna:realm/land/131",
+        "pos": [
+          144,
+          96,
+          96
+        ]
+      },
+      {
+        "template": "peruna:realm/land/132",
+        "pos": [
+          144,
+          96,
+          144
+        ]
+      },
+      {
+        "template": "peruna:realm/land/133",
+        "pos": [
+          144,
+          96,
+          192
+        ]
+      },
+      {
+        "template": "peruna:realm/land/134",
+        "pos": [
+          192,
+          105,
+          -217
+        ]
+      },
+      {
+        "template": "peruna:realm/land/135",
+        "pos": [
+          192,
+          100,
+          -172
+        ]
+      },
+      {
+        "template": "peruna:realm/land/136",
+        "pos": [
+          217,
+          100,
+          -144
+        ]
+      },
+      {
+        "template": "peruna:realm/land/137",
+        "pos": [
+          193,
+          100,
+          -27
+        ]
+      },
+      {
+        "template": "peruna:realm/land/138",
+        "pos": [
+          195,
+          101,
+          1
+        ]
+      },
+      {
+        "template": "peruna:realm/land/139",
+        "pos": [
+          192,
+          102,
+          48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/140",
+        "pos": [
+          192,
+          105,
+          96
+        ]
+      },
+      {
+        "template": "peruna:realm/land/141",
+        "pos": [
+          192,
+          102,
+          144
+        ]
+      },
+      {
+        "template": "peruna:realm/land/142",
+        "pos": [
+          192,
+          96,
+          192
+        ]
+      },
+      {
+        "template": "peruna:realm/land/143",
+        "pos": [
+          241,
+          108,
+          -144
+        ]
+      },
+      {
+        "template": "peruna:realm/land/144",
+        "pos": [
+          244,
+          103,
+          -96
+        ]
+      },
+      {
+        "template": "peruna:realm/land/145",
+        "pos": [
+          270,
+          106,
+          -46
+        ]
+      },
+      {
+        "template": "peruna:realm/land/146",
+        "pos": [
+          240,
+          107,
+          0
+        ]
+      },
+      {
+        "template": "peruna:realm/land/147",
+        "pos": [
+          240,
+          105,
+          48
+        ]
+      },
+      {
+        "template": "peruna:realm/land/148",
+        "pos": [
+          240,
+          105,
+          96
+        ]
+      },
+      {
+        "template": "peruna:realm/land/149",
+        "pos": [
+          240,
+          116,
+          144
+        ]
+      },
+      {
+        "template": "peruna:realm/land/150",
+        "pos": [
+          -264,
+          144,
+          -101
+        ]
+      },
+      {
+        "template": "peruna:realm/land/151",
+        "pos": [
+          -270,
+          144,
+          -96
+        ]
+      },
+      {
+        "template": "peruna:realm/land/152",
+        "pos": [
+          -174,
+          144,
+          -185
+        ]
+      },
+      {
+        "template": "peruna:realm/land/153",
+        "pos": [
+          -50,
+          144,
+          -237
+        ]
+      },
+      {
+        "template": "peruna:realm/land/154",
+        "pos": [
+          -56,
+          144,
+          -139
+        ]
+      },
+      {
+        "template": "peruna:realm/land/155",
+        "pos": [
+          -48,
+          144,
+          -238
+        ]
+      },
+      {
+        "template": "peruna:realm/land/156",
+        "pos": [
+          -48,
+          144,
+          -139
+        ]
+      },
+      {
+        "template": "peruna:realm/land/157",
+        "pos": [
+          4,
+          144,
+          -252
+        ]
+      },
+      {
+        "template": "peruna:realm/land/158",
+        "pos": [
+          20,
+          144,
+          -240
+        ]
+      },
+      {
+        "template": "peruna:realm/land/159",
+        "pos": [
+          64,
+          144,
+          -224
+        ]
+      },
+      {
+        "template": "peruna:realm/land/160",
+        "pos": [
+          49,
+          144,
+          -82
+        ]
+      },
+      {
+        "template": "peruna:realm/land/161",
+        "pos": [
+          132,
+          144,
+          -218
+        ]
+      },
+      {
+        "template": "peruna:realm/land/162",
+        "pos": [
+          149,
+          144,
+          -200
+        ]
+      },
+      {
+        "template": "peruna:realm/land/163",
+        "pos": [
+          148,
+          144,
+          -192
+        ]
+      }
+    ]
+  }
+}
