@@ -6,6 +6,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.BoatItem;
+import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -21,7 +22,7 @@ public final class BronzeBoats {
             id -> EntityType.Builder.<BronzeBoat>of(BronzeBoat::new, MobCategory.MISC).noLootTable().sized(1.375F, 0.5625F).eyeHeight(0.5625F)
                     .clientTrackingRange(10).build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
 
-    public static final DeferredItem<BoatItem> BRONZE_BOAT_ITEM = ITEMS.registerItem("bronze_boat",
+    public static final DeferredItem<Item> BRONZE_BOAT_ITEM = ITEMS.registerItem("bronze_boat",
             props -> new BoatItem(BRONZE_BOAT.get(), props.stacksTo(1)));
 
     public static void register(IEventBus modEventBus) {
