@@ -45,6 +45,11 @@ final class OracleTests {
             helper.assertTrue(trades.get(rank).length >= 2, Component.literal("two trades at level " + rank));
             for (var trade : trades.get(rank)) helper.assertTrue(trade.getOffer(villager, level.getRandom()) != null, Component.literal("a real offer"));
         }
+        helper.runAtTickTime(300, () -> {
+            var pos = ground.east(); var brain = villager.getBrain(); var path = villager.getNavigation().createPath(pos, 1);
+            Peruna.LOGGER.warn("DIAG state={} poi={} villager={} on={} below={} data={} potential={} activity={} path={} time={}", level.getBlockState(pos), level.getPoiManager().getType(pos), villager.position(), pos,
+                    level.getBlockState(villager.blockPosition().below()), villager.getVillagerData(), brain.getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.POTENTIAL_JOB_SITE), brain.getActiveNonCoreActivity(), path == null ? null : path.canReach(), level.getDayTime());
+        });
         helper.succeedWhen(() -> {
             helper.assertTrue(villager.getVillagerData().profession().is(Oracle.ORACLE.getKey()), Component.literal("takes the job"));
             helper.assertTrue(villager.getOffers().size() == 2, Component.literal("offers two trades"));
