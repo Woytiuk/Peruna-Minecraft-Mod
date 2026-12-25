@@ -39,7 +39,7 @@ final class ClientCheck {
             Peruna.LOGGER.info("CHECK title screen reached");
             var rules = new GameRules(WorldDataConfiguration.DEFAULT.enabledFeatures());
             var settings = new LevelSettings("check", GameType.CREATIVE, false, Difficulty.NORMAL, true, rules, WorldDataConfiguration.DEFAULT);
-            mc.createWorldOpenFlows().createFreshLevel("check", settings, new WorldOptions(5, true, false), WorldPresets::createFlatWorldDimensions, mc.screen);
+            mc.createWorldOpenFlows().createFreshLevel("check", settings, new WorldOptions(5, false, false), WorldPresets::createFlatWorldDimensions, mc.screen);
         }
         if (mc.player == null || mc.level == null) return;
         if (wait-- > 0) return;

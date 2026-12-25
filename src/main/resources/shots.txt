@@ -3,25 +3,11 @@ gamerule doMobSpawning false
 gamerule doWeatherCycle false
 gamerule sendCommandFeedback false
 time set 5000
-hide on
-fill -20 -61 4 20 -61 30 water
-fill -20 -60 -20 20 -40 3 air
-summon peruna:bronze_boat 0 -60 8 {Rotation:[60f,0f]}
-summon villager 6 -60 1 {VillagerData:{profession:"peruna:oracle",level:3,type:"minecraft:plains"},NoAI:1b,Rotation:[180f,0f]}
-setblock 8 -60 1 peruna:altar[god=svarog]
-setblock 4 -60 1 peruna:bronze_block
-tp @s 3 -58 -3 facing 3 -60 4
-wait 80
-shot boat_oracle
-summon armor_stand -2 -60 1 {ShowArms:1b,NoBasePlate:1b,Rotation:[180f,0f],equipment:{head:{id:"peruna:bronze_helmet"},chest:{id:"peruna:bronze_chestplate"},legs:{id:"peruna:bronze_leggings"},feet:{id:"peruna:bronze_boots"},mainhand:{id:"peruna:perun_axe"}}}
-summon armor_stand -4 -60 1 {ShowArms:1b,NoBasePlate:1b,Rotation:[180f,0f],equipment:{head:{id:"peruna:celestial_bronze_helmet"},chest:{id:"peruna:celestial_bronze_chestplate"},legs:{id:"peruna:celestial_bronze_leggings"},feet:{id:"peruna:celestial_bronze_boots"},mainhand:{id:"peruna:svarog_hammer"}}}
-summon armor_stand -6 -60 1 {ShowArms:1b,NoBasePlate:1b,Rotation:[180f,0f],equipment:{head:{id:"peruna:poseidon_helmet"},chest:{id:"peruna:poseidon_chestplate"},legs:{id:"peruna:poseidon_leggings"},feet:{id:"peruna:poseidon_boots"},mainhand:{id:"peruna:poseidon_trident"}}}
-tp @s -4 -59 -3 facing -4 -59 1
-wait 40
-shot armour
+kill @e[type=slime]
+fill -30 -61 4 30 -61 60 water
 tp @s 0 -60 -10 facing 0 -58 -20
 item replace entity @s weapon.mainhand with peruna:perun_axe
-wait 30
+wait 40
 shot hold_axe
 item replace entity @s weapon.mainhand with peruna:poseidon_trident
 wait 30
@@ -29,3 +15,58 @@ shot hold_trident
 item replace entity @s weapon.mainhand with peruna:svarog_hammer
 wait 30
 shot hold_hammer
+camera THIRD_PERSON_FRONT
+wait 10
+shot third_hammer
+item replace entity @s weapon.mainhand with peruna:perun_axe
+wait 30
+shot third_axe
+camera FIRST_PERSON
+item replace entity @s weapon.mainhand with air
+summon peruna:bronze_golem 0 -60 -14 {Rotation:[0f,0f],NoAI:1b}
+summon peruna:bronze_golem 2 -60 -14 {Rotation:[-140f,0f],NoAI:1b}
+tp @s 0.6 -60 -11 facing 0.6 -59.3 -14
+wait 30
+shot golem
+kill @e[type=peruna:bronze_golem]
+setblock 2 -60 -13 chest
+give @s peruna:bronze_golem
+item replace entity @s weapon.mainhand with peruna:bronze_golem
+tp @s 0.5 -60 -11 facing 0.5 -61 -13
+wait 10
+click
+wait 20
+item replace entity @s weapon.mainhand with air
+tp @s ~ ~ ~ facing entity @e[type=peruna:bronze_golem,limit=1] eyes
+wait 10
+click
+wait 20
+shot golem_menu
+close
+tp @s 0 -58 -3 facing 0 -58 10
+summon peruna:bronze_boat 0 -60 8 {Rotation:[0f,0f]}
+wait 20
+ride @s mount @e[type=peruna:bronze_boat,limit=1]
+wait 10
+forward on
+wait 40
+log rowing_no_fuel
+forward off
+wait 40
+data merge entity @e[type=peruna:bronze_boat,limit=1] {fuel:6000}
+wait 5
+forward on
+wait 30
+log rowing_with_fuel
+camera THIRD_PERSON_BACK
+wait 5
+shot boat_fast
+forward off
+wait 50
+log stopped
+jump on
+wait 5
+jump off
+wait 30
+log autopilot
+shot boat_autopilot
