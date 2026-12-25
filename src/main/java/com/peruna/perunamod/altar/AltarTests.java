@@ -1,6 +1,7 @@
 package com.peruna.perunamod.altar;
 
 import com.peruna.perunamod.Peruna;
+import com.peruna.perunamod.util.TestLand;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -33,7 +34,7 @@ final class AltarTests {
             DeferredRegister.create(Registries.TEST_FUNCTION, Peruna.MODID);
 
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> SACRIFICES =
-            FUNCTIONS.register("altar_sacrifices", () -> AltarTests::sacrifices);
+            FUNCTIONS.register("altar_sacrifices", () -> TestLand.around(AltarTests::sacrifices)); // wheat pops off without light
 
     static void register(IEventBus modEventBus) {
         FUNCTIONS.register(modEventBus);
