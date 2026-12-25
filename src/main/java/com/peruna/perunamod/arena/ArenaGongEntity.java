@@ -40,6 +40,7 @@ public class ArenaGongEntity extends BlockEntity {
     private static final int SPAWN_DISTANCE = 8;
     private static final int BREAK_BETWEEN_WAVES = 20 * 4;
     private static final int GIVE_UP_AFTER = 20 * 10;
+    // shortcut: breaking the gong and putting it back skips the rest; save the time in the level if arenas become too easy a source of Logos
     private static final int REST = 20 * 60 * 20; // a Minecraft day
 
     /** The wave being fought, counting from 1, or 0 when there is no fight. */
