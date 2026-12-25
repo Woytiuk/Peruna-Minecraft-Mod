@@ -1,0 +1,25 @@
+{
+  "gem": "minecraft:diamond_block",
+  "colour": 16773754,
+  "damage": 8,
+  "damage_type": "minecraft:lightning_bolt",
+  "curse": [
+    {
+      "id": "minecraft:glowing",
+      "duration": 200,
+      "amplifier": 0
+    }
+  ],
+  "ward": [
+    {
+      "id": "minecraft:haste",
+      "duration": 900,
+      "amplifier": 1
+    },
+    {
+      "id": "minecraft:strength",
+      "duration": 900,
+      "amplifier": 0
+    }
+  ]
+}

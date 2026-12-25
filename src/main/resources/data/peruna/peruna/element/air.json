@@ -1,0 +1,31 @@
+{
+  "gem": "minecraft:amethyst_block",
+  "colour": 14676976,
+  "damage": 3,
+  "damage_type": "minecraft:indirect_magic",
+  "push": 2.5,
+  "curse": [
+    {
+      "id": "minecraft:levitation",
+      "duration": 20,
+      "amplifier": 3
+    }
+  ],
+  "ward": [
+    {
+      "id": "minecraft:speed",
+      "duration": 900,
+      "amplifier": 1
+    },
+    {
+      "id": "minecraft:jump_boost",
+      "duration": 900,
+      "amplifier": 1
+    },
+    {
+      "id": "minecraft:slow_falling",
+      "duration": 900,
+      "amplifier": 0
+    }
+  ]
+}

@@ -56,7 +56,7 @@ public final class GodWeapons {
     }
 
     /** Hurts everything alive around a point except the attacker, their pets and team, and armour stands. */
-    static void hurtAround(ServerLevel level, Player attacker, Vec3 centre, double radius, ResourceKey<DamageType> type, float damage, Consumer<LivingEntity> onHurt) {
+    public static void hurtAround(ServerLevel level, Player attacker, Vec3 centre, double radius, ResourceKey<DamageType> type, float damage, Consumer<LivingEntity> onHurt) {
         var source = new DamageSource(level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(type), attacker);
         for (var target : level.getEntitiesOfClass(LivingEntity.class, new AABB(centre, centre).inflate(radius))) {
             if (target == attacker || target.isAlliedTo(attacker) || target instanceof ArmorStand) continue;

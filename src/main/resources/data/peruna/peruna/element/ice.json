@@ -1,0 +1,26 @@
+{
+  "gem": "minecraft:lapis_block",
+  "colour": 9426175,
+  "damage": 4,
+  "damage_type": "minecraft:freeze",
+  "freeze": 100,
+  "curse": [
+    {
+      "id": "minecraft:slowness",
+      "duration": 100,
+      "amplifier": 4
+    },
+    {
+      "id": "minecraft:mining_fatigue",
+      "duration": 100,
+      "amplifier": 1
+    }
+  ],
+  "ward": [
+    {
+      "id": "minecraft:resistance",
+      "duration": 600,
+      "amplifier": 0
+    }
+  ]
+}

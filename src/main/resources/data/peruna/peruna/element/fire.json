@@ -1,0 +1,14 @@
+{
+  "gem": "minecraft:redstone_block",
+  "colour": 16742942,
+  "damage": 5,
+  "damage_type": "minecraft:in_fire",
+  "burn": 6,
+  "ward": [
+    {
+      "id": "minecraft:fire_resistance",
+      "duration": 1800,
+      "amplifier": 0
+    }
+  ]
+}

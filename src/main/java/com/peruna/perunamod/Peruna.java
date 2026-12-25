@@ -12,6 +12,7 @@ import com.peruna.perunamod.item.ModArmour;
 import com.peruna.perunamod.item.ModCreativeModTabs;
 import com.peruna.perunamod.item.ModItems;
 import com.peruna.perunamod.item.ModTools;
+import com.peruna.perunamod.magic.Magic;
 import com.peruna.perunamod.oracle.Oracle;
 import com.peruna.perunamod.realm.SacredOak;
 import com.peruna.perunamod.sacredsite.SacredSite;
@@ -45,6 +46,7 @@ public class Peruna {
         BronzeBoats.register(modEventBus);
         BronzeGolems.register(modEventBus);
         Heroes.register(modEventBus);
+        Magic.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
     }
