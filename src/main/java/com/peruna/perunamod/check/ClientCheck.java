@@ -31,6 +31,15 @@ final class ClientCheck {
     private static int at, wait = 100;
     private static boolean started;
 
+    private static String[] found = {"0", "0"};
+
+    @SubscribeEvent
+    static void chat(net.neoforged.neoforge.client.event.ClientChatReceivedEvent event) {
+        var m = java.util.regex.Pattern.compile("\\[(-?\\d+), [^,]+, (-?\\d+)\\]").matcher(event.getMessage().getString());
+        Peruna.LOGGER.info("CHECK chat: {}", event.getMessage().getString());
+        if (m.find()) found = new String[] {m.group(1), m.group(2)};
+    }
+
     @SubscribeEvent
     static void tick(ClientTickEvent.Post event) throws Exception {
         var mc = Minecraft.getInstance();
@@ -39,7 +48,7 @@ final class ClientCheck {
             Peruna.LOGGER.info("CHECK title screen reached");
             var rules = new GameRules(WorldDataConfiguration.DEFAULT.enabledFeatures());
             var settings = new LevelSettings("check", GameType.CREATIVE, false, Difficulty.NORMAL, true, rules, WorldDataConfiguration.DEFAULT);
-            mc.createWorldOpenFlows().createFreshLevel("check", settings, new WorldOptions(5, false, false), WorldPresets::createFlatWorldDimensions, mc.screen);
+            mc.createWorldOpenFlows().createFreshLevel("check", settings, new WorldOptions(5, true, false), WorldPresets::createNormalWorldDimensions, mc.screen);
         }
         if (mc.player == null || mc.level == null) return;
         if (wait-- > 0) return;
@@ -58,6 +67,7 @@ final class ClientCheck {
             case "talk" -> { for (var e : mc.level.entitiesForRendering()) if (net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString().equals(line[1]) && e.distanceTo(mc.player) < 6) { mc.gameMode.interact(mc.player, e, net.minecraft.world.InteractionHand.MAIN_HAND); break; } wait = 10; }
             case "slot" -> { mc.gameMode.handleInventoryMouseClick(mc.player.containerMenu.containerId, Integer.parseInt(line[1]), 0, net.minecraft.world.inventory.ClickType.PICKUP, mc.player); wait = 10; }
             case "fly" -> { mc.player.getAbilities().flying = true; mc.player.onUpdateAbilities(); mc.player.setDeltaMovement(0, 0, 0); }
+            case "goto" -> { var v = line[1].split(" "); mc.player.connection.sendCommand("execute positioned " + (Integer.parseInt(found[0]) + Integer.parseInt(v[0])) + " 0 " + (Integer.parseInt(found[1]) + Integer.parseInt(v[2])) + " positioned over motion_blocking_no_leaves run tp @s ~ ~" + v[1] + " ~"); wait = 5; }
             case "jump" -> mc.options.keyJump.setDown(line[1].equals("on"));
             case "forward" -> mc.options.keyUp.setDown(line[1].equals("on"));
             case "log" -> Peruna.LOGGER.info("CHECK {} at {} vehicle {} speed {} screen {}", line[1], mc.player.position(), mc.player.getVehicle(), mc.player.getVehicle() == null ? 0 : mc.player.getVehicle().getDeltaMovement().horizontalDistance(), mc.screen);

@@ -1,72 +1,69 @@
 gamerule doMobSpawning false
 gamerule doDaylightCycle false
 gamerule doWeatherCycle false
-gamerule sendCommandFeedback false
 time set 3000
-wait 60
+wait 40
 hide on
 gamemode spectator
-execute in peruna:divine_realm run tp @s 150 142 -85
+locate structure peruna:hero_camp/heracles
+wait 100
+goto 8 9 -9
 fly
-look -135 28
-wait 400
+look 40 32
+wait 260
 fly
-look -135 28
-wait 5
-shot colosseum
-execute in peruna:divine_realm run tp @s 188 106 -114
+look 40 32
+goto 8 9 -9
 fly
-look 180 -4
+look 40 32
 wait 60
+shot wild_heracles
+locate structure peruna:hero_camp/ilya
+wait 100
+goto 8 9 -9
 fly
-look 180 -4
-wait 5
-shot arena
-execute in peruna:divine_realm run tp @s -78 103 46.5
+look 40 32
+wait 260
 fly
-look 90 28
-wait 300
+look 40 32
+goto 8 9 -9
 fly
-look 90 28
-wait 5
-shot labyrinth_stair
-execute in peruna:divine_realm run tp @s -119 91 51
-fly
-look 140 18
+look 40 32
 wait 60
+shot wild_ilya
+locate structure peruna:hero_camp/odysseus
+wait 100
+goto 8 9 -9
 fly
-look 140 18
-wait 5
-shot minotaur_hall
-execute in peruna:divine_realm run tp @s -101.5 88.5 46.5
+look 40 32
+wait 260
 fly
-look 20 8
-wait 40
+look 40 32
+goto 8 9 -9
 fly
-look 20 8
-wait 5
-shot maze
-execute in peruna:divine_realm run tp @s 0 106 224
+look 40 32
+wait 60
+shot wild_odysseus
+locate structure peruna:hero_camp/cu_chulainn
+wait 100
+goto 8 9 -9
 fly
-look 180 2
-wait 300
+look 40 32
+wait 260
 fly
-look 180 2
-wait 5
-shot arrival
-execute in peruna:divine_realm run tp @s 0 130 -52
+look 40 32
+goto 8 9 -9
 fly
-look 180 -8
-wait 300
+look 40 32
+wait 60
+shot wild_cu_chulainn
+locate structure peruna:sacred_site
+wait 200
+tp @s 0 200 0
+wait 100
+place structure peruna:sacred_site 0 150 0
+wait 60
+tp @s 0 210 0
 fly
-look 180 -8
-wait 5
-shot olympus
-execute in peruna:divine_realm run tp @s 70 150 70
-fly
-look 135 -5
-wait 250
-fly
-look 135 -5
-wait 5
-shot world_tree
+execute as @s at @e[type=item_frame,limit=1] run say none
+log here
