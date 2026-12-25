@@ -1,41 +1,51 @@
 gamerule doMobSpawning false
 gamerule doDaylightCycle false
 gamerule doWeatherCycle false
-time set 3000
-gamerule sendCommandFeedback true
+gamerule sendCommandFeedback false
+time set 4000
 wait 40
+execute in peruna:divine_realm run tp @s 188 106 -122
+fly
+wait 400
+execute in peruna:divine_realm run summon armor_stand 185 101 -126 {ShowArms:1b,NoBasePlate:1b,Rotation:[0f,0f],equipment:{head:{id:"peruna:ra_helmet"},chest:{id:"peruna:ra_chestplate"},legs:{id:"peruna:ra_leggings"},feet:{id:"peruna:ra_boots"}}}
+execute in peruna:divine_realm run summon armor_stand 188 101 -126 {ShowArms:1b,NoBasePlate:1b,Rotation:[0f,0f],equipment:{head:{id:"peruna:khonsu_helmet"},chest:{id:"peruna:khonsu_chestplate"},legs:{id:"peruna:khonsu_leggings"},feet:{id:"peruna:khonsu_boots"}}}
+execute in peruna:divine_realm run summon armor_stand 191 101 -126 {ShowArms:1b,NoBasePlate:1b,Rotation:[0f,0f],equipment:{head:{id:"peruna:loki_helmet"},chest:{id:"peruna:loki_chestplate"},legs:{id:"peruna:loki_leggings"},feet:{id:"peruna:loki_boots"}}}
 hide on
-gamemode spectator
-locate structure peruna:hero_camp/heracles
+execute in peruna:divine_realm run tp @s 188.5 101.6 -121.5
+fly
+look 180 6
+wait 30
+shot gods_front
+execute in peruna:divine_realm run tp @s 192.5 102 -130.2
+fly
+look 48 8
+wait 30
+shot gods_back
+execute in peruna:divine_realm run kill @e[type=armor_stand]
+execute in peruna:divine_realm run tp @s 188.5 101 -127.5
+look 180 20
+wait 20
+shot gong
+hide off
+gamemode survival
+effect give @s resistance infinite 4 true
+item replace entity @s armor.head with peruna:ra_helmet
+item replace entity @s armor.chest with peruna:ra_chestplate
+item replace entity @s armor.legs with peruna:ra_leggings
+item replace entity @s armor.feet with peruna:ra_boots
+time set 6000
 wait 60
-near 130
-wait 240
-seek minecraft:campfire 9 8 -10
-shot wild_heracles
-locate structure peruna:hero_camp/ilya
-wait 60
-near 130
-wait 240
-seek minecraft:campfire 9 8 -10
-shot wild_ilya
-locate structure peruna:hero_camp/odysseus
-wait 60
-near 130
-wait 240
-seek minecraft:campfire 9 8 -10
-shot wild_odysseus
-locate structure peruna:hero_camp/cu_chulainn
-wait 60
-near 130
-wait 240
-seek minecraft:campfire 9 8 -10
-shot wild_cu_chulainn
-near 130
-locate structure peruna:sacred_site
-wait 100
-near 130
-wait 300
-seek peruna:altar 22 14 -26
-shot site_out
-seek peruna:altar 5 3.5 -8
-shot site_in
+execute in peruna:divine_realm run tp @s 188.5 101 -129.4
+look 180 25
+wait 10
+click
+wait 40
+execute in peruna:divine_realm run tp @s 188.5 101 -120
+look 180 4
+camera THIRD_PERSON_BACK
+wait 30
+shot fight
+camera FIRST_PERSON
+look 150 5
+wait 5
+shot fight_first
