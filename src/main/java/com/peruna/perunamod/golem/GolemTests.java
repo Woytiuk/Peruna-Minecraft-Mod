@@ -25,7 +25,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 final class GolemTests {
     private static final DeferredRegister<Consumer<GameTestHelper>> FUNCTIONS = DeferredRegister.create(Registries.TEST_FUNCTION, Peruna.MODID);
     private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> MINES_AND_STORES =
-            FUNCTIONS.register("golem_mines_and_stores", () -> TestLand.around(GolemTests::minesAndStores));
+            FUNCTIONS.register("golem_mines_and_stores", () -> GolemTests::minesAndStores);
 
     static void register(IEventBus modEventBus) {
         FUNCTIONS.register(modEventBus);
@@ -42,7 +42,9 @@ final class GolemTests {
     // and leaves alone the ore behind planks, the ore behind lava and the ore it wasn't asked for.
     private static void minesAndStores(GameTestHelper helper) {
         var level = helper.getLevel();
-        var start = helper.absolutePos(BlockPos.ZERO).above(2);
+        // far from its own arena: the arenas stand side by side, and this much stone would bury the other tests
+        var start = helper.absolutePos(BlockPos.ZERO).offset(0, 2, 64);
+        TestLand.load(level, start);
         for (var pos : BlockPos.betweenClosed(start.offset(-8, -6, -8), start.offset(8, 6, 8))) level.setBlockAndUpdate(pos, Blocks.STONE.defaultBlockState());
         for (var pos : BlockPos.betweenClosed(start.offset(-1, 0, -1), start.offset(1, 2, 1))) level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
         var chest = start.offset(-1, 0, 0);
