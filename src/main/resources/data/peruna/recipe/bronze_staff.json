@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "peruna:bronze",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "B B",
+    " S ",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "peruna:bronze_staff"
+  }
+}

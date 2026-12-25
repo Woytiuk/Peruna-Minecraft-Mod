@@ -9,6 +9,9 @@ import com.peruna.perunamod.godarmour.GodArmour;
 import com.peruna.perunamod.godarmour.GodWeapons;
 import com.peruna.perunamod.realm.SacredOak;
 import com.peruna.perunamod.sacredsite.SacredSite;
+import com.peruna.perunamod.boat.BronzeBoats;
+import com.peruna.perunamod.golem.BronzeGolems;
+import com.peruna.perunamod.magic.Magic;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -80,6 +83,14 @@ public class ModCreativeModTabs {
                         output.accept(SacredOak.PLANKS);
                         output.accept(SacredOak.LEAVES);
                         output.accept(SacredOak.SAPLING);
+                        //Boats and helpers
+                        output.accept(BronzeBoats.BRONZE_BOAT_ITEM);
+                        output.accept(BronzeGolems.BRONZE_GOLEM_ITEM);
+                        //Magic
+                        output.accept(Magic.GEM_CARVER);
+                        output.accept(Magic.BRONZE_STAFF);
+                        output.accept(Magic.CELESTIAL_BRONZE_STAFF);
+                        Magic.addGems(itemDisplayParameters.holders(), output);
                     })).build());
 
     public static void register(IEventBus eventBus){

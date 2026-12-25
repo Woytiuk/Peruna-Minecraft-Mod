@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "peruna:bronze",
+    "F": "minecraft:flint",
+    "S": "minecraft:smooth_stone"
+  },
+  "pattern": [
+    "BFB",
+    "SSS",
+    "S S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "peruna:gem_carver"
+  }
+}

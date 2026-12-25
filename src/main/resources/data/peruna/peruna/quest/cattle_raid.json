@@ -1,0 +1,25 @@
+{
+  "hero": "cu_chulainn",
+  "order": 2,
+  "bring": [
+    {
+      "ingredient": "minecraft:beef",
+      "count": 16
+    },
+    {
+      "ingredient": "minecraft:leather",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "peruna:ambrosia",
+      "count": 4
+    },
+    {
+      "id": "peruna:logos",
+      "count": 1
+    }
+  ],
+  "xp": 100
+}

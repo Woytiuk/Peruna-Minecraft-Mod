@@ -1,0 +1,19 @@
+{
+  "hero": "odysseus",
+  "order": 2,
+  "defeat": {
+    "mobs": "minecraft:drowned",
+    "count": 10
+  },
+  "rewards": [
+    {
+      "id": "minecraft:nautilus_shell",
+      "count": 4
+    },
+    {
+      "id": "peruna:logos",
+      "count": 1
+    }
+  ],
+  "xp": 120
+}

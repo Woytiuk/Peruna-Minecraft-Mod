@@ -168,6 +168,12 @@ final class GodArmourTests {
         helper.assertTrue(pig.getHealth() == pig.getMaxHealth() - 4, Component.literal("the strike hurts"));
         helper.assertTrue(perunsPig.getHealth() == perunsPig.getMaxHealth(), Component.literal("not through Perun's set"));
 
+        var horse = helper.spawn(EntityType.HORSE, BlockPos.ZERO);
+        horse.tameWithName(player);
+        GodWeapons.hurtAround(level, player, horse.position(), 3, DamageTypes.PLAYER_ATTACK, 4, struck -> {});
+        helper.assertTrue(horse.getHealth() == horse.getMaxHealth(), Component.literal("your own horse is spared"));
+        horse.discard();
+
         var sheep = helper.spawn(EntityType.SHEEP, BlockPos.ZERO);
         player.setOnGround(true);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(GodWeapons.SVAROG_HAMMER.get()));
@@ -176,6 +182,9 @@ final class GodArmourTests {
         helper.assertTrue(player.getHealth() == health && !player.isOnFire(), Component.literal("nothing hurts the one who called it"));
 
         var trident = new ItemStack(GodWeapons.POSEIDON_TRIDENT.get());
+        trident.hurtEnemy(sheep, player);
+        trident.postHurtEnemy(sheep, player);
+        helper.assertTrue(trident.getDamageValue() == 1, Component.literal("hitting wears it down"));
         helper.assertTrue(!trident.isEnchanted() && EnchantmentHelper.getTridentReturnToOwnerAcceleration(level, trident, player) == 3, Component.literal("the trident returns"));
         helper.succeed();
     }

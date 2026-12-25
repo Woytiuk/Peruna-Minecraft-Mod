@@ -24,3 +24,5 @@ runs
 run-data
 
 repo
+# pictures and downloads the realm tools make
+tools/realm/cache
