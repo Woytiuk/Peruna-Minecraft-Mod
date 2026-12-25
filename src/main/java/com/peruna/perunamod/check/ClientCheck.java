@@ -1,0 +1,76 @@
+package com.peruna.perunamod.check;
+
+import com.peruna.perunamod.Peruna;
+import java.awt.Color;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.InputStreamReader;
+import java.io.BufferedReader;
+import java.util.List;
+import javax.imageio.ImageIO;
+import net.minecraft.client.CameraType;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.LevelSettings;
+import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.world.level.levelgen.WorldOptions;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+
+/** Scratch only: plays check/shots.txt in a flat world and saves pictures. */
+@EventBusSubscriber(modid = Peruna.MODID, value = Dist.CLIENT)
+final class ClientCheck {
+    private static List<String> lines;
+    private static int at, wait = 100;
+    private static boolean started;
+
+    @SubscribeEvent
+    static void tick(ClientTickEvent.Post event) throws Exception {
+        var mc = Minecraft.getInstance();
+        if (!started && mc.screen instanceof TitleScreen) {
+            started = true;
+            Peruna.LOGGER.info("CHECK title screen reached");
+            var rules = new GameRules(WorldDataConfiguration.DEFAULT.enabledFeatures());
+            var settings = new LevelSettings("check", GameType.CREATIVE, false, Difficulty.NORMAL, true, rules, WorldDataConfiguration.DEFAULT);
+            mc.createWorldOpenFlows().createFreshLevel("check", settings, new WorldOptions(5, true, false), WorldPresets::createFlatWorldDimensions, mc.screen);
+        }
+        if (mc.player == null || mc.level == null) return;
+        if (wait-- > 0) return;
+        wait = 0;
+        if (lines == null) try (var in = new BufferedReader(new InputStreamReader(ClientCheck.class.getResourceAsStream("/shots.txt")))) { lines = in.lines().filter(l -> !l.isBlank()).toList(); }
+        if (at >= lines.size()) { Peruna.LOGGER.info("CHECK done"); mc.stop(); return; }
+        String[] line = lines.get(at++).split(" ", 2);
+        switch (line[0]) {
+            case "wait" -> wait = Integer.parseInt(line[1]);
+            case "hide" -> mc.options.hideGui = line[1].equals("on");
+            case "camera" -> mc.options.setCameraType(CameraType.valueOf(line[1]));
+            case "close" -> mc.setScreen(null);
+            case "use" -> { mc.gameMode.useItem(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND); wait = 2; }
+            case "click" -> { if (mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit) mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, hit); else if (mc.hitResult instanceof net.minecraft.world.phys.EntityHitResult hit) mc.gameMode.interact(mc.player, hit.getEntity(), net.minecraft.world.InteractionHand.MAIN_HAND); Peruna.LOGGER.info("CHECK clicked {}", mc.hitResult.getType()); wait = 2; }
+            case "jump" -> mc.options.keyJump.setDown(line[1].equals("on"));
+            case "forward" -> mc.options.keyUp.setDown(line[1].equals("on"));
+            case "log" -> Peruna.LOGGER.info("CHECK {} at {} vehicle {} speed {} screen {}", line[1], mc.player.position(), mc.player.getVehicle(), mc.player.getVehicle() == null ? 0 : mc.player.getVehicle().getDeltaMovement().horizontalDistance(), mc.screen);
+            case "shot" -> {
+                String name = line[1];
+                Screenshot.takeScreenshot(mc.getMainRenderTarget(), image -> {
+                    try (image) {
+                        var out = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_RGB);
+                        for (int x = 0; x < out.getWidth(); x++) for (int y = 0; y < out.getHeight(); y++) out.setRGB(x, y, image.getPixel(x, y) & 0xFFFFFF);
+                        new File("shots").mkdirs();
+                        ImageIO.write(out, "jpg", new File("shots/" + name + ".jpg"));
+                        Peruna.LOGGER.info("CHECK shot {}", name);
+                    } catch (Exception e) { Peruna.LOGGER.error("CHECK shot failed", e); }
+                });
+                wait = 5;
+            }
+            default -> mc.player.connection.sendCommand(String.join(" ", line));
+        }
+    }
+}

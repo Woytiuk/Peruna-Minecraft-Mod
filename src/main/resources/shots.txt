@@ -1,0 +1,31 @@
+gamerule doDaylightCycle false
+gamerule doMobSpawning false
+gamerule doWeatherCycle false
+gamerule sendCommandFeedback false
+time set 5000
+hide on
+fill -20 -61 4 20 -61 30 water
+fill -20 -60 -20 20 -40 3 air
+summon peruna:bronze_boat 0 -60 8 {Rotation:[60f,0f]}
+summon villager 6 -60 1 {VillagerData:{profession:"peruna:oracle",level:3,type:"minecraft:plains"},NoAI:1b,Rotation:[180f,0f]}
+setblock 8 -60 1 peruna:altar[god=svarog]
+setblock 4 -60 1 peruna:bronze_block
+tp @s 3 -58 -3 facing 3 -60 4
+wait 80
+shot boat_oracle
+summon armor_stand -2 -60 1 {ShowArms:1b,NoBasePlate:1b,Rotation:[180f,0f],equipment:{head:{id:"peruna:bronze_helmet"},chest:{id:"peruna:bronze_chestplate"},legs:{id:"peruna:bronze_leggings"},feet:{id:"peruna:bronze_boots"},mainhand:{id:"peruna:perun_axe"}}}
+summon armor_stand -4 -60 1 {ShowArms:1b,NoBasePlate:1b,Rotation:[180f,0f],equipment:{head:{id:"peruna:celestial_bronze_helmet"},chest:{id:"peruna:celestial_bronze_chestplate"},legs:{id:"peruna:celestial_bronze_leggings"},feet:{id:"peruna:celestial_bronze_boots"},mainhand:{id:"peruna:svarog_hammer"}}}
+summon armor_stand -6 -60 1 {ShowArms:1b,NoBasePlate:1b,Rotation:[180f,0f],equipment:{head:{id:"peruna:poseidon_helmet"},chest:{id:"peruna:poseidon_chestplate"},legs:{id:"peruna:poseidon_leggings"},feet:{id:"peruna:poseidon_boots"},mainhand:{id:"peruna:poseidon_trident"}}}
+tp @s -4 -59 -3 facing -4 -59 1
+wait 40
+shot armour
+tp @s 0 -60 -10 facing 0 -58 -20
+item replace entity @s weapon.mainhand with peruna:perun_axe
+wait 30
+shot hold_axe
+item replace entity @s weapon.mainhand with peruna:poseidon_trident
+wait 30
+shot hold_trident
+item replace entity @s weapon.mainhand with peruna:svarog_hammer
+wait 30
+shot hold_hammer

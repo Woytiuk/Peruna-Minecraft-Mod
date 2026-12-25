@@ -1,6 +1,9 @@
 name: Build
 
-on: [push, pull_request]
+on:
+  push:
+    branches-ignore: [client-check]
+  pull_request:
 
 jobs:
   build:
