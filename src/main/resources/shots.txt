@@ -2,50 +2,46 @@ gamerule doMobSpawning false
 gamerule doDaylightCycle false
 gamerule doWeatherCycle false
 gamerule sendCommandFeedback false
-time set 4000
+time set 3000
 wait 40
-execute in peruna:divine_realm run tp @s 188 106 -122
+execute in peruna:divine_realm run tp @s 188 104 -120
 fly
 wait 400
-execute in peruna:divine_realm run summon armor_stand 185 101 -126 {ShowArms:1b,NoBasePlate:1b,Rotation:[0f,0f],equipment:{head:{id:"peruna:ra_helmet"},chest:{id:"peruna:ra_chestplate"},legs:{id:"peruna:ra_leggings"},feet:{id:"peruna:ra_boots"}}}
-execute in peruna:divine_realm run summon armor_stand 188 101 -126 {ShowArms:1b,NoBasePlate:1b,Rotation:[0f,0f],equipment:{head:{id:"peruna:khonsu_helmet"},chest:{id:"peruna:khonsu_chestplate"},legs:{id:"peruna:khonsu_leggings"},feet:{id:"peruna:khonsu_boots"}}}
-execute in peruna:divine_realm run summon armor_stand 191 101 -126 {ShowArms:1b,NoBasePlate:1b,Rotation:[0f,0f],equipment:{head:{id:"peruna:loki_helmet"},chest:{id:"peruna:loki_chestplate"},legs:{id:"peruna:loki_leggings"},feet:{id:"peruna:loki_boots"}}}
 hide on
-execute in peruna:divine_realm run tp @s 188.5 101.6 -121.5
+execute in peruna:divine_realm run summon armor_stand 185.6 101 -124.5 {ShowArms:1b,NoBasePlate:1b,Rotation:[-14f,0f],equipment:{head:{id:"peruna:ra_helmet"},chest:{id:"peruna:ra_chestplate"},legs:{id:"peruna:ra_leggings"},feet:{id:"peruna:ra_boots"}}}
+execute in peruna:divine_realm run summon armor_stand 188.5 101 -124.5 {ShowArms:1b,NoBasePlate:1b,Rotation:[0f,0f],equipment:{head:{id:"peruna:khonsu_helmet"},chest:{id:"peruna:khonsu_chestplate"},legs:{id:"peruna:khonsu_leggings"},feet:{id:"peruna:khonsu_boots"}}}
+execute in peruna:divine_realm run summon armor_stand 191.4 101 -124.5 {ShowArms:1b,NoBasePlate:1b,Rotation:[14f,0f],equipment:{head:{id:"peruna:loki_helmet"},chest:{id:"peruna:loki_chestplate"},legs:{id:"peruna:loki_leggings"},feet:{id:"peruna:loki_boots"}}}
+execute in peruna:divine_realm run tp @s 188.5 101.1 -120.2
 fly
-look 180 6
+look 180 4
 wait 30
-shot gods_front
-execute in peruna:divine_realm run tp @s 192.5 102 -130.2
-fly
-look 48 8
-wait 30
-shot gods_back
+shot gods_close
 execute in peruna:divine_realm run kill @e[type=armor_stand]
-execute in peruna:divine_realm run tp @s 188.5 101 -127.5
-look 180 20
-wait 20
-shot gong
+time set 18000
+wait 40
+execute in peruna:divine_realm run tp @s 150 135 -80
+fly
+look -143 24
+wait 200
+shot colosseum_night
+time set 3000
 hide off
 gamemode survival
 effect give @s resistance infinite 4 true
-item replace entity @s armor.head with peruna:ra_helmet
-item replace entity @s armor.chest with peruna:ra_chestplate
-item replace entity @s armor.legs with peruna:ra_leggings
-item replace entity @s armor.feet with peruna:ra_boots
-time set 6000
-wait 60
+item replace entity @s armor.head with peruna:loki_helmet
+item replace entity @s armor.chest with peruna:loki_chestplate
+item replace entity @s armor.legs with peruna:loki_leggings
+item replace entity @s armor.feet with peruna:loki_boots
+item replace entity @s weapon.mainhand with peruna:celestial_bronze_staff[peruna:staff_gems=[{element:"peruna:ice",carving:"ring"},{element:"peruna:fire",carving:"bolt"}],custom_model_data={colors:[16743966],strings:["bolt"]}]
 execute in peruna:divine_realm run tp @s 188.5 101 -129.4
 look 180 25
-wait 10
+wait 20
 click
-wait 40
-execute in peruna:divine_realm run tp @s 188.5 101 -120
-look 180 4
+wait 60
+execute in peruna:divine_realm run tp @s 188.5 101 -124
+look 180 2
 camera THIRD_PERSON_BACK
-wait 30
-shot fight
-camera FIRST_PERSON
-look 150 5
 wait 5
-shot fight_first
+use
+wait 2
+shot loki_cast
