@@ -2,68 +2,40 @@ gamerule doMobSpawning false
 gamerule doDaylightCycle false
 gamerule doWeatherCycle false
 time set 3000
+gamerule sendCommandFeedback true
 wait 40
 hide on
 gamemode spectator
 locate structure peruna:hero_camp/heracles
-wait 100
-goto 8 9 -9
-fly
-look 40 32
-wait 260
-fly
-look 40 32
-goto 8 9 -9
-fly
-look 40 32
 wait 60
+near 130
+wait 240
+seek minecraft:campfire 9 8 -10
 shot wild_heracles
 locate structure peruna:hero_camp/ilya
-wait 100
-goto 8 9 -9
-fly
-look 40 32
-wait 260
-fly
-look 40 32
-goto 8 9 -9
-fly
-look 40 32
 wait 60
+near 130
+wait 240
+seek minecraft:campfire 9 8 -10
 shot wild_ilya
 locate structure peruna:hero_camp/odysseus
-wait 100
-goto 8 9 -9
-fly
-look 40 32
-wait 260
-fly
-look 40 32
-goto 8 9 -9
-fly
-look 40 32
 wait 60
+near 130
+wait 240
+seek minecraft:campfire 9 8 -10
 shot wild_odysseus
 locate structure peruna:hero_camp/cu_chulainn
-wait 100
-goto 8 9 -9
-fly
-look 40 32
-wait 260
-fly
-look 40 32
-goto 8 9 -9
-fly
-look 40 32
 wait 60
+near 130
+wait 240
+seek minecraft:campfire 9 8 -10
 shot wild_cu_chulainn
+near 130
 locate structure peruna:sacred_site
-wait 200
-tp @s 0 200 0
 wait 100
-place structure peruna:sacred_site 0 150 0
-wait 60
-tp @s 0 210 0
-fly
-execute as @s at @e[type=item_frame,limit=1] run say none
-log here
+near 130
+wait 300
+seek peruna:altar 22 14 -26
+shot site_out
+seek peruna:altar 5 3.5 -8
+shot site_in

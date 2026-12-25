@@ -67,6 +67,14 @@ final class ClientCheck {
             case "talk" -> { for (var e : mc.level.entitiesForRendering()) if (net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString().equals(line[1]) && e.distanceTo(mc.player) < 6) { mc.gameMode.interact(mc.player, e, net.minecraft.world.InteractionHand.MAIN_HAND); break; } wait = 10; }
             case "slot" -> { mc.gameMode.handleInventoryMouseClick(mc.player.containerMenu.containerId, Integer.parseInt(line[1]), 0, net.minecraft.world.inventory.ClickType.PICKUP, mc.player); wait = 10; }
             case "fly" -> { mc.player.getAbilities().flying = true; mc.player.onUpdateAbilities(); mc.player.setDeltaMovement(0, 0, 0); }
+            case "near" -> { mc.player.connection.sendCommand("tp @s " + found[0] + " " + line[1] + " " + found[1]); wait = 5; }
+            case "seek" -> { // seek block dx dy dz: stand there, seen from the block
+                var v = line[1].split(" "); int fx = Integer.parseInt(found[0]), fz = Integer.parseInt(found[1]); boolean ok = false;
+                for (var p : net.minecraft.core.BlockPos.betweenClosed(fx - 40, -60, fz - 40, fx + 40, 250, fz + 40)) if (net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(mc.level.getBlockState(p).getBlock()).toString().equals(v[0])) {
+                    mc.player.connection.sendCommand("tp @s " + (p.getX() + Double.parseDouble(v[1])) + " " + (p.getY() + Double.parseDouble(v[2])) + " " + (p.getZ() + Double.parseDouble(v[3])) + " facing " + p.getX() + " " + (p.getY() + 1) + " " + p.getZ());
+                    Peruna.LOGGER.info("CHECK {} is at {}", v[0], p); ok = true; break; }
+                if (!ok) Peruna.LOGGER.info("CHECK no {} near {} {}", v[0], fx, fz);
+                wait = 60; }
             case "goto" -> { var v = line[1].split(" "); mc.player.connection.sendCommand("execute positioned " + (Integer.parseInt(found[0]) + Integer.parseInt(v[0])) + " 0 " + (Integer.parseInt(found[1]) + Integer.parseInt(v[2])) + " positioned over motion_blocking_no_leaves run tp @s ~ ~" + v[1] + " ~"); wait = 5; }
             case "jump" -> mc.options.keyJump.setDown(line[1].equals("on"));
             case "forward" -> mc.options.keyUp.setDown(line[1].equals("on"));
