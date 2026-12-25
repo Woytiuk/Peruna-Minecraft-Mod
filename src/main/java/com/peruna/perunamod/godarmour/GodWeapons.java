@@ -1,6 +1,5 @@
 package com.peruna.perunamod.godarmour;
 
-import com.peruna.perunamod.Peruna;
 import com.peruna.perunamod.item.ModTools;
 import java.util.List;
 import java.util.function.Consumer;
