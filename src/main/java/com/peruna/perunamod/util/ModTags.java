@@ -12,6 +12,8 @@ public class ModTags {
     public static class Blocks{
         public static final TagKey<Block> INCORRECT_FOR_BRONZE_TOOL = createTag("incorrect_for_bronze_tool");
         public static final TagKey<Block> INCORRECT_FOR_CELESTIAL_BRONZE_TOOL = createTag("incorrect_for_celestial_bronze_tool");
+        // what a bronze golem may tunnel through
+        public static final TagKey<Block> GOLEM_CAN_DIG = createTag("golem_can_dig");
 
         private static TagKey<Block> createTag(String name){
             return BlockTags.create(ResourceLocation.fromNamespaceAndPath(Peruna.MODID, name));

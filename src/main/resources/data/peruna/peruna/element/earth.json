@@ -1,0 +1,26 @@
+{
+  "gem": "minecraft:emerald_block",
+  "colour": 6273103,
+  "damage": 6,
+  "damage_type": "minecraft:indirect_magic",
+  "push": 0.5,
+  "curse": [
+    {
+      "id": "minecraft:weakness",
+      "duration": 200,
+      "amplifier": 0
+    },
+    {
+      "id": "minecraft:poison",
+      "duration": 80,
+      "amplifier": 0
+    }
+  ],
+  "ward": [
+    {
+      "id": "minecraft:absorption",
+      "duration": 1200,
+      "amplifier": 1
+    }
+  ]
+}

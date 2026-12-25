@@ -1,0 +1,15 @@
+{
+  "hero": "cu_chulainn",
+  "order": 1,
+  "defeat": {
+    "mobs": "#minecraft:zombies",
+    "count": 10
+  },
+  "rewards": [
+    {
+      "id": "peruna:bronze_golem",
+      "count": 1
+    }
+  ],
+  "xp": 60
+}

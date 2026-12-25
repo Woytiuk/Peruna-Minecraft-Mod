@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "peruna:hero_camp/heracles",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:hero_camp/ilya",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:hero_camp/odysseus",
+      "weight": 1
+    },
+    {
+      "structure": "peruna:hero_camp/cu_chulainn",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 28,
+    "separation": 10,
+    "salt": 774411203
+  }
+}
