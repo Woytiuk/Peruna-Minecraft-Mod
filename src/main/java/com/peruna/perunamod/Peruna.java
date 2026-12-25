@@ -9,6 +9,7 @@ import com.peruna.perunamod.item.ModArmour;
 import com.peruna.perunamod.item.ModCreativeModTabs;
 import com.peruna.perunamod.item.ModItems;
 import com.peruna.perunamod.item.ModTools;
+import com.peruna.perunamod.realm.Realm;
 import com.peruna.perunamod.realm.SacredOak;
 import com.peruna.perunamod.sacredsite.SacredSite;
 import com.mojang.logging.LogUtils;
@@ -32,6 +33,7 @@ public class Peruna {
         ModTools.ITEMS.register(modEventBus);
         ModArmour.ITEMS.register(modEventBus);
         CastingPot.register(modEventBus);
+        Realm.register(modEventBus);
         SacredSite.register(modEventBus);
         MythicForge.register(modEventBus);
         GodArmour.register(modEventBus);
