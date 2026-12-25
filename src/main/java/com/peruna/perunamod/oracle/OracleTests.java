@@ -44,7 +44,6 @@ final class OracleTests {
             helper.assertTrue(trades.get(rank).length >= 2, Component.literal("two trades at level " + rank));
             for (var trade : trades.get(rank)) helper.assertTrue(trade.getOffer(villager, level.getRandom()) != null, Component.literal("a real offer"));
         }
-        helper.runAtTickTime(300, () -> Peruna.LOGGER.warn("DIAG {} {} {} {} {}", villager.position(), villager.getHealth(), villager.getBrain().getActiveNonCoreActivity(), villager.getLastDamageSource(), villager.getVillagerData().profession()));
         helper.succeedWhen(() -> {
             helper.assertTrue(villager.getVillagerData().profession().is(Oracle.ORACLE.getKey()), Component.literal("takes the job"));
             helper.assertTrue(villager.getOffers().size() == 2, Component.literal("offers two trades"));
