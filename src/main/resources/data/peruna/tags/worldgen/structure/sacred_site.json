@@ -1,9 +1,5 @@
 {
-  "replace": false,
   "values": [
-    {
-      "id": "peruna:sacred_site",
-      "required": false
-    }
+    "peruna:sacred_site"
   ]
 }
