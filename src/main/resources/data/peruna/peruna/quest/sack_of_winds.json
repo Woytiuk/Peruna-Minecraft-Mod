@@ -1,0 +1,17 @@
+{
+  "hero": "odysseus",
+  "order": 3,
+  "bring": [
+    {
+      "ingredient": "minecraft:breeze_rod",
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "minecraft:heart_of_the_sea",
+      "count": 1
+    }
+  ],
+  "xp": 300
+}

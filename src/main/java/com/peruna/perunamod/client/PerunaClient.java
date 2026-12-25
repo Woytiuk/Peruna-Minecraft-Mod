@@ -3,6 +3,7 @@ package com.peruna.perunamod.client;
 import com.peruna.perunamod.Peruna;
 import com.peruna.perunamod.boat.BronzeBoats;
 import com.peruna.perunamod.golem.BronzeGolems;
+import com.peruna.perunamod.hero.Heroes;
 import net.minecraft.client.model.BoatModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.BoatRenderer;
@@ -29,6 +30,7 @@ final class PerunaClient {
     static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(BronzeBoats.BRONZE_BOAT.get(), context -> new BoatRenderer(context, BRONZE_BOAT));
         event.registerEntityRenderer(BronzeGolems.BRONZE_GOLEM.get(), BronzeGolemRenderer::new);
+        event.registerEntityRenderer(Heroes.HERO.get(), HeroRenderer::new);
     }
 
     private static ModelLayerLocation layer(String name) {

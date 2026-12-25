@@ -1,0 +1,15 @@
+{
+  "hero": "cu_chulainn",
+  "order": 3,
+  "defeat": {
+    "mobs": "minecraft:enderman",
+    "count": 8
+  },
+  "rewards": [
+    {
+      "id": "peruna:logos",
+      "count": 2
+    }
+  ],
+  "xp": 300
+}
