@@ -1,0 +1,44 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "cases": [
+      {
+        "when": "ring",
+        "model": {
+          "type": "minecraft:model",
+          "model": "peruna:item/carved_gem_ring",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1
+            }
+          ]
+        }
+      },
+      {
+        "when": "ward",
+        "model": {
+          "type": "minecraft:model",
+          "model": "peruna:item/carved_gem_ward",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "default": -1
+            }
+          ]
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "peruna:item/carved_gem_bolt",
+      "tints": [
+        {
+          "type": "minecraft:custom_model_data",
+          "default": -1
+        }
+      ]
+    }
+  }
+}

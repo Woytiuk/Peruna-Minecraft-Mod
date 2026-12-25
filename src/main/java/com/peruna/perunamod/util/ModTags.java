@@ -12,6 +12,8 @@ public class ModTags {
     public static class Blocks{
         public static final TagKey<Block> INCORRECT_FOR_BRONZE_TOOL = createTag("incorrect_for_bronze_tool");
         public static final TagKey<Block> INCORRECT_FOR_CELESTIAL_BRONZE_TOOL = createTag("incorrect_for_celestial_bronze_tool");
+        // what a bronze golem may tunnel through
+        public static final TagKey<Block> GOLEM_CAN_DIG = createTag("golem_can_dig");
 
         private static TagKey<Block> createTag(String name){
             return BlockTags.create(ResourceLocation.fromNamespaceAndPath(Peruna.MODID, name));
@@ -27,6 +29,9 @@ public class ModTags {
         public static final TagKey<Item> POSEIDON_ARMOUR = modTag("god_armour/poseidon");
         public static final TagKey<Item> SVAROG_ARMOUR = modTag("god_armour/svarog");
         public static final TagKey<Item> PERUN_ARMOUR = modTag("god_armour/perun");
+        public static final TagKey<Item> RA_ARMOUR = modTag("god_armour/ra");
+        public static final TagKey<Item> KHONSU_ARMOUR = modTag("god_armour/khonsu");
+        public static final TagKey<Item> LOKI_ARMOUR = modTag("god_armour/loki");
 
         // "c" is the shared namespace other mods use for common tags
         private static TagKey<Item> commonTag(String name){

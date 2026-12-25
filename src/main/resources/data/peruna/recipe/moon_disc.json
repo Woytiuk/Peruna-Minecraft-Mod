@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "E": "minecraft:ender_pearl",
+    "L": "peruna:logos"
+  },
+  "pattern": [
+    "III",
+    "ELE",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "peruna:moon_disc"
+  }
+}

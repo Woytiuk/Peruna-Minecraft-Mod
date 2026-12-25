@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "peruna:celestial_bronze",
+    "N": "minecraft:compass"
+  },
+  "pattern": [
+    " C ",
+    "CNC",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "peruna:celestial_bronze_compass"
+  }
+}

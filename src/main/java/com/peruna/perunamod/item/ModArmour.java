@@ -2,7 +2,6 @@ package com.peruna.perunamod.item;
 
 import com.peruna.perunamod.Peruna;
 import com.peruna.perunamod.util.ModTags;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;

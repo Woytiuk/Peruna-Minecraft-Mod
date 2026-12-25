@@ -1,0 +1,15 @@
+{
+  "hero": "heracles",
+  "order": 3,
+  "defeat": {
+    "mobs": "minecraft:hoglin",
+    "count": 6
+  },
+  "rewards": [
+    {
+      "id": "peruna:celestial_bronze",
+      "count": 2
+    }
+  ],
+  "xp": 200
+}

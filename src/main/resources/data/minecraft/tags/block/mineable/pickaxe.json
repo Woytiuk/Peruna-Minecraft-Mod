@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "peruna:bronze_block",
-    "peruna:altar"
+    "peruna:altar",
+    "peruna:gem_carver",
+    "peruna:arena_gong"
   ]
 }

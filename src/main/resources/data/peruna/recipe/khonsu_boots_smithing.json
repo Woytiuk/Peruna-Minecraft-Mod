@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "peruna:forge_template",
+  "base": "peruna:celestial_bronze_boots",
+  "addition": "peruna:moon_disc",
+  "result": {
+    "id": "peruna:khonsu_boots"
+  }
+}

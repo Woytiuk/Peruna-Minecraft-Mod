@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "peruna:forge_template",
+  "base": "peruna:celestial_bronze_boots",
+  "addition": "peruna:mistletoe",
+  "result": {
+    "id": "peruna:loki_boots"
+  }
+}

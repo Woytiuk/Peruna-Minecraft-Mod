@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "peruna:item/celestial_bronze_staff",
+    "layer1": "peruna:item/staff_gem"
+  }
+}

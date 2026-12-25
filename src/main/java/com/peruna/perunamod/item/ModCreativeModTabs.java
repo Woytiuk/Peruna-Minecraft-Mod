@@ -1,6 +1,7 @@
 package com.peruna.perunamod.item;
 
 import com.peruna.perunamod.altar.Altar;
+import com.peruna.perunamod.arena.Arena;
 import com.peruna.perunamod.Peruna;
 import com.peruna.perunamod.block.ModBlocks;
 import com.peruna.perunamod.castingpot.CastingPot;
@@ -9,6 +10,9 @@ import com.peruna.perunamod.godarmour.GodArmour;
 import com.peruna.perunamod.godarmour.GodWeapons;
 import com.peruna.perunamod.realm.SacredOak;
 import com.peruna.perunamod.sacredsite.SacredSite;
+import com.peruna.perunamod.boat.BronzeBoats;
+import com.peruna.perunamod.golem.BronzeGolems;
+import com.peruna.perunamod.magic.Magic;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -74,12 +78,36 @@ public class ModCreativeModTabs {
                         output.accept(GodArmour.PERUN_CHESTPLATE);
                         output.accept(GodArmour.PERUN_LEGGINGS);
                         output.accept(GodArmour.PERUN_BOOTS);
+                        output.accept(GodArmour.SUN_DISC);
+                        output.accept(GodArmour.RA_HELMET);
+                        output.accept(GodArmour.RA_CHESTPLATE);
+                        output.accept(GodArmour.RA_LEGGINGS);
+                        output.accept(GodArmour.RA_BOOTS);
+                        output.accept(GodArmour.MOON_DISC);
+                        output.accept(GodArmour.KHONSU_HELMET);
+                        output.accept(GodArmour.KHONSU_CHESTPLATE);
+                        output.accept(GodArmour.KHONSU_LEGGINGS);
+                        output.accept(GodArmour.KHONSU_BOOTS);
+                        output.accept(GodArmour.MISTLETOE);
+                        output.accept(GodArmour.LOKI_HELMET);
+                        output.accept(GodArmour.LOKI_CHESTPLATE);
+                        output.accept(GodArmour.LOKI_LEGGINGS);
+                        output.accept(GodArmour.LOKI_BOOTS);
                         output.accept(Altar.ALTAR);
+                        output.accept(Arena.GONG);
                         output.accept(SacredOak.LOG);
                         output.accept(SacredOak.IDOL);
                         output.accept(SacredOak.PLANKS);
                         output.accept(SacredOak.LEAVES);
                         output.accept(SacredOak.SAPLING);
+                        //Boats and helpers
+                        output.accept(BronzeBoats.BRONZE_BOAT_ITEM);
+                        output.accept(BronzeGolems.BRONZE_GOLEM_ITEM);
+                        //Magic
+                        output.accept(Magic.GEM_CARVER);
+                        output.accept(Magic.BRONZE_STAFF);
+                        output.accept(Magic.CELESTIAL_BRONZE_STAFF);
+                        Magic.addGems(itemDisplayParameters.holders(), output);
                     })).build());
 
     public static void register(IEventBus eventBus){

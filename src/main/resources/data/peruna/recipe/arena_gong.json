@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "O": "#minecraft:logs",
+    "B": "peruna:bronze_block",
+    "L": "peruna:logos"
+  },
+  "pattern": [
+    "OOO",
+    "OBO",
+    "OLO"
+  ],
+  "result": {
+    "count": 1,
+    "id": "peruna:arena_gong"
+  }
+}
