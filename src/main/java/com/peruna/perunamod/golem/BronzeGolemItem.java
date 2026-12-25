@@ -19,7 +19,11 @@ public class BronzeGolemItem extends Item {
         var golem = BronzeGolems.BRONZE_GOLEM.get().spawn(level, context.getItemInHand(), player,
                 context.getClickedPos().relative(context.getClickedFace()), EntitySpawnReason.SPAWN_ITEM_USE, false, false);
         if (golem == null) return InteractionResult.FAIL;
-        if (player != null) golem.tame(player);
+        if (player != null) {
+            // not tame(), which would also give the advancement for taming an animal
+            golem.setTame(true, true);
+            golem.setOwner(player);
+        }
         context.getItemInHand().consume(1, player);
         return InteractionResult.SUCCESS_SERVER;
     }
